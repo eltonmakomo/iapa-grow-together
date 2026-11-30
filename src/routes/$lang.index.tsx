@@ -5,7 +5,7 @@ import { PAGES } from "@/lib/iapa-pages";
 import { WHAT_WE_DO_DETAILS } from "@/lib/iapa-details";
 import { NewsletterInlineForm } from "@/components/iapa/forms";
 import { ActionGallery } from "@/components/iapa/action-gallery";
-import { EmblemBackdrop, Photo, ResultsSummary, SectionHead, asLang } from "@/components/iapa/site";
+import { Photo, ResultsSummary, SectionHead, asLang } from "@/components/iapa/site";
 import { PageBreadcrumbs } from "@/components/iapa/breadcrumbs";
 import { bannerSpec } from "@/components/iapa/media";
 
@@ -145,7 +145,6 @@ function Home() {
       <section className="py-16 md:py-20">
         <div className="container-page">
           <div className="curve-card relative flex flex-col gap-6 overflow-hidden bg-primary p-8 text-primary-foreground md:flex-row md:items-center md:justify-between md:p-12">
-            <EmblemBackdrop className="absolute -bottom-14 -right-6 h-64 w-64 text-primary-foreground opacity-[0.1]" />
             <div className="relative"><h2 className="text-3xl font-extrabold">{p.subscribe.title}</h2><p className="mt-2 opacity-90">{p.subscribe.text}</p></div>
             <div className="relative w-full md:w-auto"><NewsletterInlineForm lang={lang} dark /></div>
           </div>

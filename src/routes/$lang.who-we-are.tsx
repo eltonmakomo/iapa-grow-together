@@ -66,18 +66,18 @@ function WhoWeAre() {
         <div className="container-page">
           <SectionHead title={p.timelineTitle} />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <ol className="border-l-4 border-border pl-6 md:pl-10 lg:sticky lg:top-32">
-            {p.timeline.map(([d, x]) => (
-              <li key={d} className="relative pb-8 last:pb-0">
-                <span aria-hidden className="absolute -left-[2.05rem] top-1 h-5 w-5 rounded-full border-4 border-background bg-primary md:-left-[3.05rem]" />
-                <p className="eyebrow">{d}</p><p className="mt-1 text-lg font-semibold">{x}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="grid gap-4 lg:sticky lg:top-32">
-            <Photo k="kenya" lang={lang} ratio="aspect-[16/10]" />
-            <Photo k="signing" lang={lang} ratio="aspect-[16/10]" />
-          </div>
+            <ol className="border-l-4 border-border pl-6 md:pl-10 lg:sticky lg:top-32">
+              {p.timeline.map(([d, x]) => (
+                <li key={d} className="relative pb-8 last:pb-0">
+                  <span aria-hidden className="absolute -left-[2.05rem] top-1 h-5 w-5 rounded-full border-4 border-background bg-primary md:-left-[3.05rem]" />
+                  <p className="eyebrow">{d}</p><p className="mt-1 text-lg font-semibold">{x}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="grid gap-4 lg:sticky lg:top-32">
+              <Photo k="kenya" lang={lang} ratio="aspect-[16/10]" />
+              <Photo k="signing" lang={lang} ratio="aspect-[16/10]" />
+            </div>
           </div>
         </div>
       </section>

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { CONTENT, type Lang } from "@/lib/iapa-content";
 import { CountUp } from "@/components/iapa/motion";
-import { Arc, EmblemBackdrop, SectionHead } from "@/components/iapa/site";
+import { Arc, SectionHead } from "@/components/iapa/site";
 
 const UI = {
   en: {
@@ -150,7 +150,6 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
 
       <section id="shared-results" className="relative overflow-hidden bg-forest text-forest-foreground">
         <Arc className="-mt-px rotate-180 text-background" />
-        <EmblemBackdrop className="absolute -right-12 top-16 h-80 w-80 text-forest-foreground opacity-[0.05]" />
         <div className="container-page relative py-14 md:py-20">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHead light eyebrow={w.shared.tag} title={w.shared.label} />
@@ -267,7 +266,6 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
       <section className="py-16 md:py-20">
         <div className="container-page">
           <div className="curve-card relative flex flex-col gap-6 overflow-hidden bg-primary p-8 text-primary-foreground md:flex-row md:items-center md:justify-between md:p-12">
-            <EmblemBackdrop className="absolute -bottom-14 -right-6 h-64 w-64 text-primary-foreground opacity-[0.1]" />
             <div className="relative">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-sun">
                 {ui.ctaEyebrow}

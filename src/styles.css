@@ -541,7 +541,6 @@ main a.rounded-full.btn-morph[class*="px-"]:focus-visible > svg:last-child { tra
   main svg.block path { transform-origin: bottom; animation: hero-rise 1s ease both; }
   .reveal.in .btn-morph > svg { animation: none; }
 }
-.reveal.in svg.iapa-emblem { animation: none; }
 
 /* Mega menu */
 @utility shadow-lift { box-shadow: 0 40px 80px -30px color-mix(in oklab, var(--forest) 45%, transparent); }
