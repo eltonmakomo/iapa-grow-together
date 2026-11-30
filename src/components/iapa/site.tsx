@@ -149,7 +149,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               );
             })}
             <li onMouseEnter={() => setMega(null)} className="flex items-center">
-              <Link to="/$lang/join-us" params={{ lang }} hash="contact" className={navCls} onFocus={() => setMega(null)}>{p.footer.contact}</Link>
+              <Link to="/$lang/contact" params={{ lang }} className={navCls} activeProps={{ className: "text-primary font-bold", "aria-current": "page" }} onFocus={() => setMega(null)}>{p.footer.contact}</Link>
             </li>
           </ul>
         </nav>
@@ -200,7 +200,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               );
             })}
             <li className="border-t border-border/50">
-              <Link to="/$lang/join-us" params={{ lang }} hash="contact" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg font-semibold hover:text-primary">{p.footer.contact}</Link>
+              <Link to="/$lang/contact" params={{ lang }} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg font-semibold hover:text-primary" activeProps={{ className: "text-primary", "aria-current": "page" }}>{p.footer.contact}</Link>
             </li>
           </ul>
         </nav>
@@ -291,6 +291,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                 )}
               </li>
             ))}
+            <li><Link to="/$lang/contact" params={{ lang }} className="hover:underline">{p.contact.title}</Link></li>
           </ul>
         </nav>
         <div className="min-w-0">

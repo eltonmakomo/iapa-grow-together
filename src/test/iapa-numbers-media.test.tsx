@@ -117,4 +117,22 @@ describe("Media gallery removal & IAPA in Numbers upgrade", () => {
     expect(container.textContent).toBe("20+");
     expect(container.textContent).not.toBe("0+");
   });
+
+  it("keeps Join Us and Contact Us as separate pages in EN and FR", async () => {
+    for (const lang of ["en", "fr"] as const) {
+      const join = await renderAt(`/${lang}/join-us`);
+      await waitFor(() => expect(join.container.querySelector("#membership")).toBeInTheDocument());
+      expect(join.container.querySelector("#partnership")).toBeInTheDocument();
+      expect(join.container.querySelector("#contact")).toBeNull();
+      expect(join.container.querySelector(`header a[href="/${lang}/contact"]`)).not.toBeNull();
+      expect(join.container.querySelector(`footer a[href="/${lang}/contact"]`)).not.toBeNull();
+      join.unmount();
+
+      const contact = await renderAt(`/${lang}/contact`);
+      await waitFor(() => expect(contact.container.querySelector('a[href^="mailto:"]')).toBeInTheDocument());
+      expect(contact.container.querySelector("#membership")).toBeNull();
+      expect(contact.container.querySelector(`a[href="/${lang}/join-us"]`)).not.toBeNull();
+      contact.unmount();
+    }
+  });
 });

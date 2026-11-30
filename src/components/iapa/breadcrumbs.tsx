@@ -38,6 +38,7 @@ export function PageBreadcrumbs({ lang: requestedLang, inBanner = false }: { lan
     : section === "events" && child ? (getEventDetail(child)?.[lang].title ?? child)
     : section === "press" && child ? (getPressDetail(child)?.[lang].title ?? child)
     : section === "leadership" && child ? (getLeadershipProfile(child)?.[lang].name ?? child)
+    : section === "contact" ? PAGES[lang].contact.title
     : section === "privacy" || section === "legal" ? LEGAL[lang][section].title : section;
   return (
     <div className={inBanner ? "banner-breadcrumbs" : "border-b bg-background"}>

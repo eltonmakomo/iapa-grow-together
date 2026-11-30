@@ -134,6 +134,17 @@ const en = {
     privacy: "Privacy Policy", legal: "Legal Notice", faqs: "FAQs", brand: "Brand Guidelines", social: "Follow us",
   },
   footer: { explore: "Explore", contact: "Contact", newsletter: "Newsletter" },
+  contact: {
+    title: "Contact Us",
+    metaTitle: "Contact Us — IAPA",
+    metaDescription: "Contact the IAPA Executive Secretariat in Accra, Ghana, by email, phone, WhatsApp or message form.",
+    lead: "Reach the IAPA Executive Secretariat for enquiries about training programmes, partnerships, membership or media.",
+    formLead: "Send us a message and the Executive Secretariat will respond shortly.",
+    detailsTitle: "Direct channels",
+    joinCtaTitle: "Looking to join or partner?",
+    joinCtaText: "Submit a membership or partnership enquiry directly on our Join Us page.",
+    joinCtaButton: "Go to Join Us",
+  },
 };
 
 export type PagesContent = typeof en;
@@ -268,6 +279,17 @@ const fr: PagesContent = {
     privacy: "Politique de confidentialité", legal: "Mentions légales", faqs: "FAQ", brand: "Charte graphique", social: "Suivez-nous",
   },
   footer: { explore: "Explorer", contact: "Contact", newsletter: "Lettre d'information" },
+  contact: {
+    title: "Contactez-nous",
+    metaTitle: "Contactez-nous — IAPA",
+    metaDescription: "Contactez le Secrétariat exécutif de l'IAPA à Accra, au Ghana, par e-mail, téléphone, WhatsApp ou formulaire.",
+    lead: "Écrivez au Secrétariat exécutif de l'IAPA pour toute question sur les formations, partenariats, adhésions ou médias.",
+    formLead: "Envoyez-nous un message et le Secrétariat exécutif vous répondra rapidement.",
+    detailsTitle: "Canaux directs",
+    joinCtaTitle: "Vous souhaitez adhérer ou devenir partenaire ?",
+    joinCtaText: "Déposez directement une demande d'adhésion ou de partenariat sur notre page Nous rejoindre.",
+    joinCtaButton: "Aller à Nous rejoindre",
+  },
 };
 
 export const PAGES: Record<Lang, PagesContent> = { en, fr };

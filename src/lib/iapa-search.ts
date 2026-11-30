@@ -29,6 +29,7 @@ export function searchIndex(lang: Lang): SearchEntry[] {
   for (const slug of ["privacy", "legal"] as const) {
     entries.push({ title: LEGAL[lang][slug].title, section: "IAPA", href: `/$lang/${slug}`, description: LEGAL[lang][slug].body[0] ?? "", text: LEGAL[lang][slug].body.join(" ") });
   }
+  entries.push({ title: p.contact.title, section: "IAPA", href: "/$lang/contact", description: p.contact.lead, text: strings([p.contact, c.join.contactTitle, c.join.email, c.join.phone, c.join.whatsapp, c.join.hq]).join(" ") });
   return entries;
 }
 

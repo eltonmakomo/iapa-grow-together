@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteImport } from './routes/$lang'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangContactRouteImport } from './routes/$lang.contact'
 import { Route as LangJoinUsRouteImport } from './routes/$lang.join-us'
 import { Route as LangKnowledgeHubRouteImport } from './routes/$lang.knowledge-hub'
 import { Route as LangLegalRouteImport } from './routes/$lang.legal'
@@ -39,6 +40,11 @@ const LangRoute = LangRouteImport.update({
 const LangIndexRoute = LangIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangContactRoute = LangContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => LangRoute,
 } as any)
 const LangJoinUsRoute = LangJoinUsRouteImport.update({
@@ -110,6 +116,7 @@ const LangWhatWeDoSlugRoute = LangWhatWeDoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
+  '/$lang/contact': typeof LangContactRoute
   '/$lang/join-us': typeof LangJoinUsRoute
   '/$lang/knowledge-hub': typeof LangKnowledgeHubRoute
   '/$lang/legal': typeof LangLegalRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang/contact': typeof LangContactRoute
   '/$lang/join-us': typeof LangJoinUsRoute
   '/$lang/knowledge-hub': typeof LangKnowledgeHubRoute
   '/$lang/legal': typeof LangLegalRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
+  '/$lang/contact': typeof LangContactRoute
   '/$lang/join-us': typeof LangJoinUsRoute
   '/$lang/knowledge-hub': typeof LangKnowledgeHubRoute
   '/$lang/legal': typeof LangLegalRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$lang'
+    | '/$lang/contact'
     | '/$lang/join-us'
     | '/$lang/knowledge-hub'
     | '/$lang/legal'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$lang/contact'
     | '/$lang/join-us'
     | '/$lang/knowledge-hub'
     | '/$lang/legal'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$lang'
+    | '/$lang/contact'
     | '/$lang/join-us'
     | '/$lang/knowledge-hub'
     | '/$lang/legal'
@@ -243,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/$lang/'
       preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/contact': {
+      id: '/$lang/contact'
+      path: '/contact'
+      fullPath: '/$lang/contact'
+      preLoaderRoute: typeof LangContactRouteImport
       parentRoute: typeof LangRoute
     }
     '/$lang/join-us': {
@@ -340,6 +359,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface LangRouteChildren {
+  LangContactRoute: typeof LangContactRoute
   LangJoinUsRoute: typeof LangJoinUsRoute
   LangKnowledgeHubRoute: typeof LangKnowledgeHubRoute
   LangLegalRoute: typeof LangLegalRoute
@@ -357,6 +377,7 @@ interface LangRouteChildren {
 }
 
 const LangRouteChildren: LangRouteChildren = {
+  LangContactRoute: LangContactRoute,
   LangJoinUsRoute: LangJoinUsRoute,
   LangKnowledgeHubRoute: LangKnowledgeHubRoute,
   LangLegalRoute: LangLegalRoute,
