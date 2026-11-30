@@ -64,7 +64,7 @@ function WhatWeDoDetail() {
                 />
               </div>
             </div>
-            <div className="grid gap-6">
+            <div className="grid gap-6 lg:sticky lg:top-32">
               <Photo k={entry.img} lang={lang} ratio="aspect-[16/10]" />
               <div className="curve-card bg-card p-7">
                 <h2 className="text-2xl font-extrabold">{ui.highlights}</h2>

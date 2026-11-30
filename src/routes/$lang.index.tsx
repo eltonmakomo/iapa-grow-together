@@ -42,7 +42,7 @@ function Home() {
   return (
     <>
       <section className="page-banner home-banner relative isolate w-full overflow-hidden bg-banner-night text-forest-foreground">
-        <img src={bannerSpec("home").src} alt={t.hero.photoAlt} fetchPriority="high" style={{ objectPosition: bannerSpec("home").pos }} className="absolute inset-0 -z-10 h-full w-full object-cover origin-top" />
+        <img src={bannerSpec("home").src} alt={t.hero.photoAlt} loading="eager" fetchPriority="high" style={{ objectPosition: bannerSpec("home").pos }} className="absolute inset-0 -z-10 h-full w-full object-cover origin-top" />
         <div className="photo-scrim absolute inset-0 -z-10" />
         <div className="banner-content container-page">
           <PageBreadcrumbs lang={lang} inBanner />
@@ -87,8 +87,8 @@ function Home() {
       <section id="key-initiatives" className="bg-card py-16 md:py-24">
         <div className="container-page">
           <SectionHead title={p.initiativesTitle} />
-          <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-            <div>
+          <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr] lg:items-start">
+            <div className="lg:sticky lg:top-32">
               <h3 className="eyebrow">{t.work.partnersLabel}</h3>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {partnerOffers.map((item) => {
@@ -108,7 +108,7 @@ function Home() {
                 );})}
               </ul>
             </div>
-            <div>
+            <div className="lg:sticky lg:top-32">
               <h3 className="eyebrow">{t.work.membersLabel}</h3>
               <ul className="mt-4 grid gap-4">
                 {memberOffers.map((item) => {

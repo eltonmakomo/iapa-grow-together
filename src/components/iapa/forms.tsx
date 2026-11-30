@@ -130,7 +130,7 @@ export function NewsletterInlineForm({ lang, dark = false }: { lang: Lang; dark?
     return (
       <div
         role="status"
-        className={`flex items-center gap-3 rounded-2xl p-4 text-sm font-semibold ${dark ? "bg-forest-foreground/15 text-primary-foreground" : "bg-secondary text-primary"}`}
+        className={`flex items-center gap-3 rounded-lg p-4 text-sm font-semibold ${dark ? "bg-forest-foreground/15 text-primary-foreground" : "bg-secondary text-primary"}`}
       >
         <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden />
         <div>
@@ -255,7 +255,7 @@ export function InquiryForm({
     return (
       <div
         role="status"
-        className={`rounded-2xl p-6 ${inverted ? "bg-forest-foreground/15 text-primary-foreground" : "border border-primary/25 bg-secondary text-foreground"}`}
+        className={`rounded-lg p-6 ${inverted ? "bg-forest-foreground/15 text-primary-foreground" : "border border-primary/25 bg-secondary text-foreground"}`}
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className={`mt-0.5 h-6 w-6 shrink-0 ${inverted ? "text-sun" : "text-primary"}`} aria-hidden />

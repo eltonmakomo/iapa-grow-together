@@ -60,7 +60,7 @@ function Training() {
       </section>
       <section className="bg-forest text-forest-foreground">
         <Arc className="-mt-px rotate-180 text-background" />
-        <div className="container-page grid gap-6 py-14 lg:grid-cols-2">
+        <div className="container-page grid gap-6 py-14 lg:grid-cols-2 lg:items-start">
           <div className="grid gap-6">
             <div id="cf" className="curve-card bg-card p-8 text-card-foreground">
               <h2 className="text-3xl font-extrabold">{childLabel("training", "cf", lang)}</h2>
@@ -71,7 +71,7 @@ function Training() {
               <p className="mt-3 text-lg leading-relaxed">{t.gap}</p>
             </div>
           </div>
-          <div className="curve-card p-8 ring-1 ring-forest-foreground/20">
+          <div className="curve-card p-8 ring-1 ring-forest-foreground/20 lg:sticky lg:top-32">
             <h2 className="text-3xl font-extrabold">{t.processTitle}</h2>
             <ol className="mt-6 grid gap-4">
               {t.process.map((s, i) => <li key={s} className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-savanna font-extrabold text-accent-foreground">{i + 1}</span><span className="text-lg font-semibold">{s}</span></li>)}

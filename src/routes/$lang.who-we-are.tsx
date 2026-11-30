@@ -26,15 +26,15 @@ function WhoWeAre() {
 
       <section id="about" className="py-16 md:py-24">
         <div className="container-page"><SectionHead eyebrow={p2.nav["who-we-are"]} title={childLabel("who-we-are", "about", lang)} /></div>
-        <div className="container-page mt-10 grid gap-12 lg:grid-cols-2">
-          <div>
+        <div className="container-page mt-10 grid gap-12 lg:grid-cols-2 lg:items-start">
+          <div className="lg:sticky lg:top-32">
             <SectionHead title={p.whyTitle} />
             {p.why.map((x) => <p key={x} className="mt-5 text-lg leading-relaxed text-muted-foreground">{x}</p>)}
             {t.body.slice(1).map((x) => <p key={x} className="mt-5 text-lg leading-relaxed text-muted-foreground">{x}</p>)}
           </div>
-          <div className="grid gap-4">
+          <div className="grid gap-4 lg:sticky lg:top-32">
             {[[t.vision, t.visionText], [t.mission, t.missionText], [p.motto, CONTENT[lang].footer.motto]].map(([h, d]) => (
-              <div key={h} className="rounded-2xl border-l-4 border-sun bg-card p-6 shadow-soft">
+              <div key={h} className="rounded-lg border-l-4 border-sun bg-card p-6 shadow-soft">
                 <h3 className="text-sm font-extrabold uppercase tracking-wider text-primary">{h}</h3>
                 <p className="mt-2 text-lg leading-relaxed">{d}</p>
               </div>
@@ -66,7 +66,7 @@ function WhoWeAre() {
         <div className="container-page">
           <SectionHead title={p.timelineTitle} />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <ol className="border-l-4 border-border pl-6 md:pl-10">
+          <ol className="border-l-4 border-border pl-6 md:pl-10 lg:sticky lg:top-32">
             {p.timeline.map(([d, x]) => (
               <li key={d} className="relative pb-8 last:pb-0">
                 <span aria-hidden className="absolute -left-[2.05rem] top-1 h-5 w-5 rounded-full border-4 border-background bg-primary md:-left-[3.05rem]" />
@@ -74,7 +74,7 @@ function WhoWeAre() {
               </li>
             ))}
           </ol>
-          <div className="grid gap-4">
+          <div className="grid gap-4 lg:sticky lg:top-32">
             <Photo k="kenya" lang={lang} ratio="aspect-[16/10]" />
             <Photo k="signing" lang={lang} ratio="aspect-[16/10]" />
           </div>
@@ -88,15 +88,15 @@ function WhoWeAre() {
           <div className="mt-10">
             <h3 className="text-2xl font-extrabold">{p.opsStructureTitle}</h3>
             <p className="mt-2 text-muted-foreground">{p.opsStructureLead}</p>
-            <figure className="mt-5 overflow-hidden rounded-2xl border bg-card p-3 shadow-soft sm:p-5">
-              <img src={STRUCTURE_CHARTS.operational} alt={`${p.opsStructureTitle} — ${p.opsStructureLead}`} loading="lazy" className="block h-auto w-full rounded-xl" />
+            <figure className="mt-5 overflow-hidden rounded-lg border bg-card p-3 shadow-soft sm:p-5">
+              <img src={STRUCTURE_CHARTS.operational} alt={`${p.opsStructureTitle} — ${p.opsStructureLead}`} loading="lazy" className="block h-auto w-full rounded-lg" />
             </figure>
           </div>
           <div className="mt-14">
             <h3 className="text-2xl font-extrabold">{p.orgStructureTitle}</h3>
             <p className="mt-2 text-muted-foreground">{p.orgStructureLead}</p>
-            <figure className="mt-5 overflow-hidden rounded-2xl border bg-card p-3 shadow-soft sm:p-5">
-              <img src={STRUCTURE_CHARTS.organizational} alt={`${p.orgStructureTitle} — ${p.orgStructureLead}`} loading="lazy" className="block h-auto w-full rounded-xl" />
+            <figure className="mt-5 overflow-hidden rounded-lg border bg-card p-3 shadow-soft sm:p-5">
+              <img src={STRUCTURE_CHARTS.organizational} alt={`${p.orgStructureTitle} — ${p.orgStructureLead}`} loading="lazy" className="block h-auto w-full rounded-lg" />
             </figure>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -121,12 +121,12 @@ function WhoWeAre() {
       </section>
 
       <section className="py-16 md:py-24">
-        <div className="container-page grid gap-10 lg:grid-cols-2">
-          <div id="partners">
+        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div id="partners" className="lg:sticky lg:top-32">
             <SectionHead title={childLabel("who-we-are", "partners", lang)} />
             <div className="mt-6"><PartnerCards lang={lang} className="sm:grid-cols-2" /></div>
           </div>
-          <div id="offices">
+          <div id="offices" className="lg:sticky lg:top-32">
             <SectionHead title={childLabel("who-we-are", "offices", lang)} />
             <div className="curve-card mt-6 bg-primary p-6 text-primary-foreground">
               <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider"><MapPin className="h-4 w-4" aria-hidden />{p.hq}</p>

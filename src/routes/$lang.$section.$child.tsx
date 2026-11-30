@@ -18,7 +18,8 @@ export const Route = createFileRoute("/$lang/$section/$child")({
   head: ({ params }) => {
     const lang = asLang(params.lang);
     const section = params.section as PageSlug;
-    const title = `${childLabel(section, params.child, lang)} — IAPA`;
+    const isNumbers = section === "our-work" && params.child === "iapa-in-numbers";
+    const title = `${childLabel(section, params.child, lang)} ${isNumbers ? "|" : "—"} IAPA`;
     const description = childContent(section, params.child, lang).lead;
     const hero = bannerSpec(childHero(section, params.child)).src;
     return {

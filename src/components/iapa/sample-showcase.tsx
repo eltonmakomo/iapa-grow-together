@@ -95,7 +95,7 @@ function PublicationGrid({ lang, items }: { lang: Lang; items: SampleItem[] }) {
             </div>
             <p className="mt-5 leading-relaxed text-muted-foreground">{selected.text}</p>
             {selected.highlights && selected.highlights.length > 0 && (
-              <div className="mt-6 rounded-2xl bg-secondary p-5">
+              <div className="mt-6 rounded-lg bg-secondary p-5">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{ui.takeaways}</p>
                 <ul className="mt-3 space-y-2.5">
                   {selected.highlights.map((h) => (

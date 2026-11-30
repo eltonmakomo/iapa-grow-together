@@ -1,153 +1,116 @@
 import { assetUrl } from "@/lib/asset-url";
-import heroImg from "@/assets/hero-farmer.jpg.asset.json";
+import { NEW_BANNERS, type BannerSpec } from "@/components/iapa/banners";
 import homeCropRows from "@/assets/banners/home-crop-rows.jpg.asset.json";
-import refinedAbout from "@/assets/banner-refinements/about.jpg.asset.json";
-import refinedAbs from "@/assets/banner-refinements/abs.jpg.asset.json";
-import refinedBlended from "@/assets/banner-refinements/blended.jpg.asset.json";
-import refinedEvents from "@/assets/banner-refinements/events.jpg.asset.json";
-import refinedNumbers from "@/assets/banner-refinements/iapa-in-numbers.jpg.asset.json";
-import refinedBoard from "@/assets/banner-refinements/managing-board.jpg.asset.json";
-import refinedOffices from "@/assets/banner-refinements/offices.jpg.asset.json";
-import refinedOnline from "@/assets/banner-refinements/online.jpg.asset.json";
-import refinedPartners from "@/assets/banner-refinements/partners.jpg.asset.json";
-import refinedResidential from "@/assets/banner-refinements/residential.jpg.asset.json";
-import refinedJoin from "@/assets/banner-refinements/join.jpg.asset.json";
-import refinedMedia from "@/assets/banner-refinements/mauritania.jpg.asset.json";
-import refinedFbs from "@/assets/banner-refinements/fbs.jpg.asset.json";
-import cameroon from "@/assets/cameroon-coffee.jpg.asset.json";
-import mauritania from "@/assets/mauritania-pbs.jpg.asset.json";
-import morocco from "@/assets/morocco-milk.jpg.asset.json";
-import burkina from "@/assets/burkina-pbs.jpg.asset.json";
-import ghana from "@/assets/ghana-handover.jpg.asset.json";
-import kenya from "@/assets/kenya-workshop.jpg.asset.json";
-import signing from "@/assets/registration-signing.jpg.asset.json";
-import evaluation from "@/assets/evaluation-committee.jpg.asset.json";
-import robusta from "@/assets/cameroon-robusta.jpg.asset.json";
-import chadSup from "@/assets/chad-supervision.jpg.asset.json";
-import mali from "@/assets/mali-fbs.jpg.asset.json";
-import burkinaSession from "@/assets/burkina-session.jpg.asset.json";
-import burkinaMaize from "@/assets/burkina-maize.jpg.asset.json";
-import civ from "@/assets/cotedivoire-coffee.jpg.asset.json";
-import spirulina from "@/assets/chad-spirulina.jpg.asset.json";
-import seedling from "@/assets/seedling.jpg.asset.json";
-import pulse2Cover from "@/assets/pulse2-cover.jpg.asset.json";
 import pulse2 from "@/assets/pulse-2.pdf.asset.json";
 import strategicPlan from "@/assets/iapa-strategic-plan-2026-2030.pdf.asset.json";
 import first12Plan from "@/assets/iapa-first-12-months-plan.pdf.asset.json";
-import aboutHandover from "@/assets/child-banners/about-handover.webp.asset.json";
-import aquacultureProcessing from "@/assets/child-banners/aquaculture-processing.webp.asset.json";
-import blendedWorkshop from "@/assets/child-banners/blended-workshop.webp.asset.json";
-import boardStrategy from "@/assets/child-banners/board-strategy.webp.asset.json";
-import careerGrowth from "@/assets/child-banners/career-growth.webp.asset.json";
-import caseStudySession from "@/assets/child-banners/case-study-session.webp.asset.json";
-import contractFarming from "@/assets/child-banners/contract-farming.webp.asset.json";
-import cooperativeCertificates from "@/assets/child-banners/cooperative-certificates.webp.asset.json";
-import documentSigning from "@/assets/child-banners/document-signing.webp.asset.json";
-import webinarSession from "@/assets/child-banners/webinar-session.webp.asset.json";
-import farmerVoices from "@/assets/child-banners/farmer-voices.webp.asset.json";
-import farmerBusinessSchool from "@/assets/child-banners/farmer-business-school.webp.asset.json";
-import fieldPractices from "@/assets/child-banners/field-practices.webp.asset.json";
-import knowledgeClassroom from "@/assets/child-banners/knowledge-classroom.webp.asset.json";
-import leadershipPresentation from "@/assets/child-banners/leadership-presentation.webp.asset.json";
-import multimediaTraining from "@/assets/child-banners/multimedia-training.webp.asset.json";
-import onlineLearning from "@/assets/child-banners/online-learning.webp.asset.json";
-import policyDialogue from "@/assets/child-banners/policy-dialogue.webp.asset.json";
-import regionalNetwork from "@/assets/child-banners/regional-network.webp.asset.json";
-import researchMeeting from "@/assets/child-banners/research-meeting.webp.asset.json";
-import residentialClassroom from "@/assets/child-banners/residential-classroom.webp.asset.json";
-import resultsCertificates from "@/assets/child-banners/results-certificates.webp.asset.json";
-import scholarshipCertificate from "@/assets/child-banners/scholarship-certificate.webp.asset.json";
-import tailoredTraining from "@/assets/child-banners/tailored-training.webp.asset.json";
-import teamAssociates from "@/assets/child-banners/team-associates.webp.asset.json";
-import newslettersPhoto from "@/assets/headers/newsletters.jpg.asset.json";
 import orgStructureImg from "@/assets/organizational-structure.png.asset.json";
 import opsStructureImg from "@/assets/operational-structure.png.asset.json";
 
-const IMG_SOURCES = {
-  hero: heroImg.url, cameroon: cameroon.url, mauritania: mauritania.url, morocco: morocco.url, burkina: burkina.url, ghana: ghana.url,
-  kenya: kenya.url, signing: signing.url, evaluation: evaluation.url, robusta: robusta.url, chadSup: chadSup.url, mali: mali.url,
-  burkinaSession: burkinaSession.url, burkinaMaize: burkinaMaize.url, civ: civ.url, spirulina: spirulina.url, seedling: seedling.url,
-  aboutHandover: aboutHandover.url,
-  aquacultureProcessing: aquacultureProcessing.url,
-  blendedWorkshop: blendedWorkshop.url,
-  boardStrategy: boardStrategy.url,
-  careerGrowth: careerGrowth.url,
-  caseStudySession: caseStudySession.url,
-  contractFarming: contractFarming.url,
-  cooperativeCertificates: cooperativeCertificates.url,
-  documentSigning: documentSigning.url,
-  webinarSession: webinarSession.url,
-  farmerVoices: farmerVoices.url,
-  farmerBusinessSchool: farmerBusinessSchool.url,
-  fieldPractices: fieldPractices.url,
-  knowledgeClassroom: knowledgeClassroom.url,
-  leadershipPresentation: leadershipPresentation.url,
-  multimediaTraining: multimediaTraining.url,
-  onlineLearning: onlineLearning.url,
-  policyDialogue: policyDialogue.url,
-  regionalNetwork: regionalNetwork.url,
-  researchMeeting: researchMeeting.url,
-  residentialClassroom: residentialClassroom.url,
-  resultsCertificates: resultsCertificates.url,
-  scholarshipCertificate: scholarshipCertificate.url,
-  tailoredTraining: tailoredTraining.url,
-  teamAssociates: teamAssociates.url,
-  newsletters: newslettersPhoto.url,
-};
+import wGhana from "@/assets/workshop/ghana.jpg";
+import wCameroon from "@/assets/workshop/cameroon.jpg";
+import wBurkina from "@/assets/workshop/burkina.jpg";
+import wMorocco from "@/assets/workshop/morocco.jpg";
+import wMauritania from "@/assets/workshop/mauritania.jpg";
+import wJoin from "@/assets/workshop/join.jpg";
+import wAboutHandover from "@/assets/workshop/about-handover.jpg";
+import wBoardStrategy from "@/assets/workshop/board-strategy.jpg";
+import wLeadershipPresentation from "@/assets/workshop/leadership-presentation.jpg";
+import wTeamAssociates from "@/assets/workshop/team-associates.jpg";
+import wPartners from "@/assets/workshop/partners.jpg";
+import wOffices from "@/assets/workshop/offices.jpg";
+import wImpactMap from "@/assets/workshop/impact-map.jpg";
+import wIapaInNumbers from "@/assets/workshop/iapa-in-numbers.jpg";
+import wFarmerVoices from "@/assets/workshop/farmer-voices.jpg";
+import wFbs from "@/assets/workshop/fbs.jpg";
+import wCbs from "@/assets/workshop/cbs.jpg";
+import wPbs from "@/assets/workshop/pbs.jpg";
+import wAbs from "@/assets/workshop/abs.jpg";
+import wContractFarming from "@/assets/workshop/contract-farming.jpg";
+import wFieldPractices from "@/assets/workshop/field-practices.jpg";
+import wOnline from "@/assets/workshop/online.jpg";
+import wResidential from "@/assets/workshop/residential.jpg";
+import wBlended from "@/assets/workshop/blended.jpg";
+import wTailoredTraining from "@/assets/workshop/tailored-training.jpg";
+import wKnowledgeClassroom from "@/assets/workshop/knowledge-classroom.jpg";
+import wNewsletters from "@/assets/workshop/newsletters.jpg";
+import wDocumentSigning from "@/assets/workshop/document-signing.jpg";
+import wEvents from "@/assets/workshop/events.jpg";
+import wSigning from "@/assets/workshop/signing.jpg";
+import wCareerGrowth from "@/assets/workshop/career-growth.jpg";
+import wScholarshipCertificate from "@/assets/workshop/scholarship-certificate.jpg";
+import wKenya from "@/assets/workshop/kenya.jpg";
+import wEvaluation from "@/assets/workshop/evaluation.jpg";
+import wRobusta from "@/assets/workshop/robusta.jpg";
+import wChadSup from "@/assets/workshop/chad-sup.jpg";
+import wMali from "@/assets/workshop/mali.jpg";
+import wBurkinaSession from "@/assets/workshop/burkina-session.jpg";
+import wBurkinaMaize from "@/assets/workshop/burkina-maize.jpg";
+import wCiv from "@/assets/workshop/civ.jpg";
+import wSpirulina from "@/assets/workshop/spirulina.jpg";
+import wPolicyDialogue from "@/assets/workshop/policy-dialogue.jpg";
+import wResearchMeeting from "@/assets/workshop/research-meeting.jpg";
+import wCaseStudySession from "@/assets/workshop/case-study-session.jpg";
+import wMultimediaTraining from "@/assets/workshop/multimedia-training.jpg";
+import wWebinarSession from "@/assets/workshop/webinar-session.jpg";
+import wPulse1 from "@/assets/workshop/pulse-1.jpg";
+import wPulse2 from "@/assets/workshop/pulse-2.jpg";
 
-export const IMG = Object.fromEntries(
-  Object.entries(IMG_SOURCES).map(([key, url]) => [key, assetUrl(url)]),
-) as { [K in keyof typeof IMG_SOURCES]: string };
+export const IMG = {
+  hero: wGhana,
+  cameroon: wCameroon,
+  mauritania: wMauritania,
+  morocco: wMorocco,
+  burkina: wBurkina,
+  ghana: wGhana,
+  kenya: wKenya,
+  signing: wSigning,
+  evaluation: wEvaluation,
+  robusta: wRobusta,
+  chadSup: wChadSup,
+  mali: wMali,
+  burkinaSession: wBurkinaSession,
+  burkinaMaize: wBurkinaMaize,
+  civ: wCiv,
+  spirulina: wSpirulina,
+  seedling: wImpactMap,
+  aboutHandover: wAboutHandover,
+  aquacultureProcessing: wAbs,
+  blendedWorkshop: wBlended,
+  boardStrategy: wBoardStrategy,
+  careerGrowth: wCareerGrowth,
+  caseStudySession: wCaseStudySession,
+  contractFarming: wContractFarming,
+  cooperativeCertificates: wCbs,
+  documentSigning: wDocumentSigning,
+  webinarSession: wWebinarSession,
+  farmerVoices: wFarmerVoices,
+  farmerBusinessSchool: wFbs,
+  fieldPractices: wFieldPractices,
+  knowledgeClassroom: wKnowledgeClassroom,
+  leadershipPresentation: wLeadershipPresentation,
+  multimediaTraining: wMultimediaTraining,
+  onlineLearning: wOnline,
+  policyDialogue: wPolicyDialogue,
+  regionalNetwork: wOffices,
+  researchMeeting: wResearchMeeting,
+  residentialClassroom: wResidential,
+  resultsCertificates: wIapaInNumbers,
+  scholarshipCertificate: wScholarshipCertificate,
+  tailoredTraining: wTailoredTraining,
+  teamAssociates: wTeamAssociates,
+  newsletters: wNewsletters,
+} as const;
+
 export type ImgKey = keyof typeof IMG;
 
-// Focal points keep faces just below the top edge, including in wide banners.
-export const PHOTO_POSITION: Record<ImgKey, string> = {
-  hero: "30% 15%",
-  newsletters: "68% 12%",
-  burkinaMaize: "50% 20%",
-  burkina: "50% 20%",
-  burkinaSession: "50% 15%",
-  cameroon: "50% 20%",
-  robusta: "50% 20%",
-  spirulina: "50% 20%",
-  chadSup: "50% 15%",
-  civ: "50% 20%",
-  evaluation: "50% 20%",
-  ghana: "50% 20%",
-  kenya: "50% 10%",
-  mali: "50% 20%",
-  mauritania: "50% 20%",
-  morocco: "50% 20%",
-  signing: "50% 20%",
-  seedling: "50% 20%",
-  aboutHandover: "50% 20%",
-  aquacultureProcessing: "50% 20%",
-  blendedWorkshop: "50% 20%",
-  boardStrategy: "50% 20%",
-  careerGrowth: "50% 20%",
-  caseStudySession: "50% 20%",
-  contractFarming: "50% 20%",
-  cooperativeCertificates: "50% 20%",
-  documentSigning: "50% 20%",
-  webinarSession: "50% 15%",
-  farmerVoices: "50% 20%",
-  farmerBusinessSchool: "50% 20%",
-  fieldPractices: "50% 20%",
-  knowledgeClassroom: "50% 20%",
-  leadershipPresentation: "50% 15%",
-  multimediaTraining: "50% 20%",
-  onlineLearning: "50% 20%",
-  policyDialogue: "50% 20%",
-  regionalNetwork: "50% 20%",
-  researchMeeting: "50% 20%",
-  residentialClassroom: "50% 20%",
-  resultsCertificates: "50% 20%",
-  scholarshipCertificate: "50% 15%",
-  tailoredTraining: "50% 20%",
-  teamAssociates: "50% 20%",
-};
+// Every workshop photograph is pre-framed with face-safe headroom and horizontal balance.
+export const PHOTO_POSITION = Object.fromEntries(
+  Object.keys(IMG).map((key) => [key, "50% 0%"]),
+) as Record<ImgKey, string>;
+
 export const PULSE: Record<string, string> = { "2": assetUrl(pulse2.url) };
-export const PULSE_COVER: Record<string, string> = { "1": assetUrl(kenya.url), "2": assetUrl(pulse2Cover.url) };
+export const PULSE_COVER: Record<string, string> = { "1": wPulse1, "2": wPulse2 };
 export const STRUCTURE_CHARTS = {
   organizational: assetUrl(orgStructureImg.url),
   operational: assetUrl(opsStructureImg.url),
@@ -159,32 +122,60 @@ export const DOC_FILES: { url: string; name: string }[] = [
   { url: assetUrl(first12Plan.url), name: "IAPA-First-12-Months-Operationalisation-Plan.pdf" },
 ];
 
-import { NEW_BANNERS, type BannerSpec } from "@/components/iapa/banners";
-
-// Keep replacements separate from the generated banner inventory.
-const REFINED_BANNERS: Record<string, string> = {
-  about: refinedAbout.url,
-  abs: refinedAbs.url,
-  blended: refinedBlended.url,
-  events: refinedEvents.url,
-  "iapa-in-numbers": refinedNumbers.url,
-  "managing-board": refinedBoard.url,
-  offices: refinedOffices.url,
-  online: refinedOnline.url,
-  partners: refinedPartners.url,
-  residential: refinedResidential.url,
-  join: refinedJoin.url,
-  mauritania: refinedMedia.url,
-  fbs: refinedFbs.url,
+// Keep workshop banner replacements in the media registry instead of editing the generated inventory.
+const WORKSHOP_BANNERS: Record<string, string> = {
+  about: wAboutHandover,
+  abs: wAbs,
+  blended: wBlended,
+  burkina: wBurkina,
+  cameroon: wCameroon,
+  "case-studies": wCaseStudySession,
+  cbs: wCbs,
+  cf: wContractFarming,
+  events: wEvents,
+  fbs: wFbs,
+  gap: wFieldPractices,
+  ghana: wGhana,
+  "iapa-in-numbers": wIapaInNumbers,
+  "iapa-team": wTeamAssociates,
+  "impact-map": wImpactMap,
+  join: wJoin,
+  "key-documents": wDocumentSigning,
+  leadership: wLeadershipPresentation,
+  "managing-board": wBoardStrategy,
+  mauritania: wMauritania,
+  morocco: wMorocco,
+  multimedia: wMultimediaTraining,
+  newsletters: wNewsletters,
+  offices: wOffices,
+  online: wOnline,
+  partners: wPartners,
+  pbs: wPbs,
+  podcasts: wFarmerVoices,
+  "policy-briefs": wPolicyDialogue,
+  "press-releases": wSigning,
+  publications: wKnowledgeClassroom,
+  "research-papers": wResearchMeeting,
+  residential: wResidential,
+  scholarships: wScholarshipCertificate,
+  stories: wKenya,
+  "tailor-made": wTailoredTraining,
+  testimonials: wFarmerVoices,
+  vacancies: wCareerGrowth,
+  webinars: wWebinarSession,
 };
 
-/** Reviewed banner photographs with face-safe focal points and no mirroring. */
+/** Reviewed workshop banner photographs with face-safe headroom below the header and no mirroring. */
 export const BANNER: Record<string, BannerSpec> = Object.fromEntries(
-  Object.entries(NEW_BANNERS).map(([key, spec]) => [key, key === "home"
-    ? { src: assetUrl(homeCropRows.url), pos: "50% 62%" }
-    : { src: assetUrl(REFINED_BANNERS[key] ?? spec.src), pos: "70% 15%" }]),
+  Object.keys(NEW_BANNERS).map((key) => [
+    key,
+    key === "home"
+      ? { src: assetUrl(homeCropRows.url), pos: "50% 62%" }
+      : { src: WORKSHOP_BANNERS[key] ?? wGhana, pos: "50% 0%" },
+  ]),
 );
+
 export const bannerSpec = (key: string): BannerSpec =>
-  BANNER[key] ?? { src: IMG[key as ImgKey] ?? IMG.hero, pos: PHOTO_POSITION[key as ImgKey] ?? "50% 20%" };
+  BANNER[key] ?? { src: IMG[key as ImgKey] ?? IMG.hero, pos: PHOTO_POSITION[key as ImgKey] ?? "50% 0%" };
 export type BannerKey = "home" | "cameroon" | "morocco" | "mauritania" | "ghana" | "burkina" | "join";
 export type HeroKey = BannerKey | ImgKey;

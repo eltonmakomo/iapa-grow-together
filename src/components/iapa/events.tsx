@@ -36,7 +36,7 @@ function EventList({
         return (
           <li
             key={ev.slug}
-            className={`group relative overflow-hidden rounded-2xl border bg-card p-5 shadow-soft transition duration-300 hover:-translate-y-1 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-6 sm:p-6 ${upcoming ? "border-primary/25" : "border-border"}`}
+            className={`group relative overflow-hidden rounded-lg border bg-card p-5 shadow-soft transition duration-300 hover:-translate-y-1 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-6 sm:p-6 ${upcoming ? "border-primary/25" : "border-border"}`}
           >
             <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${upcoming ? "bg-primary" : "bg-border"}`} />
             <p className="flex flex-wrap items-center gap-2 font-extrabold text-primary">

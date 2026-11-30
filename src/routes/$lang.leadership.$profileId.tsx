@@ -45,7 +45,7 @@ function LeadershipDetailPage() {
             <ArrowLeft className="h-4 w-4" aria-hidden /> {ui.back}
           </Link>
           <div className="mt-8 grid gap-10 lg:grid-cols-[20rem_1fr] lg:items-start">
-            <div className="curve-card overflow-hidden bg-card">
+            <div className="curve-card overflow-hidden bg-card lg:sticky lg:top-32">
               <img src={profile.portraitUrl} alt={copy.name} className="aspect-square w-full object-cover object-top" />
               <div className="p-6">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{copy.role}</p>

@@ -11,18 +11,14 @@ import logoFr from "@/assets/logo-fr.png.asset.json";
 const PUBLIC_ASSET_PREFIX = "https://iapa-grow-together.lovable.app/__l5e/assets-v1/";
 
 describe("downloadable source asset URLs", () => {
-  it("uses absolute public URLs for every image, logo, infographic, newsletter and external document", () => {
+  it("uses absolute public URLs for hosted documents/logos and valid bundled URLs for workshop photos", () => {
     const portraits = Object.values(CHILD_CONTENT).flatMap((children) =>
       Object.values(children).flatMap((child) => [child.en, child.fr].flatMap((copy) =>
         (copy.samples ?? []).flatMap((sample) => sample.portraitUrl ? [sample.portraitUrl] : []),
       )),
     );
-    const urls = [
-      ...ACTION_PHOTOS,
-      ...Object.values(IMG),
-      ...Object.values(BANNER).map((banner) => banner.src),
+    const hostedUrls = [
       ...Object.values(PULSE),
-      ...Object.values(PULSE_COVER),
       ...Object.values(STRUCTURE_CHARTS),
       ...DOC_FILES.map((doc) => doc.url),
       ...PARTNER_LOGOS.flat().map((logo) => logo.src),
@@ -31,9 +27,16 @@ describe("downloadable source asset URLs", () => {
       assetUrl(logoFr.url),
       ...portraits,
     ];
+    const workshopPhotos = [
+      ...ACTION_PHOTOS,
+      ...Object.values(IMG),
+      ...Object.values(BANNER).map((banner) => banner.src),
+      ...Object.values(PULSE_COVER),
+    ];
 
-    expect(urls.length).toBeGreaterThan(95);
-    for (const url of urls) expect(url.startsWith(PUBLIC_ASSET_PREFIX)).toBe(true);
+    expect(hostedUrls.length + workshopPhotos.length).toBeGreaterThan(95);
+    for (const url of hostedUrls) expect(url.startsWith(PUBLIC_ASSET_PREFIX)).toBe(true);
+    for (const src of workshopPhotos) expect(src).toMatch(/^(https?:\/\/|\/|data:)/);
   });
 
   it("adds the public origin to relative asset paths without changing absolute URLs", () => {

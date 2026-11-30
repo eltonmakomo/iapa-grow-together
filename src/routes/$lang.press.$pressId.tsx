@@ -55,7 +55,7 @@ function PressDetailPage() {
                 <p key={paragraph} className="mt-5 text-lg leading-relaxed text-muted-foreground">{paragraph}</p>
               ))}
             </div>
-            <div className="grid gap-6">
+            <div className="grid gap-6 lg:sticky lg:top-32">
               <Photo k={pr.img} lang={lang} ratio="aspect-[16/10]" />
               <div className="curve-card bg-card p-7">
                 <h2 className="text-2xl font-extrabold">{ui.highlights}</h2>

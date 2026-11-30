@@ -2,7 +2,7 @@ import { Link, useMatches } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type SVGProps } from "react";
 import { Globe, Menu, X, Plus, Search, ArrowUp, ArrowRight, ArrowUpRight, ChevronDown, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { navPage } from "@/lib/iapa-nav";
+import { childLabel, navPage } from "@/lib/iapa-nav";
 import brandPdf from "@/assets/brand-guidelines.pdf.asset.json";
 import { CONTACT, CONTENT, SOCIALS, type Lang } from "@/lib/iapa-content";
 import { PAGES, PAGE_SLUGS, type PageSlug } from "@/lib/iapa-pages";
@@ -62,7 +62,7 @@ function MegaPanel({ lang, slug, onNavigate }: { lang: Lang; slug: PageSlug; onN
   const p = PAGES[lang];
   return (
     <div id={`mega-${slug}`} className="mega-panel container-page absolute inset-x-0 top-full pt-3">
-      <div className="grid gap-8 rounded-3xl border border-border/60 bg-card/95 p-8 shadow-lift backdrop-blur-2xl backdrop-saturate-150 lg:grid-cols-[1.1fr_repeat(2,1fr)_1.1fr] lg:p-10">
+      <div className="grid gap-8 rounded-lg border border-border/60 bg-card/95 p-8 shadow-lift backdrop-blur-2xl backdrop-saturate-150 lg:grid-cols-[1.1fr_repeat(2,1fr)_1.1fr] lg:p-10">
         <div className="flex flex-col lg:border-r lg:pr-8">
           <p className="eyebrow text-xs">{p.nav[slug]}</p>
           <p className="mt-3 text-xl font-semibold leading-snug">{n.blurb[lang]}</p>
@@ -87,7 +87,7 @@ function MegaPanel({ lang, slug, onNavigate }: { lang: Lang; slug: PageSlug; onN
             </div>
           );
         })}
-        <img src={IMG[n.img]} alt="" loading="lazy" style={{ objectPosition: PHOTO_POSITION[n.img] }} className="hidden h-full max-h-64 w-full rounded-[1.5rem] object-cover lg:block" />
+        <img src={IMG[n.img]} alt="" loading="lazy" style={{ objectPosition: PHOTO_POSITION[n.img] }} className="hidden h-full max-h-64 w-full rounded-lg object-cover lg:block" />
       </div>
     </div>
   );
@@ -273,7 +273,24 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-sun">{p.footer.explore}</h2>
           <ul className="mt-4 space-y-2">
             <li><Link to="/$lang" params={{ lang }} className="hover:underline">{p.home}</Link></li>
-            {PAGE_SLUGS.map((s) => <li key={s}><Link to={pathFor(s)} params={{ lang }} className="hover:underline">{p.nav[s]}</Link></li>)}
+            {PAGE_SLUGS.map((s) => (
+              <li key={s}>
+                <Link to={pathFor(s)} params={{ lang }} className="hover:underline">{p.nav[s]}</Link>
+                {s === "our-work" && (
+                  <ul className="mt-1.5 ml-3 border-l border-forest-foreground/25 pl-3 text-sm text-forest-foreground/85">
+                    <li>
+                      <Link
+                        to="/$lang/$section/$child"
+                        params={{ lang, section: "our-work", child: "iapa-in-numbers" }}
+                        className="hover:text-forest-foreground hover:underline"
+                      >
+                        {childLabel("our-work", "iapa-in-numbers", lang)}
+                      </Link>
+                    </li>
+                  </ul>
+                )}
+              </li>
+            ))}
           </ul>
         </nav>
         <div className="min-w-0">
@@ -338,7 +355,7 @@ export function PageHero({ title, lead, img, children }: { eyebrow?: string; tit
   const source = bannerSpec(img);
   return (
     <section className="page-banner inside-banner relative isolate w-full overflow-hidden bg-banner-night text-forest-foreground">
-      <img src={source.src} alt="" fetchPriority="high" data-flip={source.flip ? "true" : undefined} style={{ objectPosition: source.pos }} className={`absolute inset-0 -z-10 h-full w-full object-cover origin-top ${source.flip ? "-scale-x-100" : ""}`} />
+      <img src={source.src} alt="" loading="eager" fetchPriority="high" data-flip={source.flip ? "true" : undefined} style={{ objectPosition: source.pos }} className={`absolute inset-0 -z-10 h-full w-full object-cover origin-top ${source.flip ? "-scale-x-100" : ""}`} />
       <div className="photo-scrim absolute inset-0 -z-10" />
       <div className="banner-content container-page">
         <PageBreadcrumbs inBanner />
@@ -393,17 +410,31 @@ export function ResultsSummary({ lang }: { lang: Lang }) {
     <div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {w.headlineStats.map(([n, d, tone]) => (
-          <li key={d} className="curve-card flex flex-col justify-between border bg-background p-6">
-            <div>
-              <p className="text-4xl font-extrabold tracking-tight text-primary md:text-5xl"><CountUp value={n} /></p>
-              <p className="mt-2 text-sm leading-snug text-muted-foreground">{d}</p>
-            </div>
-            <span className="mt-5 inline-block w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-secondary-foreground">{tags[tone]}</span>
+          <li key={d}>
+            <Link
+              to="/$lang/$section/$child"
+              params={{ lang, section: "our-work", child: "iapa-in-numbers" }}
+              hash={tone === "own" ? "iapa-today" : "shared-results"}
+              className="curve-card group flex h-full flex-col justify-between border bg-background p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/40"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-4xl font-extrabold tracking-tight text-primary md:text-5xl"><CountUp value={n} /></p>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-primary/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
+                </div>
+                <p className="mt-2 text-sm leading-snug text-muted-foreground">{d}</p>
+              </div>
+              <span className="mt-5 inline-block w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-secondary-foreground">{tags[tone]}</span>
+            </Link>
           </li>
         ))}
       </ul>
-      <Link to="/$lang/$section/$child" params={{ lang, section: "our-work", child: "iapa-in-numbers" }} className="group mt-6 inline-flex items-center gap-1.5 font-bold text-primary underline-offset-4 hover:underline">
-        {w.viewAll} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+      <Link
+        to="/$lang/$section/$child"
+        params={{ lang, section: "our-work", child: "iapa-in-numbers" }}
+        className="group mt-7 inline-flex items-center gap-2 rounded-full border-2 border-primary bg-background px-6 py-3 font-bold text-primary"
+      >
+        {w.viewAll} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
       </Link>
     </div>
   );

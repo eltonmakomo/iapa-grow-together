@@ -7,7 +7,7 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefe
 export function useSiteMotion() {
   const path = useMatches().at(-1)?.pathname;
   useEffect(() => {
-    if (reduced()) return;
+    if (reduced() || typeof IntersectionObserver === "undefined") return;
     const main = document.getElementById("main");
     if (!main) return;
     const els = Array.from(
@@ -52,9 +52,11 @@ export function useSiteMotion() {
 export function CountUp({ value }: { value: string }) {
   const m = value.match(/^(\D*?)(\d[\d,.\s\u00a0\u202f]*\d|\d)(.*)$/);
   const ref = useRef<HTMLSpanElement>(null);
+  const animatedRef = useRef(false);
   const [shown, setShown] = useState(value);
   useEffect(() => {
-    if (!m || reduced() || !ref.current) return;
+    setShown(value);
+    if (!m || reduced() || !ref.current || animatedRef.current || typeof IntersectionObserver === "undefined") return;
     const pre = m[1] ?? "", numStr = m[2] ?? "0", post = m[3] ?? "";
     // "1,5" is a French decimal comma; "1,200" is a thousands separator.
     const decComma = /,\d{1,2}$/.test(numStr);
@@ -70,19 +72,22 @@ export function CountUp({ value }: { value: string }) {
       const g = sep && target >= 1000 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : i;
       return pre + g + (d ? decMark + d : "") + post;
     };
-    setShown(fmt(0));
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting) return;
+      if (!e?.isIntersecting || animatedRef.current) return;
+      animatedRef.current = true;
       io.disconnect();
-      const t0 = performance.now(), dur = 1600;
+      const t0 = performance.now(), dur = 1200;
       const tick = (t: number) => {
         const p = Math.min(1, (t - t0) / dur);
-        setShown(p < 1 ? fmt(target * (1 - Math.pow(1 - p, 3))) : value);
+        const raw = target * (1 - Math.pow(1 - p, 3));
+        const minNonZero = dec > 0 ? Math.pow(10, -dec) : 1;
+        const current = target >= minNonZero ? Math.max(minNonZero, raw) : raw;
+        setShown(p < 1 ? fmt(current) : value);
         if (p < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
+    }, { threshold: 0.15 });
     io.observe(ref.current);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
     // eslint-disable-next-line react-hooks/exhaustive-deps

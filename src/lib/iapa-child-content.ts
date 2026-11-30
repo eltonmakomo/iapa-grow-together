@@ -149,8 +149,8 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
     },
     "iapa-in-numbers": {
       img: "resultsCertificates",
-      en: { lead: "A transparent view of IAPA's own network, shared ABF-GIZ results and ambitions for 2030." },
-      fr: { lead: "Une lecture transparente du réseau propre à l'IAPA, des résultats partagés avec ABF-GIZ et des ambitions 2030." },
+      en: { lead: "A transparent view of IAPA's own network, shared ABF-GIZ results and our ambitions for 2030." },
+      fr: { lead: "Une lecture transparente du réseau propre à l'IAPA, des résultats partagés avec ABF-GIZ et de nos ambitions pour 2030." },
     },
     testimonials: {
       img: "farmerVoices",

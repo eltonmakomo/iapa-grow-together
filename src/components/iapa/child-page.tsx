@@ -9,6 +9,7 @@ import { AfricaImpactMap } from "@/components/iapa/africa-map";
 import { EventsSections } from "@/components/iapa/events";
 import { FormDialog, NewsletterInlineForm } from "@/components/iapa/forms";
 import { PulseIssuesGrid } from "@/components/iapa/pulse-issues";
+import { IapaInNumbersLanding } from "@/components/iapa/iapa-in-numbers";
 import { PageHero, Photo, ResultsBlock, SectionHead } from "@/components/iapa/site";
 import { PartnerStrip } from "@/components/iapa/partner-logos";
 import { SampleShowcase } from "@/components/iapa/sample-showcase";
@@ -32,12 +33,12 @@ function FeatureBody({ lang, title, copy, child }: { lang: Lang; title: string; 
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-        <div>
+        <div className="lg:sticky lg:top-32">
           <SectionHead title={copy.heading ?? title} />
           {copy.body?.map((text) => <p key={text} className="mt-5 text-lg leading-relaxed text-muted-foreground">{text}</p>)}
         </div>
         {copy.points && (
-          <div className="curve-card bg-card p-7">
+          <div className="curve-card bg-card p-7 lg:sticky lg:top-32">
             <h3 className="text-2xl font-extrabold">{ui.highlights}</h3>
             <ul className="mt-6 grid gap-4">
               {copy.points.map((point) => (
@@ -51,7 +52,7 @@ function FeatureBody({ lang, title, copy, child }: { lang: Lang; title: string; 
         )}
       </div>
       {copy.samples && <SampleShowcase lang={lang} kind={copy.sampleKind} items={copy.samples} child={child} />}
-      {copy.note && <p className="mt-6 rounded-2xl bg-secondary p-5 font-semibold text-secondary-foreground">{copy.note}</p>}
+      {copy.note && <p className="mt-6 rounded-lg bg-secondary p-5 font-semibold text-secondary-foreground">{copy.note}</p>}
     </>
   );
 }
@@ -64,21 +65,21 @@ function WhoBody({ lang, child }: { lang: Lang; child: string }) {
     return <FeatureBody lang={lang} title={childLabel("who-we-are", child, lang)} copy={childContent("who-we-are", child, lang)} child={child} />;
   }
   if (child === "about") return <>
-    <div className="grid gap-10 lg:grid-cols-2">
-      <div><SectionHead title={p.whyTitle} />{[...p.why, ...t.body].map((text) => <p key={text} className="mt-5 text-lg leading-relaxed text-muted-foreground">{text}</p>)}</div>
-      <div className="grid gap-4">{[[t.vision, t.visionText], [t.mission, t.missionText], [p.motto, CONTENT[lang].footer.motto]].map(([title, text]) => <div key={title} className="rounded-2xl border-l-4 border-sun bg-card p-6 shadow-soft"><h3 className="text-sm font-extrabold uppercase tracking-wider text-primary">{title}</h3><p className="mt-2 text-lg leading-relaxed">{text}</p></div>)}</div>
+    <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div className="lg:sticky lg:top-32"><SectionHead title={p.whyTitle} />{[...p.why, ...t.body].map((text) => <p key={text} className="mt-5 text-lg leading-relaxed text-muted-foreground">{text}</p>)}</div>
+      <div className="grid gap-4 lg:sticky lg:top-32">{[[t.vision, t.visionText], [t.mission, t.missionText], [p.motto, CONTENT[lang].footer.motto]].map(([title, text]) => <div key={title} className="rounded-lg border-l-4 border-sun bg-card p-6 shadow-soft"><h3 className="text-sm font-extrabold uppercase tracking-wider text-primary">{title}</h3><p className="mt-2 text-lg leading-relaxed">{text}</p></div>)}</div>
     </div>
     <div className="mt-14"><SectionHead eyebrow={t.pillarsEyebrow} title={t.pillarsTitle} /><PairCards items={t.pillars} /></div>
   </>;
   if (child === "managing-board") return <>
     <SectionHead eyebrow={p.govTitle} title={p.orgStructureTitle} lead={p.orgStructureLead} />
-    <figure className="mt-8 overflow-hidden rounded-2xl border bg-card p-3 shadow-soft sm:p-5">
-      <img src={STRUCTURE_CHARTS.organizational} alt={`${p.orgStructureTitle} — ${p.orgStructureLead}`} className="block h-auto w-full rounded-xl" />
+    <figure className="mt-8 overflow-hidden rounded-lg border bg-card p-3 shadow-soft sm:p-5">
+      <img src={STRUCTURE_CHARTS.organizational} alt={`${p.orgStructureTitle} — ${p.orgStructureLead}`} className="block h-auto w-full rounded-lg" />
     </figure>
     <div className="mt-14">
       <SectionHead eyebrow={p.govTitle} title={p.opsStructureTitle} lead={p.opsStructureLead} />
-      <figure className="mt-8 overflow-hidden rounded-2xl border bg-card p-3 shadow-soft sm:p-5">
-        <img src={STRUCTURE_CHARTS.operational} alt={`${p.opsStructureTitle} — ${p.opsStructureLead}`} loading="lazy" className="block h-auto w-full rounded-xl" />
+      <figure className="mt-8 overflow-hidden rounded-lg border bg-card p-3 shadow-soft sm:p-5">
+        <img src={STRUCTURE_CHARTS.operational} alt={`${p.opsStructureTitle} — ${p.opsStructureLead}`} loading="lazy" className="block h-auto w-full rounded-lg" />
       </figure>
     </div>
   </>;
@@ -208,6 +209,14 @@ function ChildBody({ lang, slug, child }: { lang: Lang; slug: PageSlug; child: s
 export function ChildPage({ lang, slug, child }: { lang: Lang; slug: PageSlug; child: string }) {
   const p = PAGES[lang];
   const copy = childContent(slug, child, lang);
+  if (slug === "our-work" && child === "iapa-in-numbers") {
+    return (
+      <>
+        <PageHero eyebrow={p.nav[slug]} title={childLabel(slug, child, lang)} lead={copy.lead} img={childHero(slug, child)} />
+        <IapaInNumbersLanding lang={lang} />
+      </>
+    );
+  }
   const hasContentAnchor = slug === "media";
   const contentId = `media-${child}`;
   return <>

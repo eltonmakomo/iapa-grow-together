@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { ACTION_UI } from "@/lib/iapa-content";
 import { PAGES } from "@/lib/iapa-pages";
 import { childLabel } from "@/lib/iapa-nav";
 import { PRESS_DETAILS } from "@/lib/iapa-details";
-import { ActionGallery } from "@/components/iapa/action-gallery";
 import { EventsSections } from "@/components/iapa/events";
 import { PageHero, SectionHead, asLang, pageHead } from "@/components/iapa/site";
 import { IMG, PHOTO_POSITION } from "@/components/iapa/media";
@@ -26,8 +24,7 @@ function Media() {
           <EventsSections lang={lang} />
         </div>
       </section>
-      <ActionGallery lang={lang} title={ACTION_UI[lang].galleryTitle} id="photo-gallery" headingId="photo-gallery-title" />
-      <section id="press-releases" className="bg-card py-16 md:py-24">
+      <section id="press-releases" className="py-16 md:py-24">
         <div className="container-page">
           <SectionHead title={childLabel("media", "press-releases", lang)} />
           <ul className="mt-8 grid gap-6 md:grid-cols-2">
@@ -35,7 +32,7 @@ function Media() {
               const copy = pr[lang];
               return (
                 <li key={pr.slug}>
-                  <Link to="/$lang/press/$pressId" params={{ lang, pressId: pr.slug }} className="curve-card group block overflow-hidden bg-background transition hover:-translate-y-1">
+                  <Link to="/$lang/press/$pressId" params={{ lang, pressId: pr.slug }} className="curve-card group block overflow-hidden bg-card transition hover:-translate-y-1">
                     <img src={IMG[pr.img]} alt={copy.title} loading="lazy" style={{ objectPosition: PHOTO_POSITION[pr.img] }} className="aspect-[16/8] w-full object-cover object-top origin-top" />
                     <div className="p-7">
                       <p className="eyebrow">{copy.date}</p>
