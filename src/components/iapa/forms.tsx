@@ -11,6 +11,7 @@ const FORM_UI = {
     namePlaceholder: "e.g. Aminata Ouedraogo",
     email: "Email address",
     emailPlaceholder: "you@organisation.org",
+    newsletterEmailPlaceholder: "Email",
     org: "Organisation / Cooperative",
     orgPlaceholder: "Organisation or institution",
     country: "Country",
@@ -51,6 +52,7 @@ const FORM_UI = {
     namePlaceholder: "ex. Aminata Ouedraogo",
     email: "Adresse e-mail",
     emailPlaceholder: "vous@organisation.org",
+    newsletterEmailPlaceholder: "E-mail",
     org: "Organisation / Coopérative",
     orgPlaceholder: "Organisation ou institution",
     country: "Pays",
@@ -160,7 +162,7 @@ export function NewsletterInlineForm({ lang, dark = false }: { lang: Lang; dark?
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder={ui.emailPlaceholder}
+          placeholder={ui.newsletterEmailPlaceholder}
           className={`min-w-0 flex-1 rounded-full px-4 py-3 text-sm outline-none ${dark ? "bg-background text-foreground placeholder:text-muted-foreground sm:min-w-[16rem]" : "border border-border bg-background text-foreground"}`}
         />
         <button
