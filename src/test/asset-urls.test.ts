@@ -7,6 +7,7 @@ import { ACTION_PHOTOS } from "@/lib/iapa-action";
 import brandPdf from "@/assets/brand-guidelines.pdf.asset.json";
 import logoEn from "@/assets/logo-en.png.asset.json";
 import logoFr from "@/assets/logo-fr.png.asset.json";
+import homeCattle from "@/assets/banners/grazing-cattle.jpg.asset.json";
 
 const PUBLIC_ASSET_PREFIX = "https://iapa-grow-together.lovable.app/__l5e/assets-v1/";
 
@@ -25,6 +26,7 @@ describe("downloadable source asset URLs", () => {
       assetUrl(brandPdf.url),
       assetUrl(logoEn.url),
       assetUrl(logoFr.url),
+      assetUrl(homeCattle.url),
       ...portraits,
     ];
     const workshopPhotos = [
