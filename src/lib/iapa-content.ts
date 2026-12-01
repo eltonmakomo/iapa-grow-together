@@ -38,7 +38,7 @@ const en = {
     about: "About IAPA",
     join: "Join IAPA",
     partner: "Partner with Us",
-    photoAlt: "Lush green maize plants growing in a field",
+    photoAlt: "Brown cattle eating fresh green grass on a farm",
   },
   who: {
     eyebrow: "Who we are",
@@ -194,7 +194,7 @@ const fr: Content = {
     about: "À propos de l'IAPA",
     join: "Rejoindre l'IAPA",
     partner: "Devenir partenaire",
-    photoAlt: "Des plants de maïs verdoyants dans un champ",
+    photoAlt: "Des bovins bruns mangeant de l'herbe fraîche dans une ferme",
   },
   who: {
     eyebrow: "Qui sommes-nous",

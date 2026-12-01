@@ -1,6 +1,6 @@
 import { assetUrl } from "@/lib/asset-url";
 import { NEW_BANNERS, type BannerSpec } from "@/components/iapa/banners";
-import homeCropRows from "@/assets/banners/home-crop-rows.jpg.asset.json";
+import homeCattle from "@/assets/banners/grazing-cattle.jpg.asset.json";
 import pulse2 from "@/assets/pulse-2.pdf.asset.json";
 import pulse3 from "@/assets/pulse-3.pdf.asset.json";
 import strategicPlan from "@/assets/iapa-strategic-plan-2026-2030.pdf.asset.json";
@@ -170,7 +170,7 @@ export const BANNER: Record<string, BannerSpec> = Object.fromEntries(
   Object.keys(NEW_BANNERS).map((key) => [
     key,
     key === "home"
-      ? { src: assetUrl(homeCropRows.url), pos: "50% 62%" }
+      ? { src: assetUrl(homeCattle.url), pos: "50% 55%" }
       : { src: WORKSHOP_BANNERS[key] ?? wGhana, pos: "50% 0%" },
   ]),
 );
