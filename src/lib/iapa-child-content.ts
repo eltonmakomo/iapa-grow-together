@@ -8,7 +8,7 @@ import grace from "@/assets/leadership/grace.webp.asset.json";
 import daniel from "@/assets/leadership/daniel.webp.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 
-export type SampleKind = "podcast" | "webinar" | "multimedia" | "publication" | "testimonial" | "profile" | "opportunity";
+export type SampleKind = "podcast" | "webinar" | "multimedia" | "publication" | "profile" | "opportunity";
 export type SampleItem = {
   title: string;
   name?: string;
@@ -38,7 +38,6 @@ export type ChildPageContent = { img: HeroKey; en: ChildCopy; fr: ChildCopy };
 export const CHILD_UI = {
   en: {
     highlights: "What you'll find",
-    browsePublications: "Browse publications",
     browseRecordings: "Browse recordings",
     browseMultimedia: "Explore multimedia",
     browsePodcasts: "Browse episodes",
@@ -50,7 +49,6 @@ export const CHILD_UI = {
   },
   fr: {
     highlights: "Ce que vous trouverez",
-    browsePublications: "Explorer les publications",
     browseRecordings: "Explorer les enregistrements",
     browseMultimedia: "Explorer le multimédia",
     browsePodcasts: "Explorer les épisodes",
@@ -159,24 +157,12 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
         heading: "Voices from training and partnership",
         body: ["Practitioners, partner institutions and certified trainers share how IAPA's hands-on Business School approaches change day-to-day agribusiness decisions.", "These perspectives highlight the value of adapted exercises, structured supervision and peer learning across African value chains."],
         points: ["Participant learning experiences", "Partner perspectives on collaboration", "Trainer reflections on quality and inclusion"],
-        sampleKind: "testimonial",
-        samples: [
-          { title: "“Calculating real margins in the classroom changed how our cooperative plans each harvest.”", meta: "Farmer Business School · Coffee value chain", byline: "Cooperative Training Participant, Central Africa", date: "2026", text: "Working through seasonal cash-flow calendars and input cost sheets made farm economics concrete for every producer in the group." },
-          { title: "“Co-designing the curriculum kept our women processors and local market realities at the centre.”", meta: "Processor Business School · Institutional Partner", byline: "Value Chain Programme Lead, West Africa", date: "2026", text: "IAPA Master Trainers worked closely with our field officers to test every exercise before scaling the training nationally." },
-          { title: "“Post-training coaching and field observation gave me the confidence to lead sessions independently.”", meta: "Training of Trainers · Certified Facilitator", byline: "Agribusiness Trainer, Sahel Region", date: "2026", text: "Structured feedback during live farmer sessions helped refine adult-learning facilitation and keep women and youth actively engaged." },
-        ],
       },
       fr: {
         lead: "Les points de vue des personnes qui apprennent, collaborent et travaillent avec l'IAPA.",
         heading: "Des voix issues de la formation et du partenariat",
         body: ["Praticiens, partenaires institutionnels et formateurs certifiés partagent la manière dont les approches Business School transforment la prise de décision au quotidien.", "Leurs retours soulignent l'importance des exercices adaptés, de la supervision terrain et de l'apprentissage entre pairs."],
         points: ["Expériences d'apprentissage des participants", "Points de vue des partenaires", "Réflexions des formateurs sur la qualité et l'inclusion"],
-        sampleKind: "testimonial",
-        samples: [
-          { title: "« Calculer nos vraies marges en atelier a transformé la façon dont notre coopérative prépare chaque campagne. »", meta: "Farmer Business School · Filière café", byline: "Participant de coopérative, Afrique centrale", date: "2026", text: "Les calendriers de trésorerie saisonniers et les fiches de coûts d'intrants ont rendu l'économie agricole concrète pour chaque producteur." },
-          { title: "« La co-conception du curriculum a placé nos transformatrices et les réalités du marché local au centre. »", meta: "Processor Business School · Partenaire institutionnel", byline: "Responsable programme filières, Afrique de l'Ouest", date: "2026", text: "Les Maîtres Formateurs de l'IAPA ont testé chaque exercice avec nos équipes terrain avant le déploiement à l'échelle nationale." },
-          { title: "« La supervision post-formation m'a donné l'assurance nécessaire pour animer mes sessions en autonomie. »", meta: "Formation de formateurs · Animateur certifié", byline: "Formateur en agribusiness, Région Sahel", date: "2026", text: "Les retours structurés en situation réelle ont renforcé l'animation participative et l'implication active des femmes et des jeunes." },
-        ],
       },
     },
   },
@@ -333,11 +319,6 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
     },
   },
   "knowledge-hub": {
-    publications: {
-      img: "knowledgeClassroom",
-      en: { lead: "Read IAPA Pulse online or download issues for field stories, partnerships and network news.", heading: "Field stories and news from the IAPA network" },
-      fr: { lead: "Lisez IAPA Pulse en ligne ou téléchargez les numéros pour suivre les histoires de terrain et les nouvelles du réseau.", heading: "Récits de terrain et actualités du réseau IAPA" },
-    },
     "key-documents": {
       img: "documentSigning",
       en: { lead: "The strategic and operational documents that guide IAPA's priorities and implementation.", heading: "Strategy & operational documents" },

@@ -5,13 +5,14 @@ import { childLabel } from "@/lib/iapa-nav";
 import { PAGES, type PageSlug } from "@/lib/iapa-pages";
 import { CHILD_CONTENT, CHILD_UI, childContent, childHero, type ChildCopy } from "@/lib/iapa-child-content";
 import { PRESS_DETAILS } from "@/lib/iapa-details";
+import { AboutIapaSections } from "@/components/iapa/about-sections";
 import { AfricaImpactMap } from "@/components/iapa/africa-map";
 import { EventsSections } from "@/components/iapa/events";
 import { FormDialog, NewsletterInlineForm } from "@/components/iapa/forms";
 import { PulseIssuesGrid } from "@/components/iapa/pulse-issues";
 import { IapaInNumbersLanding } from "@/components/iapa/iapa-in-numbers";
 import { PageHero, Photo, ResultsBlock, SectionHead } from "@/components/iapa/site";
-import { PartnerStrip } from "@/components/iapa/partner-logos";
+import { PartnersContent } from "@/components/iapa/partner-logos";
 import { SampleShowcase } from "@/components/iapa/sample-showcase";
 import { DOC_FILES, IMG, STRUCTURE_CHARTS, type ImgKey } from "@/components/iapa/media";
 
@@ -64,13 +65,6 @@ function WhoBody({ lang, child }: { lang: Lang; child: string }) {
   if (child === "leadership" || child === "iapa-team") {
     return <FeatureBody lang={lang} title={childLabel("who-we-are", child, lang)} copy={childContent("who-we-are", child, lang)} child={child} />;
   }
-  if (child === "about") return <>
-    <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-      <div className="lg:sticky lg:top-32"><SectionHead title={p.whyTitle} />{[...p.why, ...t.body].map((text) => <p key={text} className="mt-5 text-lg leading-relaxed text-muted-foreground">{text}</p>)}</div>
-      <div className="grid gap-4 lg:sticky lg:top-32">{[[t.vision, t.visionText], [t.mission, t.missionText], [p.motto, CONTENT[lang].footer.motto]].map(([title, text]) => <div key={title} className="rounded-lg border-l-4 border-sun bg-card p-6 shadow-soft"><h3 className="text-sm font-extrabold uppercase tracking-wider text-primary">{title}</h3><p className="mt-2 text-lg leading-relaxed">{text}</p></div>)}</div>
-    </div>
-    <div className="mt-14"><SectionHead eyebrow={t.pillarsEyebrow} title={t.pillarsTitle} /><PairCards items={t.pillars} /></div>
-  </>;
   if (child === "managing-board") return <>
     <SectionHead eyebrow={p.govTitle} title={p.orgStructureTitle} lead={p.orgStructureLead} />
     <figure className="mt-8 overflow-hidden rounded-lg border bg-card p-3 shadow-soft sm:p-5">
@@ -83,7 +77,7 @@ function WhoBody({ lang, child }: { lang: Lang; child: string }) {
       </figure>
     </div>
   </>;
-  if (child === "partners") return <><PartnerStrip lang={lang} /><div className="mt-12"><SectionHead title={w.inViewTitle} /><PairCards items={w.inView.map(([name, text]) => [name, text])} /></div></>;
+  if (child === "partners") return <PartnersContent lang={lang} />;
   return <>
     <div className="curve-card bg-primary p-7 text-primary-foreground"><p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider"><MapPin className="h-4 w-4" aria-hidden />{p.hq}</p><p className="mt-2 text-xl font-extrabold">{CONTACT.address}</p></div>
     <div className="mt-10"><SectionHead title={t.regionsTitle} /><AfricaImpactMap lang={lang} /></div>
@@ -93,15 +87,47 @@ function WhoBody({ lang, child }: { lang: Lang; child: string }) {
 function WorkBody({ lang, child }: { lang: Lang; child: string }) {
   const w = CONTENT[lang].work;
   const p = PAGES[lang].work;
+  const a = PAGES[lang].arch;
   if (child === "impact-map") return <><SectionHead title={p.mapTitle} lead={p.mapNote} /><AfricaImpactMap lang={lang} /></>;
   if (child === "iapa-in-numbers") return <><SectionHead title={w.resultsTitle} lead={w.resultsNote} /><div className="mt-8"><ResultsBlock lang={lang} /></div></>;
+  if (child === "testimonials") {
+    return (
+      <>
+        <FeatureBody lang={lang} title={childLabel("our-work", child, lang)} copy={childContent("our-work", child, lang)} child={child} />
+        <div className="curve-card mt-10 flex flex-col gap-4 bg-secondary p-7 md:flex-row md:items-center md:justify-between">
+          <p className="text-muted-foreground">{a.testimonialsText}</p>
+          <FormDialog
+            lang={lang}
+            formType="testimonial"
+            triggerLabel={a.shareCta}
+            title={a.shareCta}
+            description={a.testimonialsText}
+            triggerClassName="inline-flex shrink-0 rounded-full bg-primary px-6 py-3 font-extrabold text-primary-foreground hover:brightness-110"
+          />
+        </div>
+      </>
+    );
+  }
   return <FeatureBody lang={lang} title={childLabel("our-work", child, lang)} copy={childContent("our-work", child, lang)} child={child} />;
 }
+
+const TRAINING_BODY_PHOTO: Record<string, ImgKey> = {
+  fbs: "robusta",
+  cbs: "mali",
+  pbs: "mauritania",
+  abs: "spirulina",
+  cf: "civ",
+  gap: "chadSup",
+  online: "webinarSession",
+  residential: "burkinaSession",
+  blended: "multimediaTraining",
+  "tailor-made": "burkinaMaize",
+};
 
 function TrainingBody({ lang, child }: { lang: Lang; child: string }) {
   const title = childLabel("training", child, lang);
   const copy = childContent("training", child, lang);
-  const rawImg = CHILD_CONTENT.training[child]?.img;
+  const rawImg = TRAINING_BODY_PHOTO[child] ?? CHILD_CONTENT.training[child]?.img;
   const img: ImgKey = rawImg && rawImg in IMG ? (rawImg as ImgKey) : "burkina";
   const ui = lang === "fr"
     ? { back: "Retour aux formations", cta: "Demander une formation / S'inscrire", desc: "Indiquez vos besoins et votre pays ; le Secrétariat exécutif vous répondra avec un plan adapté." }
@@ -135,15 +161,6 @@ function TrainingBody({ lang, child }: { lang: Lang; child: string }) {
 }
 
 function KnowledgeHubBody({ lang, child }: { lang: Lang; child: string }) {
-  if (child === "publications") {
-    const h = CONTENT[lang].hub;
-    return (
-      <>
-        <SectionHead title={h.title} lead={h.lead} />
-        <PulseIssuesGrid lang={lang} />
-      </>
-    );
-  }
   if (child === "key-documents") {
     const m = PAGES[lang].media;
     return <>
@@ -166,9 +183,9 @@ function KnowledgeHubBody({ lang, child }: { lang: Lang; child: string }) {
     return <>
       <SectionHead title={h.title} lead={h.lead} />
       <PulseIssuesGrid lang={lang} />
-      <div className="curve-card mt-12 flex flex-col gap-6 bg-primary p-8 text-primary-foreground md:flex-row md:items-center md:justify-between">
-        <div><h3 className="text-2xl font-extrabold">{sub.title}</h3><p className="mt-1 opacity-90">{sub.text}</p></div>
-        <NewsletterInlineForm lang={lang} dark />
+      <div className="curve-card mt-12 flex flex-col gap-6 bg-primary p-8 text-primary-foreground lg:flex-row lg:items-center lg:justify-between">
+        <div className="shrink-0"><h3 className="text-2xl font-extrabold">{sub.title}</h3><p className="mt-1 opacity-90">{sub.text}</p></div>
+        <div className="w-full lg:flex lg:flex-1 lg:justify-end"><NewsletterInlineForm lang={lang} dark /></div>
       </div>
     </>;
   }
@@ -209,6 +226,14 @@ function ChildBody({ lang, slug, child }: { lang: Lang; slug: PageSlug; child: s
 export function ChildPage({ lang, slug, child }: { lang: Lang; slug: PageSlug; child: string }) {
   const p = PAGES[lang];
   const copy = childContent(slug, child, lang);
+  if (slug === "who-we-are" && child === "about") {
+    return (
+      <>
+        <PageHero eyebrow={p.nav[slug]} title={childLabel(slug, child, lang)} lead={copy.lead} img={childHero(slug, child)} />
+        <AboutIapaSections lang={lang} />
+      </>
+    );
+  }
   if (slug === "our-work" && child === "iapa-in-numbers") {
     return (
       <>

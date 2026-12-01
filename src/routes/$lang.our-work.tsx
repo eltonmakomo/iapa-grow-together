@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Quote } from "lucide-react";
 import { CONTENT } from "@/lib/iapa-content";
 import { childLabel } from "@/lib/iapa-nav";
 import { PAGES } from "@/lib/iapa-pages";
@@ -18,7 +17,6 @@ function OurWork() {
   const w = CONTENT[lang].work;
   const p = PAGES[lang].work;
   const a = PAGES[lang].arch;
-  const testimonials = childContent("our-work", "testimonials", lang).samples ?? [];
   return (
     <>
       <PageHero eyebrow={w.eyebrow} title={w.title} lead={p.lead} img="cameroon" />
@@ -49,19 +47,7 @@ function OurWork() {
               triggerClassName="inline-flex rounded-full bg-primary px-6 py-3 font-extrabold text-primary-foreground hover:brightness-110"
             />
           </div>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
-            {testimonials.map((item) => (
-              <li key={item.title} className="curve-card flex h-full flex-col bg-background p-7">
-                <Quote className="h-8 w-8 text-sun" aria-hidden />
-                <blockquote className="mt-4 flex-1 text-lg font-bold leading-snug">{item.title}</blockquote>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                <div className="mt-5 border-t pt-4">
-                  {item.byline && <p className="font-extrabold text-primary">{item.byline}</p>}
-                  <p className="text-xs font-semibold text-muted-foreground">{item.meta}{item.date ? ` · ${item.date}` : ""}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-8 rounded-lg bg-secondary p-6 text-muted-foreground">{a.testimonialsText}</p>
         </div>
       </section>
     </>

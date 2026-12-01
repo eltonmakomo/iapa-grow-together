@@ -99,3 +99,24 @@ export function PartnerStrip({ lang }: { lang: Lang }) {
     </div>
   );
 }
+
+/** Full Partners & Funders + Partnerships in progress block shared between /who-we-are and /who-we-are/partners. */
+export function PartnersContent({ lang }: { lang: Lang }) {
+  const w = CONTENT[lang].work;
+  return (
+    <>
+      <PartnerStrip lang={lang} />
+      <div className="mt-12">
+        <h3 className="section-title text-2xl md:text-3xl">{w.inViewTitle}</h3>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {w.inView.map(([name, text]) => (
+            <li key={name} className="curve-card bg-card p-6">
+              <h4 className="text-lg font-extrabold text-primary">{name}</h4>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}

@@ -561,29 +561,6 @@ export const LEADERSHIP_PROFILES: readonly LeadershipProfileDetail[] = [
   },
 ];
 
-export const PULSE_ISSUE_1_READER: Record<Lang, { title: string; subtitle: string; sections: { heading: string; text: string }[]; note: string }> = {
-  en: {
-    title: "IAPA Pulse — Issue 1 (January 2026)",
-    subtitle: "Foundations of a pan-African network",
-    sections: [
-      { heading: "From Johannesburg to Aburi", text: "Tracing how agribusiness Master Trainers from more than 20 countries moved from the September 2023 founding conference in Johannesburg and the July 2024 Constituent General Assembly to the 2025 Ordinary General Assembly in Aburi, Ghana." },
-      { heading: "Five regions, one practitioner network", text: "Introducing IAPA's five regional focal-point networks — North Africa, Francophone West Africa, Anglophone West & Central Africa, East Africa and Southern Africa — uniting 63 registered founding members and 75+ Master Trainers." },
-      { heading: "Setting the 2026–2030 Strategic Plan in motion", text: "Previewing IAPA's three strategic pillars: Institutional Capacity Strengthening, Inclusive Agribusiness Development, and Partnerships & Networking, alongside preparations for legal registration in Accra." },
-    ],
-    note: "Online edition summary. Upload the Issue 1 PDF anytime to enable direct PDF download alongside Issue 2.",
-  },
-  fr: {
-    title: "IAPA Pulse — Numéro 1 (Janvier 2026)",
-    subtitle: "Les fondations d'un réseau panafricain",
-    sections: [
-      { heading: "De Johannesburg à Aburi", text: "Retour sur le parcours des Maîtres Formateurs de plus de 20 pays, de la conférence fondatrice de septembre 2023 à Johannesburg et l'Assemblée constitutive de juillet 2024 jusqu'à l'Assemblée générale ordinaire 2025 à Aburi, au Ghana." },
-      { heading: "Cinq régions, un réseau de praticiens", text: "Présentation des cinq réseaux de points focaux régionaux — Afrique du Nord, Afrique de l'Ouest francophone, Afrique de l'Ouest anglophone et centrale, Afrique de l'Est et Afrique australe — réunissant 63 membres fondateurs et plus de 75 Maîtres Formateurs." },
-      { heading: "Lancement du Plan stratégique 2026–2030", text: "Aperçu des trois piliers stratégiques de l'IAPA : renforcement institutionnel, développement inclusif de l'agribusiness et partenariats, en préparation de l'enregistrement légal à Accra." },
-    ],
-    note: "Synthèse de l'édition en ligne. Le PDF du numéro 1 pourra être ajouté dès qu'il sera transmis, aux côtés du numéro 2.",
-  },
-};
-
 export const getWhatWeDo = (slug: string) => WHAT_WE_DO_DETAILS.find((d) => d.slug === slug);
 export const getEventDetail = (slug: string) => EVENT_DETAILS.find((e) => e.slug === slug);
 export const getPressDetail = (slug: string) => PRESS_DETAILS.find((p) => p.slug === slug);

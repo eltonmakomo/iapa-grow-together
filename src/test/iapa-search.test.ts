@@ -18,10 +18,10 @@ describe("site search", () => {
     for (const lang of ["en", "fr"] as const) {
       const hubChildren = searchIndex(lang).filter((entry) => /knowledge-hub\//.test(entry.href)).map((entry) => entry.href);
       expect(hubChildren).toEqual([
-        "/$lang/knowledge-hub/publications",
         "/$lang/knowledge-hub/newsletters",
         "/$lang/knowledge-hub/key-documents",
       ]);
+      expect(searchIndex(lang).some((entry) => entry.href.includes("publications"))).toBe(false);
       expect(searchSite("Policy Briefs", lang)).toEqual([]);
       expect(searchSite("Podcasts", lang)).toEqual([]);
       const mediaChildren = searchIndex(lang).filter((entry) => /\/media\//.test(entry.href)).map((entry) => entry.href);

@@ -38,9 +38,9 @@ export const NAV: NavPage[] = [
   },
   {
     slug: "knowledge-hub", img: "mali",
-    blurb: { en: "Newsletters, publications and learning resources from the IAPA network.", fr: "Lettres, publications et ressources d'apprentissage du réseau IAPA." },
+    blurb: { en: "Newsletters and key documents from the IAPA network.", fr: "Lettres d'information et documents clés du réseau IAPA." },
     groups: [
-      { title: { en: "Publications", fr: "Publications" }, items: [c("publications", "Publications", "Publications"), c("newsletters", "Newsletters", "Lettres d'information"), c("key-documents", "Key IAPA Documents", "Documents clés de l'IAPA")] },
+      { title: { en: "Resources", fr: "Ressources" }, items: [c("newsletters", "Newsletters", "Lettres d'information"), c("key-documents", "Key IAPA Documents", "Documents clés de l'IAPA")] },
     ],
   },
   {

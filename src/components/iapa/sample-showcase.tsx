@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen, Briefcase, Calendar, Check, Download, FileText, GraduationCap, Mail, MapPin, Quote, X } from "lucide-react";
+import { BookOpen, Briefcase, Calendar, Check, Download, FileText, GraduationCap, Mail, MapPin, X } from "lucide-react";
 import type { Lang } from "@/lib/iapa-content";
 import type { SampleItem, SampleKind } from "@/lib/iapa-child-content";
 import { IMG, PHOTO_POSITION } from "@/components/iapa/media";
@@ -119,24 +119,6 @@ function PublicationGrid({ lang, items }: { lang: Lang; items: SampleItem[] }) {
   );
 }
 
-function TestimonialGrid({ items }: { items: SampleItem[] }) {
-  return (
-    <ul className="mt-10 grid gap-6 md:grid-cols-3">
-      {items.map((item) => (
-        <li key={item.title} className="curve-card flex h-full flex-col bg-card p-7">
-          <Quote className="h-8 w-8 text-sun" aria-hidden />
-          <blockquote className="mt-4 flex-1 text-lg font-bold leading-snug">{item.title}</blockquote>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-          <div className="mt-5 border-t pt-4">
-            {item.byline && <p className="font-extrabold text-primary">{item.byline}</p>}
-            <p className="text-xs font-semibold text-muted-foreground">{item.meta}{item.date ? ` · ${item.date}` : ""}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function OpportunityGrid({ lang, items, isScholarship }: { lang: Lang; items: SampleItem[]; isScholarship?: boolean }) {
   const ui = LABELS[lang];
   const Icon = isScholarship ? GraduationCap : Briefcase;
@@ -181,7 +163,6 @@ export function SampleShowcase({ lang, kind, items, child }: { lang: Lang; kind?
   if (kind === "podcast") return <PodcastPlayer lang={lang} items={items} />;
   if (kind === "webinar" || kind === "multimedia") return <VideoShowcase lang={lang} items={items} isMultimedia={kind === "multimedia"} />;
   if (kind === "publication") return <PublicationGrid lang={lang} items={items} />;
-  if (kind === "testimonial") return <TestimonialGrid items={items} />;
   if (kind === "profile") return <ProfileGrid lang={lang} items={items} />;
   return <OpportunityGrid lang={lang} items={items} isScholarship={child === "scholarships"} />;
 }

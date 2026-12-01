@@ -25,7 +25,6 @@ const UI = {
     jumpLabel: "On this page",
     sharedNote: "Results of the agribusiness approaches implemented by IAPA members under the ABF-GIZ programme.",
     satisfactionLabel: "Beneficiary satisfaction",
-    targetTag: "Target",
     horizonBadge: "2026 → 2030 Horizon",
     mapEyebrow: "Continental footprint",
     mapTeaser: "Focal points in 20+ countries across 5 African regions",
@@ -38,7 +37,6 @@ const UI = {
     jumpLabel: "Sur cette page",
     sharedNote: "Résultats des approches entrepreneuriales agricoles mises en œuvre par les membres de l'IAPA dans le cadre du programme ABF-GIZ.",
     satisfactionLabel: "Satisfaction des bénéficiaires",
-    targetTag: "Objectif",
     horizonBadge: "Horizon 2026 → 2030",
     mapEyebrow: "Présence continentale",
     mapTeaser: "Des points focaux dans plus de 20 pays à travers 5 régions africaines",
@@ -89,12 +87,7 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
 
       <section id="iapa-today" className="py-16 md:py-24">
         <div className="container-page">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHead eyebrow={w.own.tag} title={w.own.label} />
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-savanna px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-secondary-foreground">
-              01 · {w.own.tag}
-            </span>
-          </div>
+          <SectionHead title={w.own.label} />
 
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {w.ownStats.map(([n, d], i) => {
@@ -119,9 +112,6 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{d}</p>
                   </div>
-                  <span className="mt-6 inline-block w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-secondary-foreground">
-                    {w.own.tag}
-                  </span>
                 </li>
               );
             })}
@@ -151,12 +141,7 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
       <section id="shared-results" className="relative overflow-hidden bg-forest text-forest-foreground">
         <Arc className="-mt-px rotate-180 text-background" />
         <div className="container-page relative py-14 md:py-20">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHead light eyebrow={w.shared.tag} title={w.shared.label} />
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-forest-foreground/25 bg-forest-foreground/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-sun">
-              02 · {w.shared.tag}
-            </span>
-          </div>
+          <SectionHead light title={w.shared.label} />
 
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {w.sharedStats.map(([n, d], i) => {
@@ -188,9 +173,6 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
                       </div>
                     )}
                   </div>
-                  <span className="mt-6 inline-block w-fit rounded-full bg-forest-foreground/12 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-sun">
-                    {w.shared.tag}
-                  </span>
                 </li>
               );
             })}
@@ -226,8 +208,8 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
                       <span className="grid h-10 w-10 place-items-center rounded-xl border border-arid-ink/30 text-arid-ink transition group-hover:border-primary/50 group-hover:text-primary">
                         <Icon className="h-5 w-5" aria-hidden />
                       </span>
-                      <span className="rounded-full border border-arid-ink/35 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-arid-ink">
-                        {ui.targetTag}
+                      <span className="text-xs font-extrabold tracking-widest text-arid-ink/65">
+                        0{i + 1}
                       </span>
                     </div>
                     <p className="mt-6 text-4xl font-extrabold tracking-tight text-arid-ink md:text-5xl">

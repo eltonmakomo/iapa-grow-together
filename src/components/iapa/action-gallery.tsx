@@ -10,7 +10,13 @@ export function ActionGallery({ lang, title, id, headingId }: { lang: Lang; titl
           {ACTION_PHOTOS.map((src, i) => (
             <li key={src} className={i === 0 ? "col-span-2 row-span-2" : i === 3 ? "col-span-2" : i === 5 ? "md:col-span-3" : ""}>
               <figure className="curve-card h-full overflow-hidden bg-muted">
-                <img src={src} alt={`${ACTION_UI[lang].photo} ${i + 1}`} loading="lazy" className="h-full w-full object-cover object-top" />
+                <img
+                  src={src}
+                  alt={`${ACTION_UI[lang].photo} ${i + 1}`}
+                  loading="lazy"
+                  style={i === 5 ? { objectPosition: "50% 34%" } : undefined}
+                  className={`h-full w-full object-cover ${i === 5 ? "" : "object-top"}`}
+                />
               </figure>
             </li>
           ))}

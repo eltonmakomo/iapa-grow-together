@@ -11,7 +11,7 @@ const en = {
     "who-we-are": ["Who We Are — IAPA", "IAPA's story, vision, mission, values, governance, partners and regional network across Africa."],
     "our-work": ["Our Work — IAPA", "Advisory, curriculum adaptation, training at scale and member services, with results and partnerships."],
     training: ["Training & Approaches — IAPA", "Farmer, Cooperative, Processor and Aquaculture Business Schools, Inclusive Contract Farming and GAP."],
-    "knowledge-hub": ["Knowledge Hub — IAPA", "Download the IAPA Pulse newsletter and explore IAPA publications and resources."],
+    "knowledge-hub": ["Knowledge Hub — IAPA", "Download the IAPA Pulse newsletter and explore IAPA key documents and resources."],
     media: ["Media — IAPA", "IAPA milestones, events, press releases and key documents."],
     "join-us": ["Join Us — IAPA", "Become an IAPA member or partner, see opportunities and contact the Executive Secretariat."],
   } as Record<PageSlug, [string, string]>,
@@ -73,8 +73,7 @@ const en = {
   work: { lead: "We help partners scale proven agribusiness solutions and help members grow as professionals.", mapTitle: "Where we work", mapNote: "Countries with IAPA focal points, by region." },
   training: { lead: "Certified, practical and adult-centred entrepreneurial approaches that strengthen the skills, economic performance and resilience of farmers, cooperatives, processors and the service providers who support them." },
   hub: {
-    lead: "Newsletters, publications and learning resources from the IAPA network.",
-    publicationsTitle: "Publications",
+    lead: "Newsletters and key learning resources from the IAPA network.",
   },
   media: {
     lead: "Milestones, events and official news from IAPA.",
@@ -156,7 +155,7 @@ const fr: PagesContent = {
     "who-we-are": ["Qui sommes-nous — IAPA", "Histoire, vision, mission, valeurs, gouvernance, partenaires et réseau régional de l'IAPA en Afrique."],
     "our-work": ["Nos actions — IAPA", "Conseil, adaptation de curricula, formation à grande échelle et services aux membres, avec résultats et partenariats."],
     training: ["Formation et approches — IAPA", "Écoles d'entrepreneuriat agricole, coopératif, de transformation et aquacole, agriculture contractuelle et BPA."],
-    "knowledge-hub": ["Ressources — IAPA", "Téléchargez la lettre IAPA Pulse et découvrez les publications de l'IAPA."],
+    "knowledge-hub": ["Ressources — IAPA", "Téléchargez la lettre IAPA Pulse et consultez les documents clés de l'IAPA."],
     media: ["Médias — IAPA", "Étapes clés, événements, communiqués et documents clés de l'IAPA."],
     "join-us": ["Nous rejoindre — IAPA", "Devenez membre ou partenaire de l'IAPA, découvrez les opportunités et contactez le Secrétariat exécutif."],
   },
@@ -218,8 +217,7 @@ const fr: PagesContent = {
   work: { lead: "Nous aidons les partenaires à déployer des solutions éprouvées et les membres à grandir professionnellement.", mapTitle: "Où nous travaillons", mapNote: "Pays disposant de points focaux IAPA, par région." },
   training: { lead: "Des approches entrepreneuriales certifiées, pratiques et centrées sur l'adulte, qui renforcent les compétences, la performance économique et la résilience des producteurs, coopératives, transformateurs et prestataires qui les accompagnent." },
   hub: {
-    lead: "Lettres d'information, publications et ressources d'apprentissage du réseau IAPA.",
-    publicationsTitle: "Publications",
+    lead: "Lettres d'information et ressources d'apprentissage du réseau IAPA.",
   },
   media: {
     lead: "Étapes clés, événements et actualités officielles de l'IAPA.",

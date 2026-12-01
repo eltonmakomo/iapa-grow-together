@@ -2,7 +2,7 @@ import { Link, useMatches } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type SVGProps } from "react";
 import { Globe, Menu, X, Plus, Search, ArrowUp, ArrowRight, ArrowUpRight, ChevronDown, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { childLabel, navPage } from "@/lib/iapa-nav";
+import { navPage } from "@/lib/iapa-nav";
 import brandPdf from "@/assets/brand-guidelines.pdf.asset.json";
 import { CONTACT, CONTENT, SOCIALS, type Lang } from "@/lib/iapa-content";
 import { PAGES, PAGE_SLUGS, type PageSlug } from "@/lib/iapa-pages";
@@ -276,19 +276,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             {PAGE_SLUGS.map((s) => (
               <li key={s}>
                 <Link to={pathFor(s)} params={{ lang }} className="hover:underline">{p.nav[s]}</Link>
-                {s === "our-work" && (
-                  <ul className="mt-1.5 ml-3 border-l border-forest-foreground/25 pl-3 text-sm text-forest-foreground/85">
-                    <li>
-                      <Link
-                        to="/$lang/$section/$child"
-                        params={{ lang, section: "our-work", child: "iapa-in-numbers" }}
-                        className="hover:text-forest-foreground hover:underline"
-                      >
-                        {childLabel("our-work", "iapa-in-numbers", lang)}
-                      </Link>
-                    </li>
-                  </ul>
-                )}
               </li>
             ))}
             <li><Link to="/$lang/contact" params={{ lang }} className="hover:underline">{p.contact.title}</Link></li>
@@ -368,7 +355,7 @@ export function PageHero({ title, lead, img, children }: { eyebrow?: string; tit
   );
 }
 
-export function StatGroup({ label, tag, stats, tone }: { label: string; tag: string; stats: string[][]; tone: "own" | "shared" | "target" }) {
+export function StatGroup({ label, tag, stats, tone }: { label: string; tag?: string; stats: string[][]; tone: "own" | "shared" | "target" }) {
   const styles = { own: "bg-primary text-primary-foreground", shared: "bg-card border-2 border-savanna", target: "bg-cream border-2 border-dashed border-arid" }[tone];
   const num = tone === "own" ? "text-primary-foreground" : tone === "shared" ? "text-primary" : "text-arid-ink";
   const tagCls = tone === "own" ? "bg-sun text-accent-foreground" : tone === "shared" ? "bg-secondary text-secondary-foreground" : "bg-arid/20 text-arid-ink";
@@ -376,7 +363,7 @@ export function StatGroup({ label, tag, stats, tone }: { label: string; tag: str
     <div className={`curve-card p-6 md:p-8 ${styles}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xl font-extrabold">{label}</h3>
-        <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${tagCls}`}>{tag}</span>
+        {tag && <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${tagCls}`}>{tag}</span>}
       </div>
       <dl className={`mt-6 grid gap-5 ${stats.length > 4 ? "grid-cols-2 md:grid-cols-3" : "grid-cols-2"}`}>
         {stats.map(([n, d]) => (
@@ -403,10 +390,9 @@ export function ResultsBlock({ lang }: { lang: Lang }) {
   );
 }
 
-/** Four headline figures, each labelled with the group it belongs to, plus a link to the full breakdown. */
+/** Four headline figures plus a link to the full breakdown. */
 export function ResultsSummary({ lang }: { lang: Lang }) {
   const w = CONTENT[lang].work;
-  const tags = { own: w.own.tag, shared: w.shared.tag };
   return (
     <div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -425,7 +411,6 @@ export function ResultsSummary({ lang }: { lang: Lang }) {
                 </div>
                 <p className="mt-2 text-sm leading-snug text-muted-foreground">{d}</p>
               </div>
-              <span className="mt-5 inline-block w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-secondary-foreground">{tags[tone]}</span>
             </Link>
           </li>
         ))}

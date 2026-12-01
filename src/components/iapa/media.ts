@@ -2,6 +2,7 @@ import { assetUrl } from "@/lib/asset-url";
 import { NEW_BANNERS, type BannerSpec } from "@/components/iapa/banners";
 import homeCropRows from "@/assets/banners/home-crop-rows.jpg.asset.json";
 import pulse2 from "@/assets/pulse-2.pdf.asset.json";
+import pulse3 from "@/assets/pulse-3.pdf.asset.json";
 import strategicPlan from "@/assets/iapa-strategic-plan-2026-2030.pdf.asset.json";
 import first12Plan from "@/assets/iapa-first-12-months-plan.pdf.asset.json";
 import orgStructureImg from "@/assets/organizational-structure.png.asset.json";
@@ -53,7 +54,6 @@ import wResearchMeeting from "@/assets/workshop/research-meeting.jpg";
 import wCaseStudySession from "@/assets/workshop/case-study-session.jpg";
 import wMultimediaTraining from "@/assets/workshop/multimedia-training.jpg";
 import wWebinarSession from "@/assets/workshop/webinar-session.jpg";
-import wPulse1 from "@/assets/workshop/pulse-1.jpg";
 import wPulse2 from "@/assets/workshop/pulse-2.jpg";
 
 export const IMG = {
@@ -109,8 +109,8 @@ export const PHOTO_POSITION = Object.fromEntries(
   Object.keys(IMG).map((key) => [key, "50% 0%"]),
 ) as Record<ImgKey, string>;
 
-export const PULSE: Record<string, string> = { "2": assetUrl(pulse2.url) };
-export const PULSE_COVER: Record<string, string> = { "1": wPulse1, "2": wPulse2 };
+export const PULSE: Record<string, string> = { "2": assetUrl(pulse2.url), "3": assetUrl(pulse3.url) };
+export const PULSE_COVER: Record<string, string> = { "2": wPulse2 };
 export const STRUCTURE_CHARTS = {
   organizational: assetUrl(orgStructureImg.url),
   operational: assetUrl(opsStructureImg.url),
@@ -141,7 +141,7 @@ const WORKSHOP_BANNERS: Record<string, string> = {
   "impact-map": wImpactMap,
   join: wJoin,
   "key-documents": wDocumentSigning,
-  leadership: wLeadershipPresentation,
+  leadership: wResearchMeeting,
   "managing-board": wBoardStrategy,
   mauritania: wMauritania,
   morocco: wMorocco,

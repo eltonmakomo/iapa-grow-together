@@ -44,13 +44,13 @@ describe("IAPA content", () => {
     expect(PAGES.en.arch.social).toBe("Follow us");
     expect(PAGES.fr.arch.social).toBe("Suivez-nous");
   });
-  it("gives all 26 dropdown children across all 6 top-level pages a unique page path in each language", () => {
+  it("gives all 25 dropdown children across all 6 top-level pages a unique page path in each language", () => {
     expect(NAV.every((page) => page.groups.length > 0)).toBe(true);
     const children = NAV.flatMap((page) => page.groups.flatMap((group) => group.items.map((item) => ({ page: page.slug, id: item.id }))));
-    expect(children).toHaveLength(26);
+    expect(children).toHaveLength(25);
     for (const lang of ["en", "fr"] as const) {
       const paths = children.map(({ page, id }) => `/${lang}/${page}/${id}`);
-      expect(new Set(paths).size).toBe(26);
+      expect(new Set(paths).size).toBe(25);
       expect(paths.every((path) => !path.includes("#"))).toBe(true);
     }
   });
@@ -85,18 +85,19 @@ describe("IAPA content", () => {
       leads.add(entry!.en.lead);
       leads.add(entry!.fr.lead);
     }
-    expect(heroes.size).toBe(26);
-    expect(leads.size).toBe(52);
+    expect(heroes.size).toBe(25);
+    expect(leads.size).toBe(50);
   });
-  it("keeps Knowledge Hub to Publications, Newsletters and Key Documents and populates Team, Testimonials and Join Us", () => {
+  it("keeps Knowledge Hub to Newsletters and Key Documents, removes generated Testimonials, and populates Team and Join Us", () => {
     const hubGroups = NAV.find((n) => n.slug === "knowledge-hub")?.groups ?? [];
     expect(hubGroups).toHaveLength(1);
-    expect(hubGroups[0]?.items.map((i) => i.id)).toEqual(["publications", "newsletters", "key-documents"]);
-    for (const id of ["policy-briefs", "research-papers", "case-studies", "webinars", "multimedia", "podcasts"]) {
+    expect(hubGroups[0]?.items.map((i) => i.id)).toEqual(["newsletters", "key-documents"]);
+    for (const id of ["publications", "policy-briefs", "research-papers", "case-studies", "webinars", "multimedia", "podcasts"]) {
       expect(CHILD_CONTENT["knowledge-hub"][id], id).toBeUndefined();
     }
     expect(CHILD_CONTENT["who-we-are"]["iapa-team"]?.en.samples?.length).toBeGreaterThanOrEqual(3);
-    expect(CHILD_CONTENT["our-work"]["testimonials"]?.en.samples?.length).toBeGreaterThanOrEqual(3);
+    expect(CHILD_CONTENT["our-work"]["testimonials"]?.en.samples).toBeUndefined();
+    expect(CHILD_CONTENT["our-work"]["testimonials"]?.fr.samples).toBeUndefined();
     expect(WHAT_WE_DO_DETAILS).toHaveLength(7);
     expect(EVENT_DETAILS).toHaveLength(6);
     expect(PRESS_DETAILS).toHaveLength(1);
@@ -144,15 +145,15 @@ describe("IAPA content", () => {
       expect(media.pastEventsTitle).toBe(lang === "en" ? "Past events" : "Événements passés");
     }
   });
-  it("includes IAPA Pulse Issue 1 and Issue 2 while keeping Issue 3, AfCFTA, Patrick and Oct 2026 removed", () => {
-    expect(Object.keys(PULSE)).toEqual(["2"]);
-    expect(Object.keys(PULSE_COVER)).toEqual(["1", "2"]);
-    expect(CONTENT.en.hub.issues.map((i) => i.key)).toEqual(["1", "2"]);
-    expect(CONTENT.fr.hub.issues.map((i) => i.key)).toEqual(["1", "2"]);
+  it("includes IAPA Pulse Issue 2 (June 2026) and Issue 3 (October 2026) while keeping Issue 1 (January 2026) removed", () => {
+    expect(Object.keys(PULSE)).toEqual(["2", "3"]);
+    expect(Object.keys(PULSE_COVER)).toEqual(["2"]);
+    expect(CONTENT.en.hub.issues.map((i) => i.key)).toEqual(["2", "3"]);
+    expect(CONTENT.fr.hub.issues.map((i) => i.key)).toEqual(["2", "3"]);
     expect(PAGES.en.media.press.map(([d]) => d)).toEqual(["Aug 2026"]);
     expect(PAGES.fr.media.press.map(([d]) => d)).toEqual(["Août 2026"]);
     const allCopy = JSON.stringify([CONTENT, PAGES, CHILD_CONTENT]);
-    expect(allCopy).not.toMatch(/issue 3|numéro 3|october 2026|octobre 2026|oct\.? 2026|afcfta|zlecaf|patrick|2 october 2026|2 octobre 2026/i);
+    expect(allCopy).not.toMatch(/issue 1|numéro 1|january 2026|janvier 2026/i);
   });
   it("validates form submissions with Zod for newsletter and contact forms", () => {
     expect(formSubmissionSchema.safeParse({ formType: "newsletter", lang: "en", email: "bad-email" }).success).toBe(false);

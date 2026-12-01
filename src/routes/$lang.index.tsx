@@ -19,6 +19,16 @@ const offerIcons = {
   "visibility-opportunities": Megaphone,
 };
 
+const offerHoverTones = {
+  "strategic-advisory": "",
+  "curriculum-adaptation": "offer-savanna",
+  "training-at-scale": "offer-arid",
+  "events-conferences": "offer-semiarid",
+  "certification-capacity": "offer-arid",
+  "coaching-mentorship": "",
+  "visibility-opportunities": "offer-semiarid",
+} as const;
+
 export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => {
     const t = CONTENT[asLang(params.lang)].meta;
@@ -49,9 +59,9 @@ function Home() {
           <h1 className="banner-title font-bold">{t.hero.title}</h1>
           <p className="banner-lead text-forest-foreground/95">{t.hero.lead}</p>
           <div className="banner-actions flex flex-wrap gap-3">
-            <Link to="/$lang/join-us" params={{ lang }} hash="membership" className="wwu group relative inline-flex items-center rounded-full border border-banner-sun">
+            <Link to="/$lang/$section/$child" params={{ lang, section: "who-we-are", child: "about" }} className="wwu group relative inline-flex items-center rounded-full border border-banner-sun">
               <span className="wwu-fill" aria-hidden="true" />
-              <span className="relative z-10 px-7 py-3.5 font-bold text-banner-ink">{t.hero.join}</span>
+              <span className="relative z-10 px-7 py-3.5 font-bold text-banner-ink">{t.hero.about}</span>
               <span className="wwu-arrow relative z-10 grid h-11 w-11 shrink-0 place-items-center"><ArrowUpRight className="h-[23px] w-[23px]" strokeWidth={2} aria-hidden /></span>
             </Link>
             <Link to="/$lang/join-us" params={{ lang }} hash="partnership" className="wwu wwu-ghost relative inline-flex items-center rounded-full border border-forest-foreground">
@@ -93,9 +103,10 @@ function Home() {
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {partnerOffers.map((item) => {
                   const Icon = offerIcons[item.slug as keyof typeof offerIcons] ?? Compass;
+                  const tone = offerHoverTones[item.slug as keyof typeof offerHoverTones] ?? "";
                   return (
                   <li key={item.slug}>
-                    <Link to="/$lang/what-we-do/$slug" params={{ lang, slug: item.slug }} className="offer-card group flex h-full flex-col rounded-lg border border-primary/20 bg-background p-6 text-primary md:p-7">
+                    <Link to="/$lang/what-we-do/$slug" params={{ lang, slug: item.slug }} className={`offer-card ${tone} group flex h-full flex-col rounded-lg border border-primary/20 bg-background p-6 text-primary md:p-7`}>
                       <div className="mb-7 flex items-start justify-between gap-4">
                         <Icon className="h-10 w-10 shrink-0" strokeWidth={1.5} aria-hidden />
                         <ArrowUpRight className="h-6 w-6 shrink-0" strokeWidth={1.5} aria-hidden />
@@ -113,9 +124,10 @@ function Home() {
               <ul className="mt-4 grid gap-4">
                 {memberOffers.map((item) => {
                   const Icon = offerIcons[item.slug as keyof typeof offerIcons] ?? BadgeCheck;
+                  const tone = offerHoverTones[item.slug as keyof typeof offerHoverTones] ?? "";
                   return (
                   <li key={item.slug}>
-                    <Link to="/$lang/what-we-do/$slug" params={{ lang, slug: item.slug }} className="offer-card group flex h-full flex-col rounded-lg border border-primary/20 bg-background p-6 text-primary">
+                    <Link to="/$lang/what-we-do/$slug" params={{ lang, slug: item.slug }} className={`offer-card ${tone} group flex h-full flex-col rounded-lg border border-primary/20 bg-background p-6 text-primary`}>
                       <div className="mb-4 flex items-start justify-between gap-4">
                         <Icon className="h-8 w-8 shrink-0" strokeWidth={1.5} aria-hidden />
                         <ArrowUpRight className="h-5 w-5 shrink-0" strokeWidth={1.5} aria-hidden />
@@ -144,9 +156,9 @@ function Home() {
 
       <section className="py-16 md:py-20">
         <div className="container-page">
-          <div className="curve-card relative flex flex-col gap-6 overflow-hidden bg-primary p-8 text-primary-foreground md:flex-row md:items-center md:justify-between md:p-12">
-            <div className="relative"><h2 className="text-3xl font-extrabold">{p.subscribe.title}</h2><p className="mt-2 opacity-90">{p.subscribe.text}</p></div>
-            <div className="relative w-full md:w-auto"><NewsletterInlineForm lang={lang} dark /></div>
+          <div className="curve-card relative flex flex-col gap-6 overflow-hidden bg-primary p-8 text-primary-foreground lg:flex-row lg:items-center lg:justify-between md:p-12">
+            <div className="relative shrink-0"><h2 className="text-3xl font-extrabold">{p.subscribe.title}</h2><p className="mt-2 opacity-90">{p.subscribe.text}</p></div>
+            <div className="relative w-full lg:flex lg:flex-1 lg:justify-end"><NewsletterInlineForm lang={lang} dark /></div>
           </div>
         </div>
       </section>

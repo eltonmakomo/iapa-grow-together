@@ -142,7 +142,7 @@ export function NewsletterInlineForm({ lang, dark = false }: { lang: Lang; dark?
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="w-full max-w-md space-y-2.5">
+    <form onSubmit={handleSubmit} noValidate className={`w-full space-y-2.5 ${dark ? "max-w-2xl" : "max-w-md"}`}>
       <div className="flex flex-col gap-2.5 sm:flex-row">
         <label className="sr-only" htmlFor="newsletter-name">{ui.name}</label>
         <input
@@ -161,7 +161,7 @@ export function NewsletterInlineForm({ lang, dark = false }: { lang: Lang; dark?
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={ui.emailPlaceholder}
-          className={`min-w-0 flex-1 rounded-full px-4 py-3 text-sm outline-none ${dark ? "bg-background text-foreground placeholder:text-muted-foreground" : "border border-border bg-background text-foreground"}`}
+          className={`min-w-0 flex-1 rounded-full px-4 py-3 text-sm outline-none ${dark ? "bg-background text-foreground placeholder:text-muted-foreground sm:min-w-[16rem]" : "border border-border bg-background text-foreground"}`}
         />
         <button
           type="submit"

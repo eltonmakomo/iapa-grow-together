@@ -303,10 +303,31 @@ main a.rounded-full[class*="px-"] { font-size: 0.875rem; max-width: 100%; }
   }
 }
 
-/* Service cards and profile cards: the IAPA-green foreground becomes the full fill on interaction. */
+/* Service cards and profile cards: brand-color fill on hover or keyboard focus. */
 .offer-card,
 .card-fill {
-  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+  --card-hover-bg: var(--primary);
+  --card-hover-fg: var(--primary-foreground);
+  --card-panel-bg: color-mix(in oklab, var(--primary-foreground) 16%, transparent);
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+}
+.offer-card.offer-savanna,
+.card-fill.card-savanna {
+  --card-hover-bg: #9cb04a;
+  --card-hover-fg: var(--forest);
+  --card-panel-bg: color-mix(in oklab, var(--forest) 12%, transparent);
+}
+.offer-card.offer-arid,
+.card-fill.card-arid {
+  --card-hover-bg: #d7883f;
+  --card-hover-fg: var(--forest);
+  --card-panel-bg: color-mix(in oklab, var(--forest) 12%, transparent);
+}
+.offer-card.offer-semiarid,
+.card-fill.card-semiarid {
+  --card-hover-bg: #e5b946;
+  --card-hover-fg: var(--forest);
+  --card-panel-bg: color-mix(in oklab, var(--forest) 12%, transparent);
 }
 .offer-card .offer-description,
 .card-fill .card-fill-text,
@@ -318,20 +339,20 @@ main a.rounded-full[class*="px-"] { font-size: 0.875rem; max-width: 100%; }
 .card-fill:hover,
 .card-fill:focus-visible,
 .card-fill:focus-within {
-  background-color: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--card-hover-bg);
+  border-color: var(--card-hover-bg);
+  color: var(--card-hover-fg);
 }
 .offer-card:hover .offer-description,
 .offer-card:focus-visible .offer-description,
 .card-fill:hover .card-fill-text,
 .card-fill:focus-visible .card-fill-text,
-.card-fill:focus-within .card-fill-text { color: var(--primary-foreground); }
+.card-fill:focus-within .card-fill-text { color: var(--card-hover-fg); }
 .card-fill:hover .card-fill-panel,
 .card-fill:focus-visible .card-fill-panel,
 .card-fill:focus-within .card-fill-panel {
-  background-color: color-mix(in oklab, var(--primary-foreground) 16%, transparent);
-  color: var(--primary-foreground);
+  background-color: var(--card-panel-bg);
+  color: var(--card-hover-fg);
 }
 @media (prefers-reduced-motion: reduce) {
   .offer-card, .offer-card .offer-description,
