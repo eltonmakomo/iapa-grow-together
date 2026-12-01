@@ -19,7 +19,7 @@ const en = {
   homeIntro: {
     eyebrow: "About IAPA",
     title: "A practitioner-led association for Africa's agribusiness",
-    text: "IAPA transfers agricultural, cooperative development and agro-processing knowledge to drive economic growth and end poverty. Our network of Master Trainers and value chain experts spans more than 20 African countries.",
+    text: "IAPA transfers agricultural, cooperative development and agro-processing knowledge to drive economic growth and end poverty. Our network of Master Trainers and value chain experts spans more than 20 African countries. As a membership-based pan-African association, we bring together trainers, coordinators and consultants who share a commitment to quality, inclusion and sustainable agricultural value chains. Through practical training, strategic advisory services and adapted learning materials, we support farmers, cooperatives and agro-processors to strengthen their business skills, improve access to markets and finance, and build climate resilience. Our work places women, youth and persons with disabilities at the heart of inclusive agribusiness development. We also connect practitioners with professional development, coaching and mentorship, while fostering partnerships and knowledge sharing across Africa. Guided by our 2026–2030 Strategic Plan, we focus on stronger institutions, inclusive agribusiness and a connected professional community.",
   },
   initiativesTitle: "What we do",
   initiatives: [
@@ -163,7 +163,7 @@ const fr: PagesContent = {
   homeIntro: {
     eyebrow: "À propos de l'IAPA",
     title: "Une association de praticiens au service de l'agribusiness africain",
-    text: "L'IAPA transfère des connaissances en agriculture, développement coopératif et transformation agroalimentaire pour stimuler la croissance et éradiquer la pauvreté. Notre réseau couvre plus de 20 pays africains.",
+    text: "L'IAPA transfère des connaissances en agriculture, développement coopératif et transformation agroalimentaire pour stimuler la croissance et éradiquer la pauvreté. Notre réseau de Maîtres Formateurs et d'experts des chaînes de valeur couvre plus de 20 pays africains. En tant qu'association panafricaine de membres, nous réunissons formateurs, coordinateurs et consultants engagés pour la qualité, l'inclusion et des chaînes de valeur agricoles durables. Grâce à des formations pratiques, des services-conseils stratégiques et des supports pédagogiques adaptés, nous accompagnons les producteurs, les coopératives et les transformateurs pour renforcer leurs compétences entrepreneuriales, améliorer leur accès aux marchés et au financement, et développer leur résilience climatique. Les femmes, les jeunes et les personnes handicapées sont au cœur de notre démarche inclusive. Nous favorisons également le développement professionnel, le coaching et le mentorat des praticiens, ainsi que les partenariats et le partage de connaissances en Afrique. Notre Plan stratégique 2026–2030 met l'accent sur des institutions renforcées, un agribusiness inclusif et une communauté professionnelle connectée.",
   },
   initiativesTitle: "Ce que nous faisons",
   initiatives: [
