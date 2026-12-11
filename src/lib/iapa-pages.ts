@@ -87,7 +87,7 @@ const en = {
     upcoming: "Upcoming",
     events: [
       ["Nov 2026", "General meeting of members", "Planned in IAPA's roadmap.", true],
-      ["15–19 Jun 2026", "ABF-GIZ Independent Evaluation Committee, Accra", "Dr. Codjoe Francis, Kum Jude Kawzu and Ouedraogo Boureima represented IAPA."],
+      ["15–19 Jun 2026", "ABF-GIZ Independent Evaluation Committee, Accra", "To evaluate the best submissions and identify potential initiatives, an Independent Evaluation Committee was set up, bringing together experts from international organizations and agricultural institutions."],
       ["26–28 May 2026", "Strategic workshop, Kenya", "Organised by ABF-GIZ with ACBF on governance, business model and roadmap."],
       ["28 May 2026", "Meeting with Africa Agribusiness Academy, Nairobi", "Exploring cooperation on training and practitioner skills."],
       ["2025", "Ordinary General Assembly, Aburi, Ghana", ""],
@@ -232,7 +232,7 @@ const fr: PagesContent = {
     upcoming: "À venir",
     events: [
       ["Nov. 2026", "Réunion générale des membres", "Prévue dans la feuille de route de l'IAPA.", true],
-      ["15–19 juin 2026", "Comité d'évaluation indépendant ABF-GIZ, Accra", "Dr Codjoe Francis, Kum Jude Kawzu et Ouedraogo Boureima ont représenté l'IAPA."],
+      ["15–19 juin 2026", "Comité d'évaluation indépendant ABF-GIZ, Accra", "Afin d'évaluer les meilleures propositions et d'identifier des initiatives potentielles, un Comité d'évaluation indépendant a été mis en place, réunissant des experts d'organisations internationales et d'institutions agricoles."],
       ["26–28 mai 2026", "Atelier stratégique, Kenya", "Organisé par l'ABF-GIZ avec l'ACBF sur la gouvernance, le modèle d'affaires et la feuille de route."],
       ["28 mai 2026", "Rencontre avec l'Africa Agribusiness Academy, Nairobi", "Exploration d'une coopération sur la formation et les compétences."],
       ["2025", "Assemblée générale ordinaire, Aburi, Ghana", ""],

@@ -4,6 +4,8 @@ import { getEventDetail } from "@/lib/iapa-details";
 import { PageHero, Photo, SectionHead, asLang } from "@/components/iapa/site";
 import { FormDialog } from "@/components/iapa/forms";
 import { bannerSpec } from "@/components/iapa/media";
+import pulse2 from "@/assets/pulse-2.pdf.asset.json";
+import { assetUrl } from "@/lib/asset-url";
 
 export const Route = createFileRoute("/$lang/events/$eventId")({
   beforeLoad: ({ params }) => {
@@ -56,6 +58,15 @@ function EventDetailPage() {
               {copy.body.map((paragraph) => (
                 <p key={paragraph} className="mt-5 text-lg leading-relaxed text-muted-foreground">{paragraph}</p>
               ))}
+              {ev.slug === "evaluation-committee-accra" && (
+                <p className="mt-8 text-sm text-muted-foreground">
+                  {lang === "fr" ? "Source : " : "Source: "}
+                  <a href={`${assetUrl(pulse2.url)}#page=7`} target="_blank" rel="noopener noreferrer" className="font-bold text-primary hover:underline">
+                    {lang === "fr" ? "IAPA Pulse, numéro 2 (juin 2026), page 7" : "IAPA Pulse, Issue 2 (June 2026), page 7"}
+                  </a>
+                  {lang === "fr" && <span className="block mt-2">Traduction française du texte original anglais.</span>}
+                </p>
+              )}
               {ev.upcoming && (
                 <div className="mt-8">
                   <FormDialog
@@ -72,7 +83,7 @@ function EventDetailPage() {
             </div>
             <div className="grid gap-6 lg:sticky lg:top-32">
               <Photo k={ev.img} lang={lang} ratio="aspect-[16/10]" />
-              <div className="curve-card bg-card p-7">
+              {copy.highlights.length > 0 && <div className="curve-card bg-card p-7">
                 <h2 className="text-2xl font-extrabold">{ui.highlights}</h2>
                 <ul className="mt-5 grid gap-3.5">
                   {copy.highlights.map((point) => (
@@ -82,7 +93,7 @@ function EventDetailPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div>}
             </div>
           </div>
         </div>
