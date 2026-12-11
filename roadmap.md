@@ -70,4 +70,4 @@
 - [x] Replace the Accra evaluation-committee account with newsletter wording, remove unsupported highlights and verify EN/FR event pages and Media cards.
 - [x] Add only the six document-supplied Media pictures in the Home mosaic layout, gently enhance their clarity and verify EN/FR without changing other sections.
 - [x] Leadership portraits: give the four other profiles the same plain off-white background as Nchendeh's picture (EN/FR)
-- [ ] Media bento section: replace the six current pictures with the five newly uploaded photographs and make each a gallery entry point titled from its filename, shortened where long (EN/FR)
+- [x] Media bento section: replace the six current pictures with the five newly uploaded photographs and make each a gallery entry point titled from its filename, shortened where long (EN/FR)

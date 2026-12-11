@@ -46,3 +46,5 @@ use the editor.
 - Keep the Home action-gallery asset URLs in a dedicated browser-safe registry so uploads are reusable and covered by deployed asset checks.
 - Reuse ActionGallery for the Media mosaic with a separate source-image registry and its default cover framing so pictures fill cards; keep Home defaults unchanged.
 - Pass per-photo focal positions and optional scales into ActionGallery when reframing a specific gallery image or hiding embedded borders, so other pictures and Home retain their defaults.
+- Every Media mosaic picture is an entry point to its own gallery page; keep the gallery registry, its spans and focal positions together so cards and pages stay in step.
+- Name a gallery route file so it does not start with the "$lang.media" prefix, otherwise the Media page becomes its parent and renders instead of the gallery.

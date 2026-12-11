@@ -24,6 +24,7 @@ import { Route as LangWhoWeAreRouteImport } from './routes/$lang.who-we-are'
 import { Route as LangSectionChildRouteImport } from './routes/$lang.$section.$child'
 import { Route as LangEventsEventIdRouteImport } from './routes/$lang.events.$eventId'
 import { Route as LangLeadershipProfileIdRouteImport } from './routes/$lang.leadership.$profileId'
+import { Route as LangMediaGalleryGalleryIdRouteImport } from './routes/$lang.media-gallery.$galleryId'
 import { Route as LangPressPressIdRouteImport } from './routes/$lang.press.$pressId'
 import { Route as LangWhatWeDoSlugRouteImport } from './routes/$lang.what-we-do.$slug'
 
@@ -102,6 +103,12 @@ const LangLeadershipProfileIdRoute = LangLeadershipProfileIdRouteImport.update({
   path: '/leadership/$profileId',
   getParentRoute: () => LangRoute,
 } as any)
+const LangMediaGalleryGalleryIdRoute =
+  LangMediaGalleryGalleryIdRouteImport.update({
+    id: '/media-gallery/$galleryId',
+    path: '/media-gallery/$galleryId',
+    getParentRoute: () => LangRoute,
+  } as any)
 const LangPressPressIdRoute = LangPressPressIdRouteImport.update({
   id: '/press/$pressId',
   path: '/press/$pressId',
@@ -129,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/$lang/$section/$child': typeof LangSectionChildRoute
   '/$lang/events/$eventId': typeof LangEventsEventIdRoute
   '/$lang/leadership/$profileId': typeof LangLeadershipProfileIdRoute
+  '/$lang/media-gallery/$galleryId': typeof LangMediaGalleryGalleryIdRoute
   '/$lang/press/$pressId': typeof LangPressPressIdRoute
   '/$lang/what-we-do/$slug': typeof LangWhatWeDoSlugRoute
 }
@@ -147,6 +155,7 @@ export interface FileRoutesByTo {
   '/$lang/$section/$child': typeof LangSectionChildRoute
   '/$lang/events/$eventId': typeof LangEventsEventIdRoute
   '/$lang/leadership/$profileId': typeof LangLeadershipProfileIdRoute
+  '/$lang/media-gallery/$galleryId': typeof LangMediaGalleryGalleryIdRoute
   '/$lang/press/$pressId': typeof LangPressPressIdRoute
   '/$lang/what-we-do/$slug': typeof LangWhatWeDoSlugRoute
 }
@@ -167,6 +176,7 @@ export interface FileRoutesById {
   '/$lang/$section/$child': typeof LangSectionChildRoute
   '/$lang/events/$eventId': typeof LangEventsEventIdRoute
   '/$lang/leadership/$profileId': typeof LangLeadershipProfileIdRoute
+  '/$lang/media-gallery/$galleryId': typeof LangMediaGalleryGalleryIdRoute
   '/$lang/press/$pressId': typeof LangPressPressIdRoute
   '/$lang/what-we-do/$slug': typeof LangWhatWeDoSlugRoute
 }
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/$lang/$section/$child'
     | '/$lang/events/$eventId'
     | '/$lang/leadership/$profileId'
+    | '/$lang/media-gallery/$galleryId'
     | '/$lang/press/$pressId'
     | '/$lang/what-we-do/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/$lang/$section/$child'
     | '/$lang/events/$eventId'
     | '/$lang/leadership/$profileId'
+    | '/$lang/media-gallery/$galleryId'
     | '/$lang/press/$pressId'
     | '/$lang/what-we-do/$slug'
   id:
@@ -225,6 +237,7 @@ export interface FileRouteTypes {
     | '/$lang/$section/$child'
     | '/$lang/events/$eventId'
     | '/$lang/leadership/$profileId'
+    | '/$lang/media-gallery/$galleryId'
     | '/$lang/press/$pressId'
     | '/$lang/what-we-do/$slug'
   fileRoutesById: FileRoutesById
@@ -341,6 +354,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangLeadershipProfileIdRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/media-gallery/$galleryId': {
+      id: '/$lang/media-gallery/$galleryId'
+      path: '/media-gallery/$galleryId'
+      fullPath: '/$lang/media-gallery/$galleryId'
+      preLoaderRoute: typeof LangMediaGalleryGalleryIdRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/press/$pressId': {
       id: '/$lang/press/$pressId'
       path: '/press/$pressId'
@@ -372,6 +392,7 @@ interface LangRouteChildren {
   LangSectionChildRoute: typeof LangSectionChildRoute
   LangEventsEventIdRoute: typeof LangEventsEventIdRoute
   LangLeadershipProfileIdRoute: typeof LangLeadershipProfileIdRoute
+  LangMediaGalleryGalleryIdRoute: typeof LangMediaGalleryGalleryIdRoute
   LangPressPressIdRoute: typeof LangPressPressIdRoute
   LangWhatWeDoSlugRoute: typeof LangWhatWeDoSlugRoute
 }
@@ -390,6 +411,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangSectionChildRoute: LangSectionChildRoute,
   LangEventsEventIdRoute: LangEventsEventIdRoute,
   LangLeadershipProfileIdRoute: LangLeadershipProfileIdRoute,
+  LangMediaGalleryGalleryIdRoute: LangMediaGalleryGalleryIdRoute,
   LangPressPressIdRoute: LangPressPressIdRoute,
   LangWhatWeDoSlugRoute: LangWhatWeDoSlugRoute,
 }

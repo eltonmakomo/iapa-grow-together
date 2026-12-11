@@ -1,21 +1,67 @@
 import { assetUrl } from "@/lib/asset-url";
-import trainingMaterials from "@/assets/media-gallery/fbs-training-materials.webp.asset.json";
-import outdoorTraining from "@/assets/media-gallery/fbs-outdoor-training.webp.asset.json";
-import workshop from "@/assets/media-gallery/johannesburg-workshop.webp.asset.json";
-import participants from "@/assets/media-gallery/johannesburg-participants.webp.asset.json";
-import certificates from "@/assets/media-gallery/johannesburg-certificates.webp.asset.json";
-import conferenceScenes from "@/assets/media-gallery/johannesburg-conference-scenes.webp.asset.json";
+import masterTrainersConference from "@/assets/media-gallery/master-trainers-conference-johannesburg.webp.asset.json";
+import ruralDevelopmentGroup from "@/assets/media-gallery/rural-development-support-project-group.webp.asset.json";
+import internationalJury from "@/assets/media-gallery/international-jury-agribusiness-projects.webp.asset.json";
+import strategicWorkshopKenya from "@/assets/media-gallery/strategic-workshop-kenya.webp.asset.json";
+import strategicWeekAgmGhana from "@/assets/media-gallery/strategic-week-agm-ghana.webp.asset.json";
 
-/** Only the six pictures following “Pictures to be used for media” in the supplied observations. */
-export const MEDIA_GALLERY_PHOTOS = [trainingMaterials, outdoorTraining, workshop, participants, certificates, conferenceScenes].map((photo) => assetUrl(photo.url));
+/** One entry per supplied photograph; each card on the Media page opens its own gallery. */
+export type MediaGallery = {
+  slug: string;
+  photo: string;
+  en: { title: string };
+  fr: { title: string };
+};
+
+export const MEDIA_GALLERIES: readonly MediaGallery[] = [
+  {
+    slug: "master-trainers-conference-johannesburg",
+    photo: assetUrl(masterTrainersConference.url),
+    en: { title: "1st Master Trainers Conference, Johannesburg (September 2024)" },
+    fr: { title: "1re Conférence des Maîtres Formateurs, Johannesburg (septembre 2024)" },
+  },
+  {
+    slug: "rural-development-support-project-group",
+    photo: assetUrl(ruralDevelopmentGroup.url),
+    en: { title: "Diverses Images" },
+    fr: { title: "Diverses Images" },
+  },
+  {
+    slug: "international-jury-agribusiness-projects",
+    photo: assetUrl(internationalJury.url),
+    en: { title: "IAPA on the international jury for viable agribusiness project ideas (November 2026)" },
+    fr: { title: "L’IAPA au jury international de sélection d’idées de projets agribusiness viables (novembre 2026)" },
+  },
+  {
+    slug: "strategic-workshop-kenya",
+    photo: assetUrl(strategicWorkshopKenya.url),
+    en: { title: "IAPA strategic workshop, Kenya (May 2026)" },
+    fr: { title: "Atelier stratégique de l’IAPA, Kenya (mai 2026)" },
+  },
+  {
+    slug: "strategic-week-agm-ghana",
+    photo: assetUrl(strategicWeekAgmGhana.url),
+    en: { title: "Strategic week and AGM, Ghana (October 2025)" },
+    fr: { title: "Semaine stratégique et assemblée générale ordinaire, Ghana (octobre 2025)" },
+  },
+];
+
+export const getMediaGallery = (slug: string) => MEDIA_GALLERIES.find((gallery) => gallery.slug === slug);
+
+export const MEDIA_GALLERY_PHOTOS = MEDIA_GALLERIES.map((gallery) => gallery.photo);
+export const MEDIA_GALLERY_SLUGS = MEDIA_GALLERIES.map((gallery) => gallery.slug);
+/** Five pictures in a four-column mosaic: one large tile, two small, one wide, one full width. */
+export const MEDIA_GALLERY_SPANS = ["col-span-2 row-span-2", "", "", "col-span-2", "col-span-2 md:col-span-4"];
+/** The full-width tile is a short strip cut from a tall photo, so its focal point sits below the ceiling. */
+export const MEDIA_GALLERY_POSITIONS = ["", "", "", "", "50% 60%"];
 
 export const MEDIA_GALLERY_UI = {
   en: {
     title: "IAPA in pictures",
-    descriptions: ["FBS training materials and participant", "FBS outdoor training demonstration", "Master Trainer Network Conference, Johannesburg: workshop session", "Master Trainer Network Conference, Johannesburg: group photograph", "Master Trainer Network Conference, Johannesburg: certificate presentation", "Master Trainer Network Conference, Johannesburg: conference scenes"],
+    descriptions: MEDIA_GALLERIES.map((gallery) => gallery.en.title),
   },
   fr: {
     title: "L’IAPA en images",
-    descriptions: ["Supports de formation FBS et participante", "Démonstration de formation FBS en plein air", "Conférence du réseau des Maîtres Formateurs, Johannesburg : atelier", "Conférence du réseau des Maîtres Formateurs, Johannesburg : photo de groupe", "Conférence du réseau des Maîtres Formateurs, Johannesburg : remise de certificats", "Conférence du réseau des Maîtres Formateurs, Johannesburg : scènes de la conférence"],
+    descriptions: MEDIA_GALLERIES.map((gallery) => gallery.fr.title),
   },
 };
