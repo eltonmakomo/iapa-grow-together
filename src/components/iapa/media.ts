@@ -7,6 +7,7 @@ import strategicPlan from "@/assets/iapa-strategic-plan-2026-2030.pdf.asset.json
 import first12Plan from "@/assets/iapa-first-12-months-plan.pdf.asset.json";
 import orgStructureImg from "@/assets/organizational-structure.png.asset.json";
 import opsStructureImg from "@/assets/operational-structure.png.asset.json";
+import whoWeAreGroup from "@/assets/banners/who-we-are-group.webp.asset.json";
 
 import wGhana from "@/assets/workshop/ghana.jpg";
 import wCameroon from "@/assets/workshop/cameroon.jpg";
@@ -174,6 +175,8 @@ export const BANNER: Record<string, BannerSpec> = Object.fromEntries(
       : { src: WORKSHOP_BANNERS[key] ?? wGhana, pos: "50% 0%" },
   ]),
 );
+// Reviewed banner for the Who we are page, supplied by IAPA.
+BANNER["who-we-are"] = { src: assetUrl(whoWeAreGroup.url), pos: "50% 50%" };
 
 export const bannerSpec = (key: string): BannerSpec =>
   BANNER[key] ?? { src: IMG[key as ImgKey] ?? IMG.hero, pos: PHOTO_POSITION[key as ImgKey] ?? "50% 0%" };
