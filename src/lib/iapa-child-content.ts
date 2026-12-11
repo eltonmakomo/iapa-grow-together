@@ -2,10 +2,11 @@ import type { Lang } from "./iapa-content";
 import type { PageSlug } from "./iapa-pages";
 import type { HeroKey, ImgKey } from "@/components/iapa/media";
 import { BANNER } from "@/components/iapa/media";
-import kwame from "@/assets/leadership/kwame.webp.asset.json";
-import amina from "@/assets/leadership/amina.webp.asset.json";
-import grace from "@/assets/leadership/grace.webp.asset.json";
-import daniel from "@/assets/leadership/daniel.webp.asset.json";
+import nchendehValentine from "@/assets/leadership/nchendeh-valentine.jpg.asset.json";
+import jacobZulu from "@/assets/leadership/jacob-zulu.jpeg.asset.json";
+import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah.jpeg.asset.json";
+import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima.jpeg.asset.json";
+import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis.jpeg.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 
 export type SampleKind = "podcast" | "webinar" | "multimedia" | "publication" | "profile" | "opportunity";
@@ -81,10 +82,11 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
         points: ["Strategic direction and representation", "Accountability to the General Assembly", "Coordination across five regions"],
         sampleKind: "profile",
         samples: [
-          { title: "President", name: "Dr. Kwame Mensah", portraitUrl: assetUrl(kwame.url), location: "Accra, Ghana", meta: "Board leadership", byline: "Pan-African representation · General Assembly", text: "Chairs the Board of Directors, represents IAPA with institutional partners and guides delivery of the 2026–2030 Strategic Plan.", highlights: ["Strategic partnerships", "Board governance", "Continental advocacy"] },
-          { title: "Vice President", name: "Amina Diallo", portraitUrl: assetUrl(amina.url), location: "Dakar, Senegal", meta: "Board leadership", byline: "Regional liaison · Five African sub-regions", text: "Coordinates the five regional focal-point networks, supports bilingual alignment and deputises for the President on continental missions.", highlights: ["Regional coordination", "Member engagement", "Bilingual alignment"] },
-          { title: "Treasurer", name: "Grace Ndlovu", portraitUrl: assetUrl(grace.url), location: "Lusaka, Zambia", meta: "Financial stewardship", byline: "Audit & resource oversight · Accra HQ", text: "Oversees annual budgets, transparent financial reporting to members and resource-mobilisation safeguards across donor-funded programmes.", highlights: ["Budget oversight", "Financial transparency", "Grant compliance"] },
-          { title: "Executive Secretary", name: "Daniel Okafor", portraitUrl: assetUrl(daniel.url), location: "Accra, Ghana", meta: "Executive coordination", byline: "Executive Secretariat · Accra, Ghana", text: "Leads day-to-day operations, coordinates Master Trainer deployments and ensures Board resolutions translate into member services.", highlights: ["Secretariat operations", "Mission delivery", "Member services"] },
+          { title: "Board Chair", name: "Nchendeh Valentine", portraitUrl: assetUrl(nchendehValentine.url), meta: "Board leadership", text: "Nchendeh Valentine serves as IAPA's Board Chair." },
+          { title: "Vice Board Chair", name: "Jacob Zulu", portraitUrl: assetUrl(jacobZulu.url), meta: "Board leadership", text: "Jacob Zulu serves as IAPA's Vice Board Chair." },
+          { title: "Treasurer", name: "Pricscillia Asare-Danquah", portraitUrl: assetUrl(pricscilliaAsareDanquah.url), meta: "Board leadership", text: "Pricscillia Asare-Danquah serves as IAPA's Treasurer." },
+          { title: "Executive Secretary", name: "Ouedraogo Boureima", portraitUrl: assetUrl(ouedraogoBoureima.url), meta: "Executive Secretariat", text: "Ouedraogo Boureima serves as IAPA's Executive Secretary." },
+          { title: "Ghana Focal Point", name: "Codjoe Nana Yaw Francis", portraitUrl: assetUrl(codjoeNanaYawFrancis.url), location: "Ghana", meta: "Country representation", text: "Codjoe Nana Yaw Francis serves as IAPA's Ghana Focal Point." },
         ],
       },
       fr: {
@@ -94,10 +96,11 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
         points: ["Orientation stratégique et représentation", "Redevabilité envers l'Assemblée générale", "Coordination dans cinq régions"],
         sampleKind: "profile",
         samples: [
-          { title: "Président", name: "Dr. Kwame Mensah", portraitUrl: assetUrl(kwame.url), location: "Accra, Ghana", meta: "Direction du Conseil", byline: "Représentation panafricaine · Assemblée générale", text: "Préside le Conseil d'administration, représente l'IAPA auprès des partenaires institutionnels et veille à la mise en œuvre du Plan stratégique 2026–2030.", highlights: ["Partenariats stratégiques", "Gouvernance", "Plaidoyer continental"] },
-          { title: "Vice-présidente", name: "Amina Diallo", portraitUrl: assetUrl(amina.url), location: "Dakar, Senegal", meta: "Direction du Conseil", byline: "Liaison régionale · Cinq sous-régions", text: "Coordonne les cinq réseaux de points focaux régionaux, renforce la cohésion bilingue et supplée le Président lors des missions continentales.", highlights: ["Coordination régionale", "Animation des membres", "Cohésion bilingue"] },
-          { title: "Trésorière", name: "Grace Ndlovu", portraitUrl: assetUrl(grace.url), location: "Lusaka, Zambia", meta: "Gestion financière", byline: "Contrôle & ressources · Siège d'Accra", text: "Supervise les budgets annuels, la transparence financière envers les membres et la conformité des programmes financés par les partenaires.", highlights: ["Suivi budgétaire", "Transparence financière", "Conformité"] },
-          { title: "Secrétaire exécutif", name: "Daniel Okafor", portraitUrl: assetUrl(daniel.url), location: "Accra, Ghana", meta: "Coordination exécutive", byline: "Secrétariat exécutif · Accra, Ghana", text: "Pilote les opérations quotidiennes, coordonne le déploiement des Maîtres Formateurs et traduit les décisions du Conseil en services aux membres.", highlights: ["Opérations", "Déploiement terrain", "Services aux membres"] },
+          { title: "Président du Conseil", name: "Nchendeh Valentine", portraitUrl: assetUrl(nchendehValentine.url), meta: "Direction du Conseil", text: "Nchendeh Valentine est le Président du Conseil de l'IAPA." },
+          { title: "Vice-président du Conseil", name: "Jacob Zulu", portraitUrl: assetUrl(jacobZulu.url), meta: "Direction du Conseil", text: "Jacob Zulu est le Vice-président du Conseil de l'IAPA." },
+          { title: "Trésorière", name: "Pricscillia Asare-Danquah", portraitUrl: assetUrl(pricscilliaAsareDanquah.url), meta: "Direction du Conseil", text: "Pricscillia Asare-Danquah est la Trésorière de l'IAPA." },
+          { title: "Secrétaire exécutif", name: "Ouedraogo Boureima", portraitUrl: assetUrl(ouedraogoBoureima.url), meta: "Secrétariat exécutif", text: "Ouedraogo Boureima est le Secrétaire exécutif de l'IAPA." },
+          { title: "Point focal Ghana", name: "Codjoe Nana Yaw Francis", portraitUrl: assetUrl(codjoeNanaYawFrancis.url), location: "Ghana", meta: "Représentation nationale", text: "Codjoe Nana Yaw Francis est le Point focal Ghana de l'IAPA." },
         ],
       },
     },

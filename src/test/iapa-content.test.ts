@@ -125,7 +125,7 @@ describe("IAPA content", () => {
     expect(WHAT_WE_DO_DETAILS).toHaveLength(7);
     expect(EVENT_DETAILS).toHaveLength(6);
     expect(PRESS_DETAILS).toHaveLength(1);
-    expect(LEADERSHIP_PROFILES).toHaveLength(4);
+    expect(LEADERSHIP_PROFILES).toHaveLength(5);
     for (const id of ["vacancies", "scholarships"]) {
       expect(CHILD_CONTENT["join-us"][id]?.en.samples?.length, id).toBeGreaterThanOrEqual(3);
       expect(CHILD_CONTENT["join-us"][id]?.fr.samples?.length, id).toBeGreaterThanOrEqual(3);

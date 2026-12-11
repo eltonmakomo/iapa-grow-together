@@ -1,10 +1,11 @@
 import type { Lang } from "./iapa-content";
 import type { ImgKey } from "@/components/iapa/media";
 import { assetUrl } from "@/lib/asset-url";
-import kwame from "@/assets/leadership/kwame.webp.asset.json";
-import amina from "@/assets/leadership/amina.webp.asset.json";
-import grace from "@/assets/leadership/grace.webp.asset.json";
-import daniel from "@/assets/leadership/daniel.webp.asset.json";
+import nchendehValentine from "@/assets/leadership/nchendeh-valentine.jpg.asset.json";
+import jacobZulu from "@/assets/leadership/jacob-zulu.jpeg.asset.json";
+import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah.jpeg.asset.json";
+import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima.jpeg.asset.json";
+import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis.jpeg.asset.json";
 
 export type DetailEntry = {
   slug: string;
@@ -433,134 +434,121 @@ export const PRESS_DETAILS: readonly PressDetail[] = [
 export type LeadershipProfileDetail = {
   slug: string;
   portraitUrl: string;
-  location: string;
+  location?: string;
   en: { role: string; name: string; meta: string; byline: string; lead: string; body: string[]; highlights: string[] };
   fr: { role: string; name: string; meta: string; byline: string; lead: string; body: string[]; highlights: string[] };
 };
 
 export const LEADERSHIP_PROFILES: readonly LeadershipProfileDetail[] = [
   {
-    slug: "kwame-mensah",
-    portraitUrl: assetUrl(kwame.url),
-    location: "Accra, Ghana",
+    slug: "nchendeh-valentine",
+    portraitUrl: assetUrl(nchendehValentine.url),
     en: {
-      role: "President",
-      name: "Dr. Kwame Mensah",
+      role: "Board Chair",
+      name: "Nchendeh Valentine",
       meta: "Board leadership",
-      byline: "Pan-African representation · General Assembly",
-      lead: "Chairs the Board of Directors, represents IAPA with institutional partners and guides delivery of the 2026–2030 Strategic Plan.",
-      body: [
-        "As President of the Board of Directors, Dr. Kwame Mensah provides strategic leadership for IAPA's pan-African network of certified agribusiness practitioners across more than 20 countries.",
-        "He represents the association in high-level dialogues with regional institutions, development partners and private sector alliances, championing practitioner-led quality assurance and inclusive agricultural value chains.",
-        "Working closely with the Vice President, Treasurer, Executive Secretary and five Regional Focal Points, he oversees the implementation of IAPA's three strategic pillars.",
-      ],
-      highlights: ["Strategic partnerships", "Board governance", "Continental advocacy"],
+      byline: "International Agribusiness Practitioners Association (IAPA)",
+      lead: "Board Chair of the International Agribusiness Practitioners Association (IAPA).",
+      body: ["Nchendeh Valentine serves as IAPA's Board Chair."],
+      highlights: [],
     },
     fr: {
-      role: "Président",
-      name: "Dr. Kwame Mensah",
+      role: "Président du Conseil",
+      name: "Nchendeh Valentine",
       meta: "Direction du Conseil",
-      byline: "Représentation panafricaine · Assemblée générale",
-      lead: "Préside le Conseil d'administration, représente l'IAPA auprès des partenaires institutionnels et veille à la mise en œuvre du Plan stratégique 2026–2030.",
-      body: [
-        "En tant que Président du Conseil d'administration, le Dr Kwame Mensah assure la direction stratégique du réseau panafricain de praticiens certifiés de l'IAPA dans plus de 20 pays.",
-        "Il représente l'association lors des dialogues de haut niveau avec les institutions régionales, les partenaires techniques et financiers et le secteur privé.",
-        "En étroite collaboration avec le Conseil et les cinq points focaux régionaux, il veille à la mise en œuvre des trois piliers stratégiques de l'association.",
-      ],
-      highlights: ["Partenariats stratégiques", "Gouvernance", "Plaidoyer continental"],
+      byline: "Association Internationale des Praticiens en Agribusiness (IAPA)",
+      lead: "Président du Conseil de l'Association Internationale des Praticiens en Agribusiness (IAPA).",
+      body: ["Nchendeh Valentine est le Président du Conseil de l'IAPA."],
+      highlights: [],
     },
   },
   {
-    slug: "amina-diallo",
-    portraitUrl: assetUrl(amina.url),
-    location: "Dakar, Senegal",
+    slug: "jacob-zulu",
+    portraitUrl: assetUrl(jacobZulu.url),
     en: {
-      role: "Vice President",
-      name: "Amina Diallo",
+      role: "Vice Board Chair",
+      name: "Jacob Zulu",
       meta: "Board leadership",
-      byline: "Regional liaison · Five African sub-regions",
-      lead: "Coordinates the five regional focal-point networks, supports bilingual alignment and deputises for the President on continental missions.",
-      body: [
-        "Amina Diallo bridges IAPA's five regional networks — North Africa, Francophone West Africa, Anglophone West & Central Africa, East Africa and Southern Africa — ensuring every country chapter has a voice in governance.",
-        "She champions bilingual English-French collaboration so curricula, case studies and peer coaching flow smoothly across linguistic boundaries.",
-        "She deputises for the President on continental missions and leads member engagement initiatives promoting women and youth leadership.",
-      ],
-      highlights: ["Regional coordination", "Member engagement", "Bilingual alignment"],
+      byline: "International Agribusiness Practitioners Association (IAPA)",
+      lead: "Vice Board Chair of the International Agribusiness Practitioners Association (IAPA).",
+      body: ["Jacob Zulu serves as IAPA's Vice Board Chair."],
+      highlights: [],
     },
     fr: {
-      role: "Vice-présidente",
-      name: "Amina Diallo",
+      role: "Vice-président du Conseil",
+      name: "Jacob Zulu",
       meta: "Direction du Conseil",
-      byline: "Liaison régionale · Cinq sous-régions",
-      lead: "Coordonne les cinq réseaux de points focaux régionaux, renforce la cohésion bilingue et supplée le Président lors des missions continentales.",
-      body: [
-        "Amina Diallo assure la liaison entre les cinq régions de l'IAPA — Afrique du Nord, Afrique de l'Ouest francophone, Afrique de l'Ouest anglophone et centrale, Afrique de l'Est et Afrique australe.",
-        "Elle pilote la cohésion bilingue français-anglais afin que les curricula, études de cas et programmes de mentorat circulent efficacement dans tout le réseau.",
-        "Elle supplée le Président lors des missions continentales et soutient l'engagement des femmes et des jeunes praticiens.",
-      ],
-      highlights: ["Coordination régionale", "Animation des membres", "Cohésion bilingue"],
+      byline: "Association Internationale des Praticiens en Agribusiness (IAPA)",
+      lead: "Vice-président du Conseil de l'Association Internationale des Praticiens en Agribusiness (IAPA).",
+      body: ["Jacob Zulu est le Vice-président du Conseil de l'IAPA."],
+      highlights: [],
     },
   },
   {
-    slug: "grace-ndlovu",
-    portraitUrl: assetUrl(grace.url),
-    location: "Lusaka, Zambia",
+    slug: "pricscillia-asare-danquah",
+    portraitUrl: assetUrl(pricscilliaAsareDanquah.url),
     en: {
       role: "Treasurer",
-      name: "Grace Ndlovu",
-      meta: "Financial stewardship",
-      byline: "Audit & resource oversight · Accra HQ",
-      lead: "Oversees annual budgets, transparent financial reporting to members and resource-mobilisation safeguards across donor-funded programmes.",
-      body: [
-        "Grace Ndlovu leads financial stewardship across IAPA, ensuring that membership contributions, partner grants and service contracts are managed with full transparency and accountability.",
-        "She works closely with the Supervisory Board and the Administration & Finance department on annual budgeting, financial statements and donor compliance standards.",
-        "Her oversight supports IAPA's transition toward a resilient, self-sustaining pan-African institution.",
-      ],
-      highlights: ["Budget oversight", "Financial transparency", "Grant compliance"],
+      name: "Pricscillia Asare-Danquah",
+      meta: "Board leadership",
+      byline: "International Agribusiness Practitioners Association (IAPA)",
+      lead: "Treasurer of the International Agribusiness Practitioners Association (IAPA).",
+      body: ["Pricscillia Asare-Danquah serves as IAPA's Treasurer."],
+      highlights: [],
     },
     fr: {
       role: "Trésorière",
-      name: "Grace Ndlovu",
-      meta: "Gestion financière",
-      byline: "Contrôle & ressources · Siège d'Accra",
-      lead: "Supervise les budgets annuels, la transparence financière envers les membres et la conformité des programmes financés par les partenaires.",
-      body: [
-        "Grace Ndlovu supervise la gestion financière de l'IAPA et veille à ce que les cotisations, subventions et contrats de services soient gérés avec rigueur et transparence.",
-        "Elle collabore étroitement avec le Conseil de surveillance et le département Administration et finances sur les budgets annuels, les états financiers et les règles de conformité.",
-        "Son action consolide la viabilité financière à long terme de l'association.",
-      ],
-      highlights: ["Suivi budgétaire", "Transparence financière", "Conformité"],
+      name: "Pricscillia Asare-Danquah",
+      meta: "Direction du Conseil",
+      byline: "Association Internationale des Praticiens en Agribusiness (IAPA)",
+      lead: "Trésorière de l'Association Internationale des Praticiens en Agribusiness (IAPA).",
+      body: ["Pricscillia Asare-Danquah est la Trésorière de l'IAPA."],
+      highlights: [],
     },
   },
   {
-    slug: "daniel-okafor",
-    portraitUrl: assetUrl(daniel.url),
-    location: "Accra, Ghana",
+    slug: "ouedraogo-boureima",
+    portraitUrl: assetUrl(ouedraogoBoureima.url),
     en: {
       role: "Executive Secretary",
-      name: "Daniel Okafor",
-      meta: "Executive coordination",
-      byline: "Executive Secretariat · Accra, Ghana",
-      lead: "Leads day-to-day operations, coordinates Master Trainer deployments and ensures Board resolutions translate into member services.",
-      body: [
-        "Based at IAPA's Accra headquarters, Daniel Okafor coordinates the five operational departments of the Executive Secretariat: Secretary General, Administration & Finance, Marketing & Communication, Career Development, and Quality Assurance & Control.",
-        "He oversees Master Trainer deployments for partner assignments, manages official documentation and ensures members receive timely certification and career support.",
-        "He serves as the primary operational point of contact for institutional partners and member focal points across Africa.",
-      ],
-      highlights: ["Secretariat operations", "Mission delivery", "Member services"],
+      name: "Ouedraogo Boureima",
+      meta: "Executive Secretariat",
+      byline: "International Agribusiness Practitioners Association (IAPA)",
+      lead: "Executive Secretary of the International Agribusiness Practitioners Association (IAPA).",
+      body: ["Ouedraogo Boureima serves as IAPA's Executive Secretary."],
+      highlights: [],
     },
     fr: {
       role: "Secrétaire exécutif",
-      name: "Daniel Okafor",
-      meta: "Coordination exécutive",
-      byline: "Secrétariat exécutif · Accra, Ghana",
-      lead: "Pilote les opérations quotidiennes, coordonne le déploiement des Maîtres Formateurs et traduit les décisions du Conseil en services aux membres.",
-      body: [
-        "Basé au siège d'Accra, Daniel Okafor coordonne les cinq départements opérationnels du Secrétariat exécutif : Secrétariat général, Administration et finances, Marketing et communication, Développement de carrière et Assurance qualité.",
-        "Il supervise le déploiement des Maîtres Formateurs sur les missions partenaires, la documentation officielle et l'accompagnement des membres.",
-        "Il constitue le point de contact opérationnel principal pour les partenaires et les points focaux nationaux.",
-      ],
-      highlights: ["Opérations", "Déploiement terrain", "Services aux membres"],
+      name: "Ouedraogo Boureima",
+      meta: "Secrétariat exécutif",
+      byline: "Association Internationale des Praticiens en Agribusiness (IAPA)",
+      lead: "Secrétaire exécutif de l'Association Internationale des Praticiens en Agribusiness (IAPA).",
+      body: ["Ouedraogo Boureima est le Secrétaire exécutif de l'IAPA."],
+      highlights: [],
+    },
+  },
+  {
+    slug: "codjoe-nana-yaw-francis",
+    portraitUrl: assetUrl(codjoeNanaYawFrancis.url),
+    location: "Ghana",
+    en: {
+      role: "Ghana Focal Point",
+      name: "Codjoe Nana Yaw Francis",
+      meta: "Country representation",
+      byline: "International Agribusiness Practitioners Association (IAPA)",
+      lead: "Ghana Focal Point for the International Agribusiness Practitioners Association (IAPA).",
+      body: ["Codjoe Nana Yaw Francis serves as IAPA's Ghana Focal Point."],
+      highlights: [],
+    },
+    fr: {
+      role: "Point focal Ghana",
+      name: "Codjoe Nana Yaw Francis",
+      meta: "Représentation nationale",
+      byline: "Association Internationale des Praticiens en Agribusiness (IAPA)",
+      lead: "Point focal Ghana de l'Association Internationale des Praticiens en Agribusiness (IAPA).",
+      body: ["Codjoe Nana Yaw Francis est le Point focal Ghana de l'IAPA."],
+      highlights: [],
     },
   },
 ];

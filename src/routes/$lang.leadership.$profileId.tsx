@@ -33,8 +33,8 @@ function LeadershipDetailPage() {
   const profile = getLeadershipProfile(profileId)!;
   const copy = profile[lang];
   const ui = lang === "fr"
-    ? { back: "Retour à la direction", focus: "Domaines de responsabilité", placeholder: "Profil fictif · Portrait IA — en attente des biographies officielles des responsables de l'IAPA." }
-    : { back: "Back to Leadership", focus: "Areas of responsibility", placeholder: "Placeholder profile · AI portrait — pending official IAPA officeholder biographies." };
+    ? { back: "Retour à la direction", focus: "Domaines de responsabilité" }
+    : { back: "Back to Leadership", focus: "Areas of responsibility" };
 
   return (
     <>
@@ -50,9 +50,8 @@ function LeadershipDetailPage() {
               <div className="p-6">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{copy.role}</p>
                 <p className="mt-1 text-xl font-extrabold">{copy.name}</p>
-                <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden /> {profile.location}</p>
+                {profile.location && <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground"><MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden /> {profile.location}</p>}
                 <p className="mt-3 border-t pt-3 text-xs text-muted-foreground">{copy.byline}</p>
-                <p className="mt-2 text-xs italic text-muted-foreground">{ui.placeholder}</p>
               </div>
             </div>
             <div>
@@ -60,7 +59,7 @@ function LeadershipDetailPage() {
               {copy.body.map((paragraph) => (
                 <p key={paragraph} className="mt-5 text-lg leading-relaxed text-muted-foreground">{paragraph}</p>
               ))}
-              <div className="curve-card mt-8 bg-card p-7">
+              {copy.highlights.length > 0 && <div className="curve-card mt-8 bg-card p-7">
                 <h2 className="text-xl font-extrabold">{ui.focus}</h2>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-3">
                   {copy.highlights.map((item) => (
@@ -70,7 +69,7 @@ function LeadershipDetailPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div>}
             </div>
           </div>
         </div>
