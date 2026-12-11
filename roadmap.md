@@ -66,3 +66,4 @@
 - [x] Feature the complete IAPA Strategic Plan in the Knowledge Hub (EN/FR)
 - [ ] Attach ABF-GIZ approach PDFs to training detail pages — waiting for the source PDFs
 - [ ] Add the agribusiness solutions document to the Knowledge Hub — waiting for the source document
+- [x] Our Work page: add the For partners and For members value-proposition card groups from the Home page (EN/FR)

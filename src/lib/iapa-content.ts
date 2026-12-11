@@ -75,6 +75,8 @@ const en = {
     title: "What we offer",
     partnersLabel: "For partners",
     membersLabel: "For members",
+    partnerValue: "Scale what already works: we help you pick the right value chain, adapt the materials to your context, deliver quality training at scale and put your programme in front of the people who can back it.",
+    memberValue: "Grow as a professional: certified pathways, mentorship from experienced Master Trainers and a profile partners can find when they need expertise.",
     partnerServices: [
       ["Strategic agribusiness advisory", "We help you choose the right value chain and the best agribusiness solution to scale for your context."],
       ["Curriculum development & adaptation", "Training manuals, trainer guides, posters and Excel digital tools adapted to your value chain."],
@@ -230,6 +232,8 @@ const fr: Content = {
     title: "Ce que nous offrons",
     partnersLabel: "Pour les partenaires",
     membersLabel: "Pour les membres",
+    partnerValue: "Déployer ce qui fonctionne déjà : nous vous aidons à choisir la bonne filière, à adapter les supports à votre contexte, à assurer une formation de qualité à grande échelle et à placer votre programme devant ceux qui peuvent le soutenir.",
+    memberValue: "Grandir professionnellement : des parcours certifiants, le mentorat de Maîtres Formateurs expérimentés et un profil que les partenaires peuvent trouver lorsqu'ils ont besoin d'une expertise.",
     partnerServices: [
       ["Conseil stratégique en agribusiness", "Nous vous aidons à choisir la bonne chaîne de valeur et la meilleure solution à mettre à l'échelle selon votre contexte."],
       ["Développement et adaptation de curricula", "Manuels, guides du formateur, posters et outils numériques Excel adaptés à votre filière."],

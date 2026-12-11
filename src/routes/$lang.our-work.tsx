@@ -4,6 +4,7 @@ import { childLabel } from "@/lib/iapa-nav";
 import { PAGES } from "@/lib/iapa-pages";
 import { childContent } from "@/lib/iapa-child-content";
 import { AfricaImpactMap } from "@/components/iapa/africa-map";
+import { OfferGroup, memberOffers, partnerOffers } from "@/components/iapa/offer-cards";
 import { FormDialog } from "@/components/iapa/forms";
 import { PageHero, ResultsSummary, SectionHead, asLang, pageHead } from "@/components/iapa/site";
 
@@ -20,6 +21,15 @@ function OurWork() {
   return (
     <>
       <PageHero eyebrow={w.eyebrow} title={w.title} lead={p.lead} img="cameroon" />
+      <section id="what-we-offer" className="bg-card py-16 md:py-24">
+        <div className="container-page">
+          <SectionHead title={w.title} lead={p.lead} />
+          <div className="mt-10 space-y-12">
+            <OfferGroup lang={lang} label={w.partnersLabel} lead={w.partnerValue} items={partnerOffers} colsCls="sm:grid-cols-2 lg:grid-cols-4" />
+            <OfferGroup lang={lang} label={w.membersLabel} lead={w.memberValue} items={memberOffers} colsCls="sm:grid-cols-2 lg:grid-cols-3" />
+          </div>
+        </div>
+      </section>
       <section id="impact-map" className="py-16 md:py-24">
         <div className="container-page">
           <SectionHead eyebrow={p.mapTitle} title={childLabel("our-work", "impact-map", lang)} lead={p.mapNote} />
