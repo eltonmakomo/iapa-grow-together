@@ -68,3 +68,4 @@
 - [ ] Add the agribusiness solutions document to the Knowledge Hub — waiting for the source document
 - [x] Our Work page: add the For partners and For members value-proposition card groups from the Home page (EN/FR)
 - [x] Replace the Accra evaluation-committee account with newsletter wording, remove unsupported highlights and verify EN/FR event pages and Media cards.
+- [x] Add only the six document-supplied Media pictures in the Home mosaic layout, gently enhance their clarity and verify EN/FR without changing other sections.

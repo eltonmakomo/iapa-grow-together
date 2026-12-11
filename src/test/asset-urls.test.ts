@@ -4,6 +4,7 @@ import { BANNER, DOC_FILES, IMG, PULSE, PULSE_COVER, STRUCTURE_CHARTS } from "@/
 import { PARTNER_LOGOS } from "@/components/iapa/partner-logos";
 import { CHILD_CONTENT } from "@/lib/iapa-child-content";
 import { ACTION_PHOTOS } from "@/lib/iapa-action";
+import { MEDIA_GALLERY_PHOTOS } from "@/lib/iapa-media-gallery";
 import brandPdf from "@/assets/brand-guidelines.pdf.asset.json";
 import logoEn from "@/assets/logo-en.png.asset.json";
 import logoFr from "@/assets/logo-fr.png.asset.json";
@@ -28,6 +29,7 @@ describe("downloadable source asset URLs", () => {
       assetUrl(logoFr.url),
       assetUrl(homeCattle.url),
       ...portraits,
+      ...MEDIA_GALLERY_PHOTOS,
     ];
     const workshopPhotos = [
       ...ACTION_PHOTOS,

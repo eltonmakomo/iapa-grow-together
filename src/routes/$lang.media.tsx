@@ -6,6 +6,8 @@ import { PRESS_DETAILS } from "@/lib/iapa-details";
 import { EventsSections } from "@/components/iapa/events";
 import { PageHero, SectionHead, asLang, pageHead } from "@/components/iapa/site";
 import { IMG, PHOTO_POSITION } from "@/components/iapa/media";
+import { ActionGallery } from "@/components/iapa/action-gallery";
+import { MEDIA_GALLERY_PHOTOS, MEDIA_GALLERY_UI } from "@/lib/iapa-media-gallery";
 
 export const Route = createFileRoute("/$lang/media")({
   head: ({ params }) => pageHead(params.lang, "media"),
@@ -47,6 +49,7 @@ function Media() {
           </ul>
         </div>
       </section>
+      <ActionGallery lang={lang} title={MEDIA_GALLERY_UI[lang].title} id="media-pictures" headingId="media-pictures-title" photos={MEDIA_GALLERY_PHOTOS} descriptions={MEDIA_GALLERY_UI[lang].descriptions} preservePhotos />
     </>
   );
 }

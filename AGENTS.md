@@ -44,3 +44,4 @@ use the editor.
 - Scope service-card interactions to the shared offer-card CSS class so partner and member cards behave consistently without changing navigation or unrelated cards.
 - Profile cards use the shared card-fill hover class (with card-fill-text and card-fill-panel markers) so the whole card fills green on hover or keyboard focus, matching the What we do offer cards.
 - Keep the Home action-gallery asset URLs in a dedicated browser-safe registry so uploads are reusable and covered by deployed asset checks.
+- Reuse ActionGallery for the Media mosaic with a separate source-image registry and preservePhotos; keep Home defaults unchanged and avoid cropping documentary photographs.
