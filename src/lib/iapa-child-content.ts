@@ -3,10 +3,10 @@ import type { PageSlug } from "./iapa-pages";
 import type { HeroKey, ImgKey } from "@/components/iapa/media";
 import { BANNER } from "@/components/iapa/media";
 import nchendehValentine from "@/assets/leadership/nchendeh-valentine.jpg.asset.json";
-import jacobZulu from "@/assets/leadership/jacob-zulu.jpeg.asset.json";
-import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah.jpeg.asset.json";
-import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima.jpeg.asset.json";
-import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis.jpeg.asset.json";
+import jacobZulu from "@/assets/leadership/jacob-zulu-offwhite.jpg.asset.json";
+import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah-offwhite.jpg.asset.json";
+import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima-offwhite.jpg.asset.json";
+import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis-offwhite.jpg.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 
 export type SampleKind = "podcast" | "webinar" | "multimedia" | "publication" | "profile" | "opportunity";

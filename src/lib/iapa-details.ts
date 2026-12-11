@@ -2,10 +2,10 @@ import type { Lang } from "./iapa-content";
 import type { ImgKey } from "@/components/iapa/media";
 import { assetUrl } from "@/lib/asset-url";
 import nchendehValentine from "@/assets/leadership/nchendeh-valentine.jpg.asset.json";
-import jacobZulu from "@/assets/leadership/jacob-zulu.jpeg.asset.json";
-import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah.jpeg.asset.json";
-import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima.jpeg.asset.json";
-import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis.jpeg.asset.json";
+import jacobZulu from "@/assets/leadership/jacob-zulu-offwhite.jpg.asset.json";
+import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah-offwhite.jpg.asset.json";
+import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima-offwhite.jpg.asset.json";
+import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis-offwhite.jpg.asset.json";
 
 export type DetailEntry = {
   slug: string;
