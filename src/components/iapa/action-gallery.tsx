@@ -1,7 +1,7 @@
 import { ACTION_UI, type Lang } from "@/lib/iapa-content";
 import { ACTION_PHOTOS } from "@/lib/iapa-action";
 
-export function ActionGallery({ lang, title, id, headingId, photos = ACTION_PHOTOS, descriptions, preservePhotos = false }: { lang: Lang; title: string; id: string; headingId: string; photos?: readonly string[]; descriptions?: readonly string[]; preservePhotos?: boolean }) {
+export function ActionGallery({ lang, title, id, headingId, photos = ACTION_PHOTOS, descriptions, positions, preservePhotos = false }: { lang: Lang; title: string; id: string; headingId: string; photos?: readonly string[]; descriptions?: readonly string[]; positions?: readonly string[]; preservePhotos?: boolean }) {
   return (
     <section id={id} className="py-16 md:py-24" aria-labelledby={headingId}>
       <div className="container-page">
@@ -14,7 +14,7 @@ export function ActionGallery({ lang, title, id, headingId, photos = ACTION_PHOT
                   src={src}
                   alt={descriptions?.[i] ?? `${ACTION_UI[lang].photo} ${i + 1}`}
                   loading="lazy"
-                  style={!preservePhotos && i === 5 ? { objectPosition: "50% 34%" } : undefined}
+                  style={positions?.[i] ? { objectPosition: positions[i] } : !preservePhotos && i === 5 ? { objectPosition: "50% 34%" } : undefined}
                   className={preservePhotos ? "h-full w-full object-contain" : `h-full w-full object-cover ${i === 5 ? "" : "object-top"}`}
                 />
               </figure>

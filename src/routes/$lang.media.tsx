@@ -49,7 +49,7 @@ function Media() {
           </ul>
         </div>
       </section>
-      <ActionGallery lang={lang} title={MEDIA_GALLERY_UI[lang].title} id="media-pictures" headingId="media-pictures-title" photos={MEDIA_GALLERY_PHOTOS} descriptions={MEDIA_GALLERY_UI[lang].descriptions} />
+      <ActionGallery lang={lang} title={MEDIA_GALLERY_UI[lang].title} id="media-pictures" headingId="media-pictures-title" photos={MEDIA_GALLERY_PHOTOS} descriptions={MEDIA_GALLERY_UI[lang].descriptions} positions={["100% 50%"]} />
     </>
   );
 }

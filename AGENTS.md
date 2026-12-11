@@ -45,3 +45,4 @@ use the editor.
 - Profile cards use the shared card-fill hover class (with card-fill-text and card-fill-panel markers) so the whole card fills green on hover or keyboard focus, matching the What we do offer cards.
 - Keep the Home action-gallery asset URLs in a dedicated browser-safe registry so uploads are reusable and covered by deployed asset checks.
 - Reuse ActionGallery for the Media mosaic with a separate source-image registry and its default cover framing so pictures fill cards; keep Home defaults unchanged.
+- Pass per-photo focal positions into ActionGallery when reframing a specific gallery image, so other pictures and Home retain their defaults.
