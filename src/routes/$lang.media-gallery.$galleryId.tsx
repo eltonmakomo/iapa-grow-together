@@ -50,9 +50,15 @@ function MediaGalleryPage() {
         </Link>
         <p className="eyebrow mt-8">{ui.eyebrow}</p>
         <h1 className="section-title mt-3">{copy.title}</h1>
-        <figure className="curve-card mt-8 overflow-hidden bg-muted">
-          <img src={gallery.photo} alt={copy.title} className="h-auto w-full" />
-        </figure>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {gallery.photos.map((src, i) => (
+            <li key={src} className={i === 0 ? "sm:col-span-2" : ""}>
+              <figure className="curve-card overflow-hidden bg-muted">
+                <img src={src} alt={`${copy.title} — ${i + 1}/${gallery.photos.length}`} loading={i < 2 ? "eager" : "lazy"} className={i === 0 ? "h-auto w-full" : "aspect-[4/3] w-full object-cover"} />
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

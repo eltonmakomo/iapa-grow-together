@@ -54,3 +54,11 @@ describe("Media picture galleries", () => {
     expect(getMediaGallery("not-a-gallery")).toBeUndefined();
   });
 });
+
+describe("gallery photo sets", () => {
+  it("fills each gallery with every supplied photo", async () => {
+    const { MEDIA_GALLERIES } = await import("@/lib/iapa-media-gallery");
+    expect(MEDIA_GALLERIES.map((g) => g.photos.length)).toEqual([20, 31, 12, 2, 4]);
+    for (const g of MEDIA_GALLERIES) for (const src of g.photos) expect(src).toMatch(/^https?:\/\/.+\.webp$/);
+  });
+});

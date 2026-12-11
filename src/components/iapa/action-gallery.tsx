@@ -38,7 +38,7 @@ export function ActionGallery({
           {photos.map((src, i) => {
             const alt = descriptions?.[i] ?? `${ACTION_UI[lang].photo} ${i + 1}`;
             const figure = (
-              <figure className="curve-card h-full overflow-hidden bg-muted">
+              <figure className="curve-card relative h-full overflow-hidden bg-muted">
                 <img
                   src={src}
                   alt={alt}
@@ -46,6 +46,11 @@ export function ActionGallery({
                   style={{ ...(positions?.[i] ? { objectPosition: positions[i] } : !preservePhotos && i === 5 ? { objectPosition: "50% 34%" } : {}), ...(scales?.[i] ? { scale: scales[i] } : {}) }}
                   className={preservePhotos ? "h-full w-full object-contain" : `h-full w-full object-cover ${i === 5 ? "" : "object-top"}`}
                 />
+                {gallerySlugs?.[i] ? (
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/50 to-transparent px-4 pb-3 pt-10 text-sm font-semibold leading-snug text-white">
+                    {alt}
+                  </figcaption>
+                ) : null}
               </figure>
             );
             const slug = gallerySlugs?.[i];
