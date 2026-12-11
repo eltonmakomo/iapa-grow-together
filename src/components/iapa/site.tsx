@@ -342,7 +342,7 @@ export function SectionHead({ eyebrow, title, lead, light, as: H = "h2" }: { eye
 export function PageHero({ title, lead, img, children }: { eyebrow?: string; title: string; lead: string; img: string; children?: ReactNode }) {
   const source = bannerSpec(img);
   return (
-    <section className={`page-banner inside-banner banner-${img} relative isolate w-full overflow-hidden bg-banner-night text-forest-foreground`}>
+    <section className="page-banner inside-banner relative isolate w-full overflow-hidden bg-banner-night text-forest-foreground">
       <img src={source.src} alt="" loading="eager" fetchPriority="high" data-flip={source.flip ? "true" : undefined} style={{ objectPosition: source.pos }} className={`absolute inset-0 -z-10 h-full w-full object-cover origin-top ${source.flip ? "-scale-x-100" : ""}`} />
       <div className="photo-scrim absolute inset-0 -z-10" />
       <div className="banner-content container-page">

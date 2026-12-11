@@ -9,7 +9,6 @@ import brandPdf from "@/assets/brand-guidelines.pdf.asset.json";
 import logoEn from "@/assets/logo-en.png.asset.json";
 import logoFr from "@/assets/logo-fr.png.asset.json";
 import homeCattle from "@/assets/banners/grazing-cattle.jpg.asset.json";
-import whoWeAreGroup from "@/assets/banners/who-we-are-group.webp.asset.json";
 
 const PUBLIC_ASSET_PREFIX = "https://iapa-grow-together.lovable.app/__l5e/assets-v1/";
 
@@ -29,7 +28,6 @@ describe("downloadable source asset URLs", () => {
       assetUrl(logoEn.url),
       assetUrl(logoFr.url),
       assetUrl(homeCattle.url),
-      assetUrl(whoWeAreGroup.url),
       ...portraits,
       ...MEDIA_GALLERY_PHOTOS,
     ];

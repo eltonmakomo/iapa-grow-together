@@ -273,13 +273,6 @@ main a.rounded-full[class*="px-"] { font-size: 0.875rem; max-width: 100%; }
   .banner-lead { font-size: 1.125rem; }
   .banner-actions { margin-top: 3.25rem; }
 }
-/* Who we are banner: the group photograph is busy on the left, so hold the title and lead legible. */
-@media (min-width: 768px) {
-  .inside-banner.banner-who-we-are .photo-scrim {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--banner-night) 94%, transparent) 0%, color-mix(in srgb, var(--banner-night) 80%, transparent) 50%, color-mix(in srgb, var(--banner-night) 30%, transparent) 78%, color-mix(in srgb, var(--banner-night) 12%, transparent) 100%);
-  }
-  .inside-banner.banner-who-we-are .banner-lead { color: #fff; font-weight: 400; }
-}
 @media (min-width: 1024px) {
   .home-banner .banner-title { font-size: 3.25rem; }
 }

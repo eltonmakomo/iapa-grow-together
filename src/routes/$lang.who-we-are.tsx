@@ -23,7 +23,7 @@ function WhoWeAre() {
   const a = p2.arch;
   return (
     <>
-      <PageHero eyebrow={t.eyebrow} title={t.title} lead={p.lead} img="who-we-are" />
+      <PageHero eyebrow={t.eyebrow} title={t.title} lead={p.lead} img="ghana" />
 
       <AboutIapaSections lang={lang} showSectionHeading />
 
