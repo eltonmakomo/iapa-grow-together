@@ -5,7 +5,6 @@ import acbf from "@/assets/partners/acbf.svg.asset.json";
 import eu from "@/assets/partners/european-union-transparent.png.asset.json";
 import germanCooperation from "@/assets/partners/german-cooperation-transparent.png.asset.json";
 import giz from "@/assets/partners/giz-transparent.png.asset.json";
-import move from "@/assets/partners/move.png.asset.json";
 import oacps from "@/assets/partners/oacps.png.asset.json";
 
 type PartnerLogo = { src: string; alt: string };
@@ -24,7 +23,6 @@ export const PARTNER_LOGOS: ReadonlyArray<ReadonlyArray<PartnerLogo>> = [
     { src: assetUrl(oacps.url), alt: "Organisation of African, Caribbean and Pacific States" },
   ],
   [{ src: assetUrl(acbf.url), alt: "African Capacity Building Foundation" }],
-  [{ src: assetUrl(move.url), alt: "MOVE — Market-Oriented Value Chains for Jobs and Growth in the ECOWAS Region" }],
 ];
 
 export function PartnerCards({ lang, className = "sm:grid-cols-2 lg:grid-cols-3" }: { lang: Lang; className?: string }) {
@@ -54,7 +52,7 @@ export function PartnerCards({ lang, className = "sm:grid-cols-2 lg:grid-cols-3"
   );
 }
 
-/** Paired partner logos in one continuous strip, then the standalone ACBF and MOVE logos below. */
+/** Paired partner logos in one continuous strip, then the standalone ACBF logo below. */
 export function PartnerStrip({ lang }: { lang: Lang }) {
   const partners = CONTENT[lang].work.partners;
   const group = (i: number) => {
@@ -62,7 +60,7 @@ export function PartnerStrip({ lang }: { lang: Lang }) {
     return { name: entry?.[0] ?? "", text: entry?.[1] ?? "", logos: PARTNER_LOGOS[i] ?? [] };
   };
   const paired = [0, 1, 2].map(group);
-  const standalones = [3, 4].map(group);
+  const standalones = [3].map(group);
   const seen = new Set<string>();
   const units = paired.map((p) => {
     const logos = p.logos.filter((logo) => (seen.has(logo.alt) ? false : (seen.add(logo.alt), true)));
@@ -85,9 +83,9 @@ export function PartnerStrip({ lang }: { lang: Lang }) {
           ))}
         </ul>
       </div>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+      <ul className="mt-12 flex justify-center">
         {standalones.map((p) => (
-          <li key={p.name} className="curve-card flex flex-col items-center border bg-background p-8 text-center">
+          <li key={p.name} className="curve-card flex w-full max-w-md flex-col items-center border bg-background p-8 text-center">
             {p.logos.map((logo) => (
               <img key={logo.alt} src={logo.src} alt={logo.alt} loading="lazy" className="h-28 w-auto max-w-[16rem] object-contain" />
             ))}

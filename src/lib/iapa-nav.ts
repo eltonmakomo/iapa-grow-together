@@ -33,7 +33,7 @@ export const NAV: NavPage[] = [
     blurb: { en: "Certified, practical and adult-centred approaches delivered by Master Trainers.", fr: "Des approches certifiées, pratiques et centrées sur l'adulte, portées par des Maîtres Formateurs." },
     groups: [
       { title: { en: "Our approaches", fr: "Nos approches" }, items: [c("fbs", "Farmer Business School (FBS)", "École d'entrepreneuriat agricole (FBS)"), c("cbs", "Cooperative Business School (CBS)", "École d'entrepreneuriat coopératif (CBS)"), c("pbs", "Processor Business School (PBS)", "École des transformateurs (PBS)"), c("abs", "Aquaculture Business School (ABS)", "École d'entrepreneuriat aquacole (ABS)"), c("cf", "Inclusive Contract Farming (CF)", "Agriculture contractuelle inclusive (CF)"), c("gap", "Good Agricultural Practices (GAP)", "Bonnes Pratiques Agricoles (BPA)")] },
-      { title: { en: "Formats", fr: "Formats" }, items: [c("online", "Online Courses", "Cours en ligne"), c("residential", "Residential Programmes", "Programmes résidentiels"), c("blended", "Blended Courses", "Cours hybrides"), c("tailor-made", "Tailor-made Programmes", "Programmes sur mesure")] },
+      { title: { en: "Formats", fr: "Formats" }, items: [c("online", "Online Courses", "Cours en ligne"), c("face-to-face", "Face-to-face Training", "Formation en présentiel"), c("residential", "Residential Programmes", "Programmes résidentiels"), c("blended", "Blended Courses", "Cours hybrides"), c("tailor-made", "Tailor-made Programmes", "Programmes sur mesure")] },
     ],
   },
   {

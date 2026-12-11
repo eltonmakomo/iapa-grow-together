@@ -125,6 +125,7 @@ const en = {
     formatsTitle: "Training formats",
     formats: [
       ["online", "Self-paced and live virtual learning for practitioners across Africa."],
+      ["face-to-face", "Interactive classroom learning led directly by an IAPA trainer."],
       ["residential", "Intensive in-person programmes with field practice."],
       ["blended", "A mix of online learning and in-person sessions."],
       ["tailor-made", "Programmes designed around a partner's value chain and target group."],
@@ -269,6 +270,7 @@ const fr: PagesContent = {
     formatsTitle: "Formats de formation",
     formats: [
       ["online", "Apprentissage virtuel, en autonomie ou en direct, pour les praticiens de toute l'Afrique."],
+      ["face-to-face", "Apprentissage interactif en salle, animé directement par un formateur de l'IAPA."],
       ["residential", "Programmes intensifs en présentiel avec pratique de terrain."],
       ["blended", "Un mélange d'apprentissage en ligne et de sessions en présentiel."],
       ["tailor-made", "Programmes conçus autour de la filière et du public cible d'un partenaire."],

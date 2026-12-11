@@ -110,9 +110,12 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
         points: ["Programme and mission coordination", "Specialist technical expertise", "Quality, administration and communication"],
         sampleKind: "profile",
         samples: [
-          { title: "Programme Coordinator", meta: "Executive Secretariat", byline: "Mission planning & partner liaison · Accra", text: "Coordinates Business School rollouts, trainer deployments, logistics and progress reporting for institutional and private-sector partners.", highlights: ["Mission logistics", "Partner reporting", "Trainer scheduling"] },
-          { title: "Institutional Strategy Associate", meta: "External associate", byline: "Governance & organisational advisory", text: "Advises agribusiness associations, cooperatives and national extension bodies on institutional strengthening and strategic planning.", highlights: ["Organisational audits", "Cooperative governance", "Strategic plans"] },
-          { title: "Learning & Certification Associate", meta: "External associate", byline: "Curriculum quality & accreditation", text: "Maintains training standards across FBS, PBS, CBS and ICF curricula, overseeing Master Trainer assessments and digital learning design.", highlights: ["Curriculum QA", "Certification pathways", "Blended learning"] },
+          { title: "Executive Secretary", meta: "Executive Secretariat", byline: "Executive coordination · Accra", text: "Leads day-to-day operations, coordinates the five Secretariat departments and ensures Board decisions become practical services for members and partners.", highlights: ["Secretariat operations", "Mission delivery", "Member services"] },
+          { title: "Secretary General", meta: "Executive Secretariat", byline: "Official documentation & governance support", text: "Manages official documents, reports, minutes and meeting agendas, and supports the administrative work of IAPA's governing bodies.", highlights: ["Official documents", "Reports and minutes", "Meeting coordination"] },
+          { title: "Director of Administration and Finance", meta: "Executive Secretariat", byline: "Administration, finance & resource mobilisation", text: "Oversees accounting, administration, fundraising policy and annual financial statements for transparent and accountable operations.", highlights: ["Financial management", "Administration", "Fundraising policy"] },
+          { title: "Director of Quality Control and Quality Assurance", meta: "Executive Secretariat", byline: "Training quality & certification", text: "Safeguards the quality of IAPA approaches, manuals and tools, and coordinates certification and quality assurance across the trainer network.", highlights: ["Quality assurance", "Quality control", "Certification coordination"] },
+          { title: "Director of Communication and Marketing", meta: "Executive Secretariat", byline: "Communication, partnerships & public relations", text: "Leads internal and external communication, partnership visibility, funding proposals and public relations for IAPA.", highlights: ["Strategic communication", "Marketing", "Public relations"] },
+          { title: "Director of Career Development", meta: "Executive Secretariat", byline: "Professional growth & expert pathways", text: "Develops professional programmes, maintains the expert database and coordinates certification and career-development pathways for members.", highlights: ["Career pathways", "Expert database", "Programme design"] },
         ],
       },
       fr: {
@@ -122,9 +125,12 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
         points: ["Coordination des programmes et missions", "Expertise technique spécialisée", "Qualité, administration et communication"],
         sampleKind: "profile",
         samples: [
-          { title: "Coordination des programmes", meta: "Secrétariat exécutif", byline: "Planification & partenaires · Accra", text: "Coordonne les déploiements Business School, l'affectation des formateurs, la logistique et le suivi des missions auprès des partenaires.", highlights: ["Logistique terrain", "Suivi partenaires", "Planification"] },
-          { title: "Associé en stratégie institutionnelle", meta: "Associé externe", byline: "Gouvernance & développement organisationnel", text: "Accompagne les associations professionnelles, coopératives et structures nationales de conseil dans leur renforcement institutionnel.", highlights: ["Audits organisationnels", "Gouvernance coopérative", "Plans stratégiques"] },
-          { title: "Associé apprentissage et certification", meta: "Associé externe", byline: "Qualité pédagogique & accréditation", text: "Veille aux standards des curricula FBS, PBS, CBS et ICF, et supervise l'évaluation des Maîtres Formateurs ainsi que les parcours numériques.", highlights: ["Assurance qualité", "Certification", "Apprentissage hybride"] },
+          { title: "Secrétaire exécutif", meta: "Secrétariat exécutif", byline: "Coordination exécutive · Accra", text: "Pilote les opérations quotidiennes, coordonne les cinq départements du Secrétariat et transforme les décisions du Conseil en services concrets pour les membres et les partenaires.", highlights: ["Opérations du Secrétariat", "Mise en œuvre des missions", "Services aux membres"] },
+          { title: "Secrétaire général", meta: "Secrétariat exécutif", byline: "Documentation officielle et appui à la gouvernance", text: "Gère les documents officiels, rapports, procès-verbaux et ordres du jour, et appuie le travail administratif des organes de gouvernance de l'IAPA.", highlights: ["Documents officiels", "Rapports et procès-verbaux", "Coordination des réunions"] },
+          { title: "Directeur de l'administration et des finances", meta: "Secrétariat exécutif", byline: "Administration, finances et mobilisation des ressources", text: "Supervise la comptabilité, l'administration, la politique de mobilisation de fonds et les états financiers annuels pour une gestion transparente et responsable.", highlights: ["Gestion financière", "Administration", "Mobilisation de fonds"] },
+          { title: "Directeur du contrôle de la qualité et de l'assurance qualité", meta: "Secrétariat exécutif", byline: "Qualité des formations et certification", text: "Garantit la qualité des approches, manuels et outils de l'IAPA, et coordonne la certification et l'assurance qualité au sein du réseau de formateurs.", highlights: ["Assurance qualité", "Contrôle qualité", "Coordination de la certification"] },
+          { title: "Directeur de la communication et du marketing", meta: "Secrétariat exécutif", byline: "Communication, partenariats et relations publiques", text: "Dirige la communication interne et externe, la visibilité des partenariats, les propositions de financement et les relations publiques de l'IAPA.", highlights: ["Communication stratégique", "Marketing", "Relations publiques"] },
+          { title: "Directeur du développement de carrière", meta: "Secrétariat exécutif", byline: "Développement professionnel et parcours d'experts", text: "Conçoit les programmes professionnels, gère la base d'experts et coordonne les parcours de certification et de développement de carrière des membres.", highlights: ["Parcours de carrière", "Base d'experts", "Conception de programmes"] },
         ],
       },
     },
@@ -270,6 +276,21 @@ export const CHILD_CONTENT: Record<PageSlug, Record<string, ChildPageContent>> =
         heading: "Apprendre où que l'on soit, sans perdre la pratique",
         body: ["Les cours en ligne peuvent combiner des échanges virtuels en direct, des ressources en autonomie et des exercices pratiques.", "L'approche andragogique de l'IAPA utilise la discussion, des situations réelles et des outils numériques pour rendre l'apprentissage à distance actif et pertinent."],
         points: ["Activités en direct et en autonomie", "Exercices pratiques et outils numériques", "Échanges entre pairs de plusieurs pays"],
+      },
+    },
+    "face-to-face": {
+      img: "burkina",
+      en: {
+        lead: "Direct, interactive learning with an IAPA trainer and a group of participants in the same room.",
+        heading: "Learning together, face to face",
+        body: ["Face-to-face training creates space for immediate questions, facilitated discussion and practical group exercises.", "IAPA trainers use real-life agribusiness scenarios, participant experience and direct feedback to keep every session practical and adult-centred."],
+        points: ["Direct trainer facilitation and feedback", "Group discussion and practical exercises", "Peer learning and professional connections"],
+      },
+      fr: {
+        lead: "Un apprentissage direct et interactif avec un formateur de l'IAPA et un groupe de participants réunis dans la même salle.",
+        heading: "Apprendre ensemble, en présentiel",
+        body: ["La formation en présentiel favorise les questions immédiates, les discussions animées et les exercices pratiques en groupe.", "Les formateurs de l'IAPA s'appuient sur des situations réelles d'agribusiness, l'expérience des participants et la rétroaction directe pour proposer des sessions pratiques centrées sur l'adulte."],
+        points: ["Animation et rétroaction directes du formateur", "Discussions en groupe et exercices pratiques", "Apprentissage entre pairs et relations professionnelles"],
       },
     },
     residential: {

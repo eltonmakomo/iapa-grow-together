@@ -62,3 +62,7 @@
 - [x] Managing Board: show Organisational Structure before Operational Structure (EN/FR)
 - [x] Remove Policy Briefs, Research Papers, Case Studies, Webinars & Recordings, Multimedia and Podcasts from Knowledge Hub and across the site (EN/FR)
 - [x] Remove "Photo gallery" from all pages (EN/FR)
+- [x] Allocate six Executive Secretariat positions, remove MOVE, start quality list with Quality advisory service, and add face-to-face training (EN/FR)
+- [x] Feature the complete IAPA Strategic Plan in the Knowledge Hub (EN/FR)
+- [ ] Attach ABF-GIZ approach PDFs to training detail pages — waiting for the source PDFs
+- [ ] Add the agribusiness solutions document to the Knowledge Hub — waiting for the source document

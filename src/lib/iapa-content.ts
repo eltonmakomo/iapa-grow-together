@@ -107,7 +107,6 @@ const en = {
       ["GIZ & BMZ", "Programme funding and implementation"],
       ["European Union & OACPS", "Sponsors of the Agri-Business Facility"],
       ["ACBF", "African Capacity Building Foundation: strategic guidance and institutional strengthening"],
-      ["MOVE", "Technical advisory and networking"],
     ],
     inViewTitle: "Partnerships in progress",
     inView: [
@@ -129,7 +128,7 @@ const en = {
     cfText: "Builds fair, reliable business relationships between producers and buyers, opening market access for smallholders.",
     gap: "Plus Good Agricultural Practices (GAP), including climate-smart practices.",
     processTitle: "How we ensure quality",
-    process: ["Pilot training", "Training of trainers", "Supervision", "Reporting & certification"],
+    process: ["Quality advisory service", "Pilot training", "Training of trainers", "Supervision", "Reporting & certification"],
     formats: "Formats: online, residential, blended and tailor-made programmes.",
   },
   hub: {
@@ -263,7 +262,6 @@ const fr: Content = {
       ["GIZ et BMZ", "Financement et mise en œuvre de programmes"],
       ["Union européenne et OEACP", "Sponsors de l'Agri-Business Facility"],
       ["ACBF", "Fondation pour le renforcement des capacités en Afrique : orientation stratégique et renforcement institutionnel"],
-      ["MOVE", "Conseil technique et réseautage"],
     ],
     inViewTitle: "Partenariats en cours",
     inView: [
@@ -285,7 +283,7 @@ const fr: Content = {
     cfText: "Établit des relations commerciales équitables et fiables entre producteurs et acheteurs, ouvrant l'accès aux marchés aux petits exploitants.",
     gap: "Ainsi que les Bonnes Pratiques Agricoles (BPA), y compris climato-intelligentes.",
     processTitle: "Comment nous garantissons la qualité",
-    process: ["Formation pilote", "Formation de formateurs", "Supervision", "Rapportage et certification"],
+    process: ["Service-conseil en qualité", "Formation pilote", "Formation de formateurs", "Supervision", "Rapportage et certification"],
     formats: "Formats : en ligne, résidentiel, hybride et programmes sur mesure.",
   },
   hub: {

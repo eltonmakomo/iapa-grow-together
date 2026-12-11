@@ -237,7 +237,7 @@ describe("Media gallery removal & IAPA in Numbers upgrade", () => {
     const { container, unmount } = await renderAt("/en/who-we-are/iapa-team");
     await waitFor(() => expect(container.querySelector("ul button.card-fill")).toBeInTheDocument());
     const buttons = Array.from(container.querySelectorAll<HTMLButtonElement>("ul button.card-fill"));
-    expect(buttons).toHaveLength(3);
+    expect(buttons).toHaveLength(6);
     expect(buttons[1]?.className).toContain("card-savanna");
     expect(buttons[2]?.className).toContain("card-arid");
 

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Home, Monitor, Shuffle, Wrench } from "lucide-react";
+import { ArrowRight, Home, Monitor, Shuffle, UsersRound, Wrench } from "lucide-react";
 import { CONTENT } from "@/lib/iapa-content";
 import { childLabel } from "@/lib/iapa-nav";
 import { PAGES } from "@/lib/iapa-pages";
@@ -83,9 +83,9 @@ function Training() {
       <section className="py-16 md:py-24">
         <div className="container-page">
           <SectionHead title={a.formatsTitle} />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {a.formats.map(([id, d], i) => {
-              const Icon = [Monitor, Home, Shuffle, Wrench][i]!;
+              const Icon = [Monitor, UsersRound, Home, Shuffle, Wrench][i]!;
               return (
                 <li key={id} id={id}>
                   <Link to="/$lang/$section/$child" params={{ lang, section: "training", child: id }} className="curve-card group flex h-full flex-col bg-card p-6 transition hover:-translate-y-0.5">

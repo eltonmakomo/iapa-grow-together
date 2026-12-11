@@ -27,6 +27,30 @@ describe("IAPA content", () => {
     expect(CONTENT.en.work.viewAll).toBe("View all figures");
     expect(CONTENT.fr.work.viewAll).toBe("Voir tous les chiffres");
   });
+  it("allocates the six requested Executive Secretariat positions", () => {
+    expect(CHILD_CONTENT["who-we-are"]["iapa-team"]?.en.samples?.map((item) => item.title)).toEqual([
+      "Executive Secretary",
+      "Secretary General",
+      "Director of Administration and Finance",
+      "Director of Quality Control and Quality Assurance",
+      "Director of Communication and Marketing",
+      "Director of Career Development",
+    ]);
+    expect(CHILD_CONTENT["who-we-are"]["iapa-team"]?.fr.samples).toHaveLength(6);
+  });
+  it("removes MOVE from the partner and funder content in both languages", () => {
+    expect(CONTENT.en.work.partners.map(([name]) => name)).toEqual(["ABF-GIZ", "GIZ & BMZ", "European Union & OACPS", "ACBF"]);
+    expect(CONTENT.fr.work.partners.map(([name]) => name)).toEqual(["ABF-GIZ", "GIZ et BMZ", "Union européenne et OEACP", "ACBF"]);
+  });
+  it("starts the quality process with the quality advisory service", () => {
+    expect(CONTENT.en.training.process).toEqual(["Quality advisory service", "Pilot training", "Training of trainers", "Supervision", "Reporting & certification"]);
+    expect(CONTENT.fr.training.process[0]).toBe("Service-conseil en qualité");
+  });
+  it("adds face-to-face training to the formats and navigation", () => {
+    expect(PAGES.en.arch.formats.map(([id]) => id)).toEqual(["online", "face-to-face", "residential", "blended", "tailor-made"]);
+    expect(PAGES.fr.arch.formats.map(([id]) => id)).toEqual(["online", "face-to-face", "residential", "blended", "tailor-made"]);
+    expect(NAV.find((page) => page.slug === "training")?.groups[1]?.items.some((item) => item.id === "face-to-face")).toBe(true);
+  });
   it("labels 2030 figures as future targets", () => {
     expect(CONTENT.en.work.targets.tag).toMatch(/not yet achieved/i);
     expect(CONTENT.en.work.targetStats.map(([n]) => n)).toEqual(["200", "860", "70", "370", "40", "1M+"]);
@@ -44,13 +68,13 @@ describe("IAPA content", () => {
     expect(PAGES.en.arch.social).toBe("Follow us");
     expect(PAGES.fr.arch.social).toBe("Suivez-nous");
   });
-  it("gives all 25 dropdown children across all 6 top-level pages a unique page path in each language", () => {
+  it("gives all 26 dropdown children across all 6 top-level pages a unique page path in each language", () => {
     expect(NAV.every((page) => page.groups.length > 0)).toBe(true);
     const children = NAV.flatMap((page) => page.groups.flatMap((group) => group.items.map((item) => ({ page: page.slug, id: item.id }))));
-    expect(children).toHaveLength(25);
+    expect(children).toHaveLength(26);
     for (const lang of ["en", "fr"] as const) {
       const paths = children.map(({ page, id }) => `/${lang}/${page}/${id}`);
-      expect(new Set(paths).size).toBe(25);
+      expect(new Set(paths).size).toBe(26);
       expect(paths.every((path) => !path.includes("#"))).toBe(true);
     }
   });
@@ -85,8 +109,8 @@ describe("IAPA content", () => {
       leads.add(entry!.en.lead);
       leads.add(entry!.fr.lead);
     }
-    expect(heroes.size).toBe(25);
-    expect(leads.size).toBe(50);
+    expect(heroes.size).toBe(26);
+    expect(leads.size).toBe(52);
   });
   it("keeps Knowledge Hub to Newsletters and Key Documents, removes generated Testimonials, and populates Team and Join Us", () => {
     const hubGroups = NAV.find((n) => n.slug === "knowledge-hub")?.groups ?? [];
@@ -95,7 +119,7 @@ describe("IAPA content", () => {
     for (const id of ["publications", "policy-briefs", "research-papers", "case-studies", "webinars", "multimedia", "podcasts"]) {
       expect(CHILD_CONTENT["knowledge-hub"][id], id).toBeUndefined();
     }
-    expect(CHILD_CONTENT["who-we-are"]["iapa-team"]?.en.samples?.length).toBeGreaterThanOrEqual(3);
+    expect(CHILD_CONTENT["who-we-are"]["iapa-team"]?.en.samples?.length).toBe(6);
     expect(CHILD_CONTENT["our-work"]["testimonials"]?.en.samples).toBeUndefined();
     expect(CHILD_CONTENT["our-work"]["testimonials"]?.fr.samples).toBeUndefined();
     expect(WHAT_WE_DO_DETAILS).toHaveLength(7);

@@ -16,7 +16,7 @@ const GRID_COLS = [
 const CARD_TONES = ["", "card-savanna", "card-arid", "card-semiarid"] as const;
 
 export function ProfileGrid({ lang, items }: { lang: Lang; items: SampleItem[] }) {
-  const cols = GRID_COLS[Math.min(items.length, 4)] ?? "sm:grid-cols-2 lg:grid-cols-4";
+  const cols = items.length >= 5 ? "sm:grid-cols-2 lg:grid-cols-3" : (GRID_COLS[Math.min(items.length, 4)] ?? "sm:grid-cols-2 lg:grid-cols-4");
   const ui = lang === "fr"
     ? { placeholder: "Profil fictif · Portrait IA", more: "Voir le profil" }
     : { placeholder: "Placeholder profile · AI portrait", more: "View profile" };
@@ -59,7 +59,7 @@ export function ProfileGrid({ lang, items }: { lang: Lang; items: SampleItem[] }
                     <img src={item.portraitUrl} alt={item.name ?? item.title} loading="lazy" className="aspect-square w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
                   ) : (
                     <div className="card-fill-panel grid h-24 w-full place-items-center bg-secondary text-2xl font-bold text-primary">
-                      {(item.name ?? item.title).split(/\s+/).filter((word) => /[A-Za-zÀ-ÿ]/.test(word[0] ?? "")).slice(0, 2).map((word) => word[0]).join("")}
+                      {(item.name ?? item.title).split(/\s+/).filter((word) => /[A-Za-zÀ-ÿ]/.test(word[0] ?? "") && !/^(of|and|the|de|du|des|la|le|et)$/i.test(word)).slice(0, 3).map((word) => word[0]).join("")}
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-5">
