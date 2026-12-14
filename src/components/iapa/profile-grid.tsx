@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Lang } from "@/lib/iapa-content";
 import type { SampleItem } from "@/lib/iapa-child-content";
@@ -28,21 +27,14 @@ export function ProfileGrid({ lang, items }: { lang: Lang; items: SampleItem[] }
         if (leader) {
           return (
             <li key={leader.slug} className="group h-full">
-              <Link
-                to="/$lang/leadership/$profileId"
-                params={{ lang, profileId: leader.slug }}
-                className={`card-fill ${tone} flex h-full flex-col overflow-hidden rounded-lg border bg-card shadow-soft transition hover:-translate-y-1`}
-              >
+              <div className={`card-fill ${tone} flex h-full flex-col overflow-hidden rounded-lg border bg-card shadow-soft`}>
                 <img src={leader.portraitUrl} alt={item.name ?? item.title} loading="lazy" className="aspect-square w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
                 <div className="flex flex-1 flex-col p-5">
                   <p className="card-fill-text text-xs font-bold uppercase text-primary">{item.title}</p>
                   <h3 className="mt-2 text-base font-extrabold leading-snug sm:text-lg lg:text-xl">{item.name ?? item.title}</h3>
                   {item.location && <p className="card-fill-text mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />{item.location}</p>}
-                  <span className="card-fill-text mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold text-primary">
-                    {ui.more} <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-                  </span>
                 </div>
-              </Link>
+              </div>
             </li>
           );
         }
