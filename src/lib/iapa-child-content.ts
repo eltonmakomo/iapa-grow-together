@@ -2,11 +2,11 @@ import type { Lang } from "./iapa-content";
 import type { PageSlug } from "./iapa-pages";
 import type { HeroKey, ImgKey } from "@/components/iapa/media";
 import { BANNER } from "@/components/iapa/media";
-import nchendehValentine from "@/assets/leadership/nchendeh-valentine.jpg.asset.json";
-import jacobZulu from "@/assets/leadership/jacob-zulu-offwhite.jpg.asset.json";
-import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah-offwhite.jpg.asset.json";
-import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima-offwhite.jpg.asset.json";
-import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis-offwhite.jpg.asset.json";
+import nchendehValentine from "@/assets/leadership/nchendeh-valentine-square.png.asset.json";
+import jacobZulu from "@/assets/leadership/jacob-zulu-square.png.asset.json";
+import pricscilliaAsareDanquah from "@/assets/leadership/pricscillia-asare-danquah-square.png.asset.json";
+import ouedraogoBoureima from "@/assets/leadership/ouedraogo-boureima-square.png.asset.json";
+import codjoeNanaYawFrancis from "@/assets/leadership/codjoe-nana-yaw-francis-square.png.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 
 export type SampleKind = "podcast" | "webinar" | "multimedia" | "publication" | "profile" | "opportunity";
