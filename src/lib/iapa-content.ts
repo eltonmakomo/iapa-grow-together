@@ -72,7 +72,7 @@ const en = {
   },
   work: {
     eyebrow: "Our work",
-    title: "What we offer",
+    title: "Our Value Proposition",
     partnersLabel: "For partners",
     membersLabel: "For members",
     partnerValue: "Scale what already works: we help you pick the right value chain, adapt the materials to your context, deliver quality training at scale and put your programme in front of the people who can back it.",
@@ -229,7 +229,7 @@ const fr: Content = {
   },
   work: {
     eyebrow: "Nos actions",
-    title: "Ce que nous offrons",
+    title: "Notre proposition de valeur",
     partnersLabel: "Pour les partenaires",
     membersLabel: "Pour les membres",
     partnerValue: "Déployer ce qui fonctionne déjà : nous vous aidons à choisir la bonne filière, à adapter les supports à votre contexte, à assurer une formation de qualité à grande échelle et à placer votre programme devant ceux qui peuvent le soutenir.",
