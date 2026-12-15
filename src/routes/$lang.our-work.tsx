@@ -23,7 +23,7 @@ function OurWork() {
       <PageHero eyebrow={w.eyebrow} title={w.title} lead={p.lead} img="cameroon" />
       <section id="what-we-offer" className="bg-card py-16 md:py-24">
         <div className="container-page">
-          <SectionHead title={w.title} lead={p.lead} />
+          <SectionHead title={w.valueTitle} lead={p.lead} />
           <div className="mt-10 space-y-12">
             <OfferGroup lang={lang} label={w.partnersLabel} lead={w.partnerValue} items={partnerOffers} colsCls="sm:grid-cols-2 lg:grid-cols-4" />
             <OfferGroup lang={lang} label={w.membersLabel} lead={w.memberValue} items={memberOffers} colsCls="sm:grid-cols-2 lg:grid-cols-3" />
