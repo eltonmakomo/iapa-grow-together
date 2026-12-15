@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import PageLoader from "../components/iapa/page-loader";
 
 function NotFoundComponent() {
   return (
@@ -83,10 +84,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "IAPA — International Agribusiness Practitioners Association" },
-      { name: "description", content: "Pan-African association of certified agribusiness practitioners." },
+      {
+        name: "description",
+        content: "Pan-African association of certified agribusiness practitioners.",
+      },
       { name: "author", content: "IAPA" },
       { property: "og:title", content: "IAPA" },
-      { property: "og:description", content: "Pan-African association of certified agribusiness practitioners." },
+      {
+        property: "og:description",
+        content: "Pan-African association of certified agribusiness practitioners.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -98,7 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -115,6 +125,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <PageLoader />
         {children}
         <Scripts />
       </body>
