@@ -11,14 +11,15 @@ describe("Training photo galleries", () => {
     expect(workshop!.photos).toHaveLength(8);
     expect(new Set(workshop!.photos).size).toBe(8);
     expect(workshop!.photos[0]).toBe(workshop!.src);
-    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([20, 2, 8, 2]);
+    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([20, 8, 2]);
   });
 
-  it("shows the three recent galleries and the FBS thumbnail in English and French", () => {
+  it("shows the three remaining galleries without the Kenya workshop in English and French", () => {
     for (const lang of ["en", "fr"] as const) {
       const { container, unmount } = render(<TrainingGallery lang={lang} />);
       const triggers = screen.getAllByRole("button", { name: lang === "en" ? /Open slideshow:/ : /Ouvrir le diaporama:/ });
-      expect(triggers).toHaveLength(4);
+      expect(triggers).toHaveLength(3);
+      expect(screen.queryByRole("button", { name: /Strategic workshop, Kenya|Atelier stratégique, Kenya/ })).not.toBeInTheDocument();
       expect(Array.from(container.querySelectorAll("ul > li > button img")).map((img) => img.getAttribute("src"))).toEqual(TRAINING_PHOTOS.map((item) => item.src));
       expect(screen.queryByText("PBS training of trainers, Burkina Faso")).not.toBeInTheDocument();
       unmount();

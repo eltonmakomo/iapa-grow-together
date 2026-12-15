@@ -10,7 +10,6 @@ import workshop5 from "@/assets/training/iapa-workshop-2026/dsc00011.jpg.asset.j
 import workshop6 from "@/assets/training/iapa-workshop-2026/acb00676.jpg.asset.json";
 import workshop7 from "@/assets/training/iapa-workshop-2026/acb00719.jpg.asset.json";
 import workshop8 from "@/assets/training/iapa-workshop-2026/dsc00037.jpg.asset.json";
-import kenya from "@/assets/training/strategic-workshop-kenya.webp.asset.json";
 import joburg from "@/assets/training/master-trainers-conference-johannesburg.webp.asset.json";
 import fbsExercise from "@/assets/training/fbs/practical-exercise.png.asset.json";
 import fbsFacilitator from "@/assets/training/fbs/facilitator.png.asset.json";
@@ -34,12 +33,6 @@ export const TRAINING_PHOTOS: readonly TrainingPhoto[] = [
     src: assetUrl(joburg.url),
     photos: photosFor("master-trainers-conference-johannesburg"),
     caption: { en: "Master Trainers Conference, Johannesburg", fr: "Conférence des maîtres formateurs, Johannesburg" },
-  },
-  {
-    slug: "strategic-workshop-kenya",
-    src: assetUrl(kenya.url),
-    photos: photosFor("strategic-workshop-kenya"),
-    caption: { en: "Strategic workshop, Kenya", fr: "Atelier stratégique, Kenya" },
   },
   {
     slug: "iapa-training-workshop-2026",

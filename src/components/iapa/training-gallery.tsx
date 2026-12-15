@@ -69,38 +69,38 @@ export function PhotoSlideshow({ item, lang, trigger }: { item: TrainingPhoto; l
       </DialogTrigger>
       <DialogContent
         closeLabel={ui.close}
-        className="flex h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-6xl flex-col gap-0 overflow-hidden rounded-lg p-0"
+        className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl border-border/60 p-0 shadow-2xl [&>button]:grid [&>button]:size-8 [&>button]:place-items-center [&>button]:rounded-full [&>button]:bg-secondary [&>button]:text-secondary-foreground"
         onKeyDown={handleKeyDown}
       >
-        <DialogHeader className="shrink-0 border-b px-5 py-4 pr-14 text-left sm:px-6">
-          <DialogTitle className="text-xl font-extrabold leading-snug">{caption}</DialogTitle>
-          <DialogDescription>{ui.description}</DialogDescription>
+        <DialogHeader className="shrink-0 px-5 py-5 pr-16 text-left sm:px-7">
+          <DialogDescription className="text-xs font-bold uppercase tracking-widest text-primary">{ui.description}</DialogDescription>
+          <DialogTitle className="text-lg font-extrabold leading-snug sm:text-xl">{caption}</DialogTitle>
         </DialogHeader>
-        <div className="min-h-0 flex-1 bg-forest p-3 sm:p-5">
+        <div className="flex h-[min(38dvh,20rem)] min-h-0 shrink items-center justify-center border-y border-border/60 bg-muted/50 p-3 sm:h-[min(56dvh,32rem)] sm:p-6">
           <img
             key={currentSrc}
             src={currentSrc}
             alt={`${caption} — ${ui.count(index + 1, total)}`}
-            className="h-full w-full object-contain"
+            className="max-h-full max-w-full rounded-lg object-contain shadow-soft"
           />
         </div>
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t bg-card px-4 py-3 text-card-foreground sm:px-6">
+        <div className="flex shrink-0 items-center justify-between gap-3 bg-background px-4 py-4 text-foreground sm:px-7">
           <button
             type="button"
             onClick={() => move(-1)}
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-bold transition-colors hover:bg-secondary sm:px-4"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
             aria-label={ui.previous}
           >
             <ChevronLeft className="h-5 w-5" aria-hidden />
             <span className="hidden sm:inline">{ui.previous}</span>
           </button>
-          <p className="text-center text-sm font-semibold" aria-live="polite" aria-atomic="true">
+          <p className="rounded-full bg-secondary px-3 py-1.5 text-center text-xs font-semibold text-secondary-foreground" aria-live="polite" aria-atomic="true">
             {ui.count(index + 1, total)}
           </p>
           <button
             type="button"
             onClick={() => move(1)}
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-bold transition-colors hover:bg-secondary sm:px-4"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
             aria-label={ui.next}
           >
             <span className="hidden sm:inline">{ui.next}</span>

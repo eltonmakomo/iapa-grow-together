@@ -50,3 +50,4 @@ use the editor.
 - Every Media mosaic picture opens its collection through the shared PhotoSlideshow dialog without navigation; keep the gallery registry, spans and focal positions together so cards and slideshows stay in step. Existing gallery URLs remain available for compatibility.
 - Name a gallery route file so it does not start with the "$lang.media" prefix, otherwise the Media page becomes its parent and renders instead of the gallery.
 - Training slideshow collections live in iapa-training-photos.ts and may use dedicated uploads or existing Media collections, so training-only replacements do not alter Media galleries.
+- Shared photo slideshow dialogs use bounded, compact sizing and a neutral image surround; keep photos contained at their natural proportions to avoid unnecessary enlargement or cropping.

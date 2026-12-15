@@ -73,3 +73,5 @@
 - [x] Media bento section: replace the six current pictures with the five newly uploaded photographs and make each a gallery entry point titled from its filename, shortened where long (EN/FR)
 - [x] Training gallery: keep only the three recent thumbnails and open their complete photo collections as bilingual keyboard-accessible slideshows
 - [x] Add the two supplied FBS pictures as a fourth slideshow in the Training photo section; leave the FBS details page unchanged.
+- [x] Remove the Kenya workshop card from Training only and verify the three remaining slideshows.
+- [x] Improve the shared slideshow popup with compact sizing, neutral photo surround and refined controls; verify Training and Media.
