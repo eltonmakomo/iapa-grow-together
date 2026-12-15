@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { PhotoSlideshow } from "./training-gallery";
 import { getMediaGallery } from "@/lib/iapa-media-gallery";
 import { ACTION_UI, type Lang } from "@/lib/iapa-content";
@@ -66,9 +67,12 @@ export function ActionGallery({
                       <button
                         type="button"
                         aria-label={`${lang === "en" ? "Open slideshow" : "Ouvrir le diaporama"}: ${alt}`}
-                        className="block h-full w-full text-left transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="group relative block h-full w-full cursor-pointer text-left transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         {figure}
+                        <span className="pointer-events-none absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-background text-primary shadow-md motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true">
+                          <ArrowUpRight className="size-5" />
+                        </span>
                       </button>
                     }
                   />

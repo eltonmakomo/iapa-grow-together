@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent, type ReactElement } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import type { Lang } from "@/lib/iapa-content";
 import { TRAINING_GALLERY_TITLE } from "@/lib/iapa-photos";
@@ -52,7 +52,7 @@ export function PhotoSlideshow({ item, lang, trigger }: { item: TrainingPhoto; l
       <DialogTrigger asChild>
         {trigger ?? <button
           type="button"
-          className="group relative block h-64 w-full overflow-hidden rounded-lg text-left shadow-soft"
+          className="group relative block h-64 w-full cursor-pointer overflow-hidden rounded-lg text-left shadow-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label={`${ui.open}: ${caption}`}
         >
           <img
@@ -61,6 +61,9 @@ export function PhotoSlideshow({ item, lang, trigger }: { item: TrainingPhoto; l
             loading="lazy"
             className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
           />
+          <span className="pointer-events-none absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-background text-primary shadow-md motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" aria-hidden="true">
+            <ArrowUpRight className="size-5" />
+          </span>
           <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-banner-night/90 via-banner-night/45 to-transparent px-4 pb-4 pt-12 text-primary-foreground">
             <span className="text-sm font-semibold">{caption}</span>
             <span className="shrink-0 text-xs font-bold underline decoration-primary-foreground/50 underline-offset-4">{ui.view}</span>
