@@ -11,7 +11,7 @@ describe("Training photo galleries", () => {
     expect(workshop!.photos).toHaveLength(8);
     expect(new Set(workshop!.photos).size).toBe(8);
     expect(workshop!.photos[0]).toBe(workshop!.src);
-    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([20, 8, 2]);
+    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([8, 20, 2]);
   });
 
   it("shows the three remaining galleries without the Kenya workshop in English and French", () => {
@@ -54,14 +54,14 @@ describe("Training photo galleries", () => {
     const dialog = await screen.findByRole("dialog");
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Next photo" }));
-    expect(within(dialog).getByText("Photo 2 of 20")).toBeInTheDocument();
+    expect(within(dialog).getByText("Photo 2 of 8")).toBeInTheDocument();
     expect(within(dialog).getByRole("img")).toHaveAttribute("src", TRAINING_PHOTOS[0]!.photos[1]);
 
     fireEvent.keyDown(dialog, { key: "ArrowRight" });
-    expect(within(dialog).getByText("Photo 3 of 20")).toBeInTheDocument();
+    expect(within(dialog).getByText("Photo 3 of 8")).toBeInTheDocument();
     fireEvent.keyDown(dialog, { key: "ArrowLeft" });
-    expect(within(dialog).getByText("Photo 2 of 20")).toBeInTheDocument();
+    expect(within(dialog).getByText("Photo 2 of 8")).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Previous photo" }));
-    expect(within(dialog).getByText("Photo 1 of 20")).toBeInTheDocument();
+    expect(within(dialog).getByText("Photo 1 of 8")).toBeInTheDocument();
   });
 });

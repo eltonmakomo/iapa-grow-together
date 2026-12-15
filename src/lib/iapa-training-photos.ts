@@ -29,16 +29,16 @@ const photosFor = (slug: string) => {
 
 export const TRAINING_PHOTOS: readonly TrainingPhoto[] = [
   {
-    slug: "master-trainers-conference-johannesburg",
-    src: assetUrl(joburg.url),
-    photos: photosFor("master-trainers-conference-johannesburg"),
-    caption: { en: "Master Trainers Conference, Johannesburg", fr: "Conférence des maîtres formateurs, Johannesburg" },
-  },
-  {
     slug: "iapa-training-workshop-2026",
     src: assetUrl(workshopCover.url),
     photos: [workshopCover, workshop2, workshop3, workshop4, workshop5, workshop6, workshop7, workshop8].map((photo) => assetUrl(photo.url)),
     caption: { en: "IAPA Training Workshop 2026", fr: "Atelier de formation IAPA 2026" },
+  },
+  {
+    slug: "master-trainers-conference-johannesburg",
+    src: assetUrl(joburg.url),
+    photos: photosFor("master-trainers-conference-johannesburg"),
+    caption: { en: "Master Trainers Conference, Johannesburg", fr: "Conférence des maîtres formateurs, Johannesburg" },
   },
   {
     slug: "fbs-training",
