@@ -43,7 +43,7 @@ describe("IAPA content", () => {
     expect(CONTENT.fr.work.partners.map(([name]) => name)).toEqual(["ABF-GIZ", "GIZ et BMZ", "Union européenne et OEACP", "ACBF"]);
   });
   it("starts the quality process with the quality advisory service", () => {
-    expect(CONTENT.en.training.process).toEqual(["Quality advisory service", "Pilot training", "Training of trainers", "Supervision", "Reporting & certification"]);
+    expect(CONTENT.en.training.process).toEqual(["Quality advisory service", "Material adaptation", "Pilot training", "Training of trainers", "Supervision", "Reporting & certification"]);
     expect(CONTENT.fr.training.process[0]).toBe("Service-conseil en qualité");
   });
   it("adds face-to-face training to the formats and navigation", () => {

@@ -130,7 +130,7 @@ const en = {
     cfText: "Builds fair, reliable business relationships between producers and buyers, opening market access for smallholders.",
     gap: "Plus Good Agricultural Practices (GAP), including climate-smart practices.",
     processTitle: "How we ensure quality",
-    process: ["Quality advisory service", "Pilot training", "Training of trainers", "Supervision", "Reporting & certification"],
+    process: ["Quality advisory service", "Material adaptation", "Pilot training", "Training of trainers", "Supervision", "Reporting & certification"],
     formats: "Formats: online, residential, blended and tailor-made programmes.",
   },
   hub: {
@@ -287,7 +287,7 @@ const fr: Content = {
     cfText: "Établit des relations commerciales équitables et fiables entre producteurs et acheteurs, ouvrant l'accès aux marchés aux petits exploitants.",
     gap: "Ainsi que les Bonnes Pratiques Agricoles (BPA), y compris climato-intelligentes.",
     processTitle: "Comment nous garantissons la qualité",
-    process: ["Service-conseil en qualité", "Formation pilote", "Formation de formateurs", "Supervision", "Rapportage et certification"],
+    process: ["Service-conseil en qualité", "Adaptation des supports", "Formation pilote", "Formation de formateurs", "Supervision", "Rapportage et certification"],
     formats: "Formats : en ligne, résidentiel, hybride et programmes sur mesure.",
   },
   hub: {
