@@ -4,6 +4,8 @@ import ruralDevelopmentGroup from "@/assets/media-gallery/rural-development-supp
 import internationalJury from "@/assets/media-gallery/international-jury-agribusiness-projects.webp.asset.json";
 import strategicWorkshopKenya from "@/assets/media-gallery/strategic-workshop-kenya.webp.asset.json";
 import strategicWeekAgmGhana from "@/assets/media-gallery/strategic-week-agm-ghana.webp.asset.json";
+import fbsExercise from "@/assets/training/fbs/practical-exercise.png.asset.json";
+import fbsFacilitator from "@/assets/training/fbs/facilitator.png.asset.json";
 
 type Pointer = { url: string };
 const POINTERS = import.meta.glob<Pointer>("@/assets/media-gallery/*/*.webp.asset.json", { eager: true, import: "default" });
@@ -59,16 +61,23 @@ export const MEDIA_GALLERIES: readonly MediaGallery[] = [
     en: { title: "Strategic week and AGM, Ghana (October 2025)" },
     fr: { title: "Semaine stratégique et assemblée générale ordinaire, Ghana (octobre 2025)" },
   },
+  {
+    slug: "fbs-training",
+    photo: assetUrl(fbsFacilitator.url),
+    photos: [fbsExercise, fbsFacilitator].map((photo) => assetUrl(photo.url)),
+    en: { title: "FBS Training" },
+    fr: { title: "Formation FBS" },
+  },
 ];
 
 export const getMediaGallery = (slug: string) => MEDIA_GALLERIES.find((gallery) => gallery.slug === slug);
 
 export const MEDIA_GALLERY_PHOTOS = MEDIA_GALLERIES.map((gallery) => gallery.photo);
 export const MEDIA_GALLERY_SLUGS = MEDIA_GALLERIES.map((gallery) => gallery.slug);
-/** Five pictures in a four-column mosaic: one large tile, two small, one wide, one full width. */
-export const MEDIA_GALLERY_SPANS = ["col-span-2 row-span-2", "", "", "col-span-2", "col-span-2 md:col-span-4"];
-/** The full-width tile is a short strip cut from a tall photo, so its focal point sits below the ceiling. */
-export const MEDIA_GALLERY_POSITIONS = ["", "", "", "", "50% 60%"];
+/** Six pictures in a four-column mosaic, with two wide tiles sharing the final row. */
+export const MEDIA_GALLERY_SPANS = ["col-span-2 row-span-2", "", "", "col-span-2", "col-span-2", "col-span-2"];
+/** Keep the Ghana photo focused below the ceiling. */
+export const MEDIA_GALLERY_POSITIONS = ["", "", "", "", "50% 60%", ""];
 
 export const MEDIA_GALLERY_UI = {
   en: {
