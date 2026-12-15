@@ -17,7 +17,7 @@ function DocumentActions({ url, name, view, download }: { url: string; name: str
   );
 }
 
-/** Complete strategic document reader plus the other downloadable IAPA documents. */
+/** Complete strategic document and other IAPA documents with view and download links. */
 export function KeyDocuments({ lang, showHeading = true }: { lang: Lang; showHeading?: boolean }) {
   const m = PAGES[lang].media;
   const strategic = m.docs[0];
@@ -39,14 +39,6 @@ export function KeyDocuments({ lang, showHeading = true }: { lang: Lang; showHea
               <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{strategic[1]}</p>
             </div>
             <DocumentActions url={strategicFile.url} name={strategicFile.name} view={m.viewDoc} download={m.downloadDoc} />
-          </div>
-          <div className="border-t bg-secondary/50 p-3 sm:p-5">
-            <iframe
-              src={`${strategicFile.url}#view=FitH`}
-              title={`${strategic[0]} — ${complete}`}
-              loading="lazy"
-              className="h-[65svh] min-h-[30rem] w-full rounded-lg border bg-card"
-            />
           </div>
         </article>
       )}
