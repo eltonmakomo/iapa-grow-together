@@ -42,7 +42,7 @@ export const TRAINING_PHOTOS: readonly TrainingPhoto[] = [
   },
   {
     slug: "fbs-training",
-    src: assetUrl(fbsExercise.url),
+    src: assetUrl(fbsFacilitator.url),
     photos: [fbsExercise, fbsFacilitator].map((photo) => assetUrl(photo.url)),
     caption: { en: "FBS Training", fr: "Formation FBS" },
   },

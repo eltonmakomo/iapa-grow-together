@@ -26,13 +26,13 @@ describe("Training photo galleries", () => {
     }
   });
 
-  it("uses the two supplied FBS pictures with the practical exercise as the thumbnail", () => {
+  it("uses the second supplied FBS picture as the thumbnail without changing slideshow order", () => {
     const fbs = TRAINING_PHOTOS.find((item) => item.slug === "fbs-training");
     expect(fbs).toBeDefined();
     expect(fbs!.photos).toHaveLength(2);
-    expect(fbs!.src).toMatch(/\/fbs-practical-exercise\.png$/);
-    expect(fbs!.photos[0]).toBe(fbs!.src);
-    expect(fbs!.photos[1]).toMatch(/\/fbs-facilitator\.png$/);
+    expect(fbs!.src).toMatch(/\/fbs-facilitator\.png$/);
+    expect(fbs!.photos[0]).toMatch(/\/fbs-practical-exercise\.png$/);
+    expect(fbs!.photos[1]).toBe(fbs!.src);
   });
 
   it("opens each thumbnail on the first photo of its complete collection", async () => {
