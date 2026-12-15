@@ -72,3 +72,4 @@
 - [x] Leadership portraits: give the four other profiles the same plain off-white background as Nchendeh's picture (EN/FR)
 - [x] Media bento section: replace the six current pictures with the five newly uploaded photographs and make each a gallery entry point titled from its filename, shortened where long (EN/FR)
 - [x] Training gallery: keep only the three recent thumbnails and open their complete photo collections as bilingual keyboard-accessible slideshows
+- [x] Add the two supplied FBS pictures as a fourth slideshow in the Training photo section; leave the FBS details page unchanged.

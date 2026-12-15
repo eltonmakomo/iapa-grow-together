@@ -11,18 +11,27 @@ describe("Training photo galleries", () => {
     expect(workshop!.photos).toHaveLength(8);
     expect(new Set(workshop!.photos).size).toBe(8);
     expect(workshop!.photos[0]).toBe(workshop!.src);
-    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([20, 2, 8]);
+    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([20, 2, 8, 2]);
   });
 
-  it("shows only the three recently supplied thumbnails in English and French", () => {
+  it("shows the three recent galleries and the FBS thumbnail in English and French", () => {
     for (const lang of ["en", "fr"] as const) {
       const { container, unmount } = render(<TrainingGallery lang={lang} />);
       const triggers = screen.getAllByRole("button", { name: lang === "en" ? /Open slideshow:/ : /Ouvrir le diaporama:/ });
-      expect(triggers).toHaveLength(3);
+      expect(triggers).toHaveLength(4);
       expect(Array.from(container.querySelectorAll("ul > li > button img")).map((img) => img.getAttribute("src"))).toEqual(TRAINING_PHOTOS.map((item) => item.src));
       expect(screen.queryByText("PBS training of trainers, Burkina Faso")).not.toBeInTheDocument();
       unmount();
     }
+  });
+
+  it("uses the two supplied FBS pictures with the practical exercise as the thumbnail", () => {
+    const fbs = TRAINING_PHOTOS.find((item) => item.slug === "fbs-training");
+    expect(fbs).toBeDefined();
+    expect(fbs!.photos).toHaveLength(2);
+    expect(fbs!.src).toMatch(/\/fbs-practical-exercise\.png$/);
+    expect(fbs!.photos[0]).toBe(fbs!.src);
+    expect(fbs!.photos[1]).toMatch(/\/fbs-facilitator\.png$/);
   });
 
   it("opens each thumbnail on the first photo of its complete collection", async () => {

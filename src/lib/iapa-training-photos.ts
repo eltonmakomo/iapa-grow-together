@@ -12,6 +12,8 @@ import workshop7 from "@/assets/training/iapa-workshop-2026/acb00719.jpg.asset.j
 import workshop8 from "@/assets/training/iapa-workshop-2026/dsc00037.jpg.asset.json";
 import kenya from "@/assets/training/strategic-workshop-kenya.webp.asset.json";
 import joburg from "@/assets/training/master-trainers-conference-johannesburg.webp.asset.json";
+import fbsExercise from "@/assets/training/fbs/practical-exercise.png.asset.json";
+import fbsFacilitator from "@/assets/training/fbs/facilitator.png.asset.json";
 
 export type TrainingPhoto = {
   slug: string;
@@ -44,5 +46,11 @@ export const TRAINING_PHOTOS: readonly TrainingPhoto[] = [
     src: assetUrl(workshopCover.url),
     photos: [workshopCover, workshop2, workshop3, workshop4, workshop5, workshop6, workshop7, workshop8].map((photo) => assetUrl(photo.url)),
     caption: { en: "IAPA Training Workshop 2026", fr: "Atelier de formation IAPA 2026" },
+  },
+  {
+    slug: "fbs-training",
+    src: assetUrl(fbsExercise.url),
+    photos: [fbsExercise, fbsFacilitator].map((photo) => assetUrl(photo.url)),
+    caption: { en: "FBS Training", fr: "Formation FBS" },
   },
 ];
