@@ -4,9 +4,8 @@ import { CONTENT } from "@/lib/iapa-content";
 import { childLabel } from "@/lib/iapa-nav";
 import { PAGES } from "@/lib/iapa-pages";
 import { FormDialog } from "@/components/iapa/forms";
-import { Arc, Gallery, PageHero, SectionHead, asLang, pageHead } from "@/components/iapa/site";
-import { TRAINING_GALLERY_TITLE } from "@/lib/iapa-photos";
-import { TRAINING_PHOTOS } from "@/lib/iapa-training-photos";
+import { Arc, PageHero, SectionHead, asLang, pageHead } from "@/components/iapa/site";
+import { TrainingGallery } from "@/components/iapa/training-gallery";
 
 export const Route = createFileRoute("/$lang/training")({
   head: ({ params }) => pageHead(params.lang, "training"),
@@ -55,17 +54,7 @@ function Training() {
             })}
           </ul>
           <div className="mt-16">
-            <Gallery lang={lang} title={TRAINING_GALLERY_TITLE[lang]} keys={["burkinaMaize", "civ", "robusta", "chadSup", "burkinaSession", "mauritania"]} />
-            <ul className="mt-4 grid gap-4 md:grid-cols-3">
-              {TRAINING_PHOTOS.map((p) => (
-                <li key={p.src}>
-                  <figure className="relative h-64 overflow-hidden rounded-lg">
-                    <img src={p.src} alt={p.caption[lang]} loading="lazy" className="h-full w-full object-cover" />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-4 pb-3 pt-8 text-sm font-semibold text-white">{p.caption[lang]}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <TrainingGallery lang={lang} />
           </div>
         </div>
       </section>
