@@ -49,3 +49,4 @@ use the editor.
 - Pass per-photo focal positions and optional scales into ActionGallery when reframing a specific gallery image or hiding embedded borders, so other pictures and Home retain their defaults.
 - Every Media mosaic picture is an entry point to its own gallery page; keep the gallery registry, its spans and focal positions together so cards and pages stay in step.
 - Name a gallery route file so it does not start with the "$lang.media" prefix, otherwise the Media page becomes its parent and renders instead of the gallery.
+- Training slideshow collections live in iapa-training-photos.ts and may use dedicated uploads or existing Media collections, so training-only replacements do not alter Media galleries.

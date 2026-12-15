@@ -4,6 +4,16 @@ import { TrainingGallery } from "@/components/iapa/training-gallery";
 import { TRAINING_PHOTOS } from "@/lib/iapa-training-photos";
 
 describe("Training photo galleries", () => {
+  it("uses the supplied workshop thumbnail and all eight workshop photos without replacing the other collections", () => {
+    const workshop = TRAINING_PHOTOS.find((item) => item.slug === "iapa-training-workshop-2026");
+    expect(workshop).toBeDefined();
+    expect(workshop!.src).toMatch(/\/acb00411\.jpg$/);
+    expect(workshop!.photos).toHaveLength(8);
+    expect(new Set(workshop!.photos).size).toBe(8);
+    expect(workshop!.photos[0]).toBe(workshop!.src);
+    expect(TRAINING_PHOTOS.map((item) => item.photos.length)).toEqual([20, 2, 8]);
+  });
+
   it("shows only the three recently supplied thumbnails in English and French", () => {
     for (const lang of ["en", "fr"] as const) {
       const { container, unmount } = render(<TrainingGallery lang={lang} />);

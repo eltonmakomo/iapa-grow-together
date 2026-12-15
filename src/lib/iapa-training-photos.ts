@@ -1,8 +1,15 @@
-// Training-page thumbnails supplied by IAPA; each opens the matching Media photo collection.
+// Training-page thumbnails supplied by IAPA, with explicit slideshow collections.
 import { assetUrl } from "./asset-url";
 import type { Lang } from "./iapa-content";
 import { getMediaGallery } from "./iapa-media-gallery";
-import jury from "@/assets/training/international-jury-agribusiness-projects.webp.asset.json";
+import workshopCover from "@/assets/training/iapa-workshop-2026/acb00411.jpg.asset.json";
+import workshop2 from "@/assets/training/iapa-workshop-2026/acb00354.jpg.asset.json";
+import workshop3 from "@/assets/training/iapa-workshop-2026/acb00604.jpg.asset.json";
+import workshop4 from "@/assets/training/iapa-workshop-2026/dsc00156.jpg.asset.json";
+import workshop5 from "@/assets/training/iapa-workshop-2026/dsc00011.jpg.asset.json";
+import workshop6 from "@/assets/training/iapa-workshop-2026/acb00676.jpg.asset.json";
+import workshop7 from "@/assets/training/iapa-workshop-2026/acb00719.jpg.asset.json";
+import workshop8 from "@/assets/training/iapa-workshop-2026/dsc00037.jpg.asset.json";
 import kenya from "@/assets/training/strategic-workshop-kenya.webp.asset.json";
 import joburg from "@/assets/training/master-trainers-conference-johannesburg.webp.asset.json";
 
@@ -33,9 +40,9 @@ export const TRAINING_PHOTOS: readonly TrainingPhoto[] = [
     caption: { en: "Strategic workshop, Kenya", fr: "Atelier stratégique, Kenya" },
   },
   {
-    slug: "international-jury-agribusiness-projects",
-    src: assetUrl(jury.url),
-    photos: photosFor("international-jury-agribusiness-projects"),
-    caption: { en: "International jury for agribusiness project ideas", fr: "Jury international des idées de projets agro-industriels" },
+    slug: "iapa-training-workshop-2026",
+    src: assetUrl(workshopCover.url),
+    photos: [workshopCover, workshop2, workshop3, workshop4, workshop5, workshop6, workshop7, workshop8].map((photo) => assetUrl(photo.url)),
+    caption: { en: "IAPA Training Workshop 2026", fr: "Atelier de formation IAPA 2026" },
   },
 ];

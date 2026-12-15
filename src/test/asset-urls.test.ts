@@ -26,7 +26,7 @@ describe("downloadable source asset URLs", () => {
       ...Object.values(STRUCTURE_CHARTS),
       ...DOC_FILES.map((doc) => doc.url),
       ...PARTNER_LOGOS.flat().map((logo) => logo.src),
-      ...TRAINING_PHOTOS.map((p) => p.src),
+      ...TRAINING_PHOTOS.flatMap((p) => [p.src, ...p.photos]),
       assetUrl(brandPdf.url),
       assetUrl(logoEn.url),
       assetUrl(logoFr.url),
