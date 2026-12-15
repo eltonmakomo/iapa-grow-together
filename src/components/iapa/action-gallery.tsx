@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { PhotoSlideshow } from "./training-gallery";
+import { getMediaGallery } from "@/lib/iapa-media-gallery";
 import { ACTION_UI, type Lang } from "@/lib/iapa-content";
 import { ACTION_PHOTOS } from "@/lib/iapa-action";
 
@@ -54,17 +55,23 @@ export function ActionGallery({
               </figure>
             );
             const slug = gallerySlugs?.[i];
+            const gallery = slug ? getMediaGallery(slug) : undefined;
             return (
               <li key={src} className={spans?.[i] ?? defaultSpan(i)}>
-                {slug ? (
-                  <Link
-                    to="/$lang/media-gallery/$galleryId"
-                    params={{ lang, galleryId: slug }}
-                    aria-label={alt}
-                    className="block h-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    {figure}
-                  </Link>
+                {gallery ? (
+                  <PhotoSlideshow
+                    lang={lang}
+                    item={{ slug: gallery.slug, src, photos: gallery.photos, caption: { en: gallery.en.title, fr: gallery.fr.title } }}
+                    trigger={
+                      <button
+                        type="button"
+                        aria-label={`${lang === "en" ? "Open slideshow" : "Ouvrir le diaporama"}: ${alt}`}
+                        className="block h-full w-full text-left transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        {figure}
+                      </button>
+                    }
+                  />
                 ) : figure}
               </li>
             );

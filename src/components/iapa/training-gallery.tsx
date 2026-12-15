@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type ReactElement } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import type { Lang } from "@/lib/iapa-content";
@@ -26,7 +26,7 @@ const UI = {
   },
 } as const;
 
-function TrainingSlideshow({ item, lang }: { item: TrainingPhoto; lang: Lang }) {
+export function PhotoSlideshow({ item, lang, trigger }: { item: TrainingPhoto; lang: Lang; trigger?: ReactElement }) {
   const ui = UI[lang];
   const [index, setIndex] = useState(0);
   const caption = item.caption[lang];
@@ -50,7 +50,7 @@ function TrainingSlideshow({ item, lang }: { item: TrainingPhoto; lang: Lang }) 
   return (
     <Dialog onOpenChange={(open) => { if (open) setIndex(0); }}>
       <DialogTrigger asChild>
-        <button
+        {trigger ?? <button
           type="button"
           className="group relative block h-64 w-full overflow-hidden rounded-lg text-left shadow-soft"
           aria-label={`${ui.open}: ${caption}`}
@@ -65,7 +65,7 @@ function TrainingSlideshow({ item, lang }: { item: TrainingPhoto; lang: Lang }) 
             <span className="text-sm font-semibold">{caption}</span>
             <span className="shrink-0 text-xs font-bold underline decoration-primary-foreground/50 underline-offset-4">{ui.view}</span>
           </span>
-        </button>
+        </button>}
       </DialogTrigger>
       <DialogContent
         closeLabel={ui.close}
@@ -119,7 +119,7 @@ export function TrainingGallery({ lang }: { lang: Lang }) {
       <ul className="grid gap-4 md:grid-cols-3">
         {TRAINING_PHOTOS.map((item) => (
           <li key={item.slug}>
-            <TrainingSlideshow item={item} lang={lang} />
+            <PhotoSlideshow item={item} lang={lang} />
           </li>
         ))}
       </ul>

@@ -1,6 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { ActionGallery } from "@/components/iapa/action-gallery";
 import { routeTree } from "@/routeTree.gen";
 import {
   MEDIA_GALLERIES,
@@ -14,6 +17,31 @@ import {
 const PUBLIC_ASSET_PREFIX = "https://iapa-grow-together.lovable.app/__l5e/assets-v1/";
 
 describe("Media picture galleries", () => {
+  it("opens each Media card as a same-page slideshow in both languages", async () => {
+    for (const lang of ["en", "fr"] as const) {
+      const { container, unmount } = render(createElement(ActionGallery, {
+        lang, title: MEDIA_GALLERY_UI[lang].title, id: "media-pictures", headingId: "media-pictures-title",
+        photos: MEDIA_GALLERY_PHOTOS, descriptions: MEDIA_GALLERY_UI[lang].descriptions,
+        spans: MEDIA_GALLERY_SPANS, gallerySlugs: MEDIA_GALLERY_SLUGS,
+      }));
+      expect(container.querySelectorAll("a")).toHaveLength(0);
+      for (const gallery of MEDIA_GALLERIES) {
+        const title = gallery[lang].title;
+        fireEvent.click(screen.getByRole("button", { name: `${lang === "en" ? "Open slideshow" : "Ouvrir le diaporama"}: ${title}` }));
+        const dialog = await screen.findByRole("dialog");
+        expect(within(dialog).getByRole("heading", { name: title })).toBeInTheDocument();
+        expect(within(dialog).getByRole("img")).toHaveAttribute("src", gallery.photos[0]);
+        fireEvent.click(within(dialog).getByRole("button", { name: lang === "en" ? "Next photo" : "Photo suivante" }));
+        expect(within(dialog).getByRole("img")).toHaveAttribute("src", gallery.photos[1]);
+        fireEvent.keyDown(dialog, { key: "ArrowLeft" });
+        expect(within(dialog).getByRole("img")).toHaveAttribute("src", gallery.photos[0]);
+        fireEvent.click(within(dialog).getByRole("button", { name: lang === "en" ? "Close slideshow" : "Fermer le diaporama" }));
+        await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+      }
+      unmount();
+    }
+  });
+
   it("holds the five supplied photographs with shortened bilingual titles", () => {
     expect(MEDIA_GALLERY_SLUGS).toEqual([
       "master-trainers-conference-johannesburg",
