@@ -5,6 +5,7 @@ import { PARTNER_LOGOS } from "@/components/iapa/partner-logos";
 import { CHILD_CONTENT } from "@/lib/iapa-child-content";
 import { ACTION_PHOTOS } from "@/lib/iapa-action";
 import { MEDIA_GALLERY_PHOTOS } from "@/lib/iapa-media-gallery";
+import { TRAINING_PHOTOS } from "@/lib/iapa-training-photos";
 import { LEADERSHIP_PROFILES } from "@/lib/iapa-details";
 import brandPdf from "@/assets/brand-guidelines.pdf.asset.json";
 import logoEn from "@/assets/logo-en.png.asset.json";
@@ -25,6 +26,7 @@ describe("downloadable source asset URLs", () => {
       ...Object.values(STRUCTURE_CHARTS),
       ...DOC_FILES.map((doc) => doc.url),
       ...PARTNER_LOGOS.flat().map((logo) => logo.src),
+      ...TRAINING_PHOTOS.map((p) => p.src),
       assetUrl(brandPdf.url),
       assetUrl(logoEn.url),
       assetUrl(logoFr.url),
