@@ -51,3 +51,5 @@ use the editor.
 - Name a gallery route file so it does not start with the "$lang.media" prefix, otherwise the Media page becomes its parent and renders instead of the gallery.
 - Training slideshow collections live in iapa-training-photos.ts and may use dedicated uploads or existing Media collections, so training-only replacements do not alter Media galleries.
 - Shared photo slideshow dialogs use bounded, compact sizing and a neutral image surround; keep photos contained at their natural proportions to avoid unnecessary enlargement or cropping.
+- Newsletter PDF download links open the asset in a new tab without a forced-download attribute, preserving the originating page.
+- KeyDocuments uses one shared card layout for all documents in a two-column desktop grid, stacking on phones to keep actions readable.

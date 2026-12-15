@@ -55,7 +55,7 @@ export function PulseIssuesGrid({ lang }: { lang: Lang }) {
                     <a href={pdf} target="_blank" rel="noopener" className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-primary px-5 py-2.5 font-bold text-primary hover:bg-primary hover:text-primary-foreground">
                       <BookOpen className="h-5 w-5" aria-hidden /> {h.read}<span className="sr-only"> — IAPA Pulse {is.label}</span>
                     </a>
-                    <a href={pdf} download={`IAPA-Pulse-${is.key}.pdf`} className="inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-bold text-primary-foreground hover:brightness-110">
+                    <a href={pdf} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-bold text-primary-foreground hover:brightness-110">
                       <Download className="h-5 w-5" aria-hidden /> {h.download}<span className="sr-only"> — IAPA Pulse {is.label}</span>
                     </a>
                   </div>

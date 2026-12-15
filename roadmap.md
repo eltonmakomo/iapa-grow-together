@@ -75,3 +75,6 @@
 - [x] Add the two supplied FBS pictures as a fourth slideshow in the Training photo section; leave the FBS details page unchanged.
 - [x] Remove the Kenya workshop card from Training only and verify the three remaining slideshows.
 - [x] Improve the shared slideshow popup with compact sizing, neutral photo surround and refined controls; verify Training and Media.
+- [x] Make newsletter Download PDF links open a separate tab in EN/FR, preserving the newsletter page and cover decoration.
+- [ ] Restore the unavailable Issue 3 newsletter PDF — waiting for a working source file; existing link left unchanged.
+- [x] Match both Key IAPA Documents cards and place them side by side on wider screens; verify both languages and phone stacking.
