@@ -138,7 +138,7 @@ export function IapaInNumbersLanding({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section id="shared-results" className="relative overflow-hidden bg-forest text-forest-foreground">
+      <section id="shared-results" className="relative bg-forest text-forest-foreground">
         <Arc className="-mt-px rotate-180 text-background" />
         <div className="container-page relative py-14 md:py-20">
           <SectionHead light title={w.shared.label} />

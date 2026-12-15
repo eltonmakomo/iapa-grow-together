@@ -308,8 +308,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
 
 export function Arc({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden className={`block h-10 w-full md:h-16 ${className}`}>
-      <path d="M0 80 C 360 0, 1080 0, 1440 80 Z" fill="currentColor" />
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden className={`relative block h-10 w-full overflow-visible md:h-16 ${className}`}>
+      <path d="M0 80 C 360 0, 1080 0, 1440 80 V84 H0 Z" fill="currentColor" />
     </svg>
   );
 }
